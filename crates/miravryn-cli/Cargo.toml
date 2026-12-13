@@ -1,0 +1,22 @@
+[package]
+name = "miravryn-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Miravryn command-line entrypoint (Phase 02 bootstrap & diagnostics)"
+
+[[bin]]
+name = "miravryn"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+clap_complete = "4.6"
+clap_mangen = "0.3"
+miravryn-core = { path = "../miravryn-core" }
+tracing.workspace = true
+
+[lints]
+workspace = true

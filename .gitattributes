@@ -1,0 +1,4 @@
+# License texts are kept byte for byte.
+/LICENSE -text
+/packaging/licenses/** -text
+*.sh text eol=lf

@@ -1,0 +1,2 @@
+Copied from https://github.com/DoumanAsh/clipboard-win at commit a71229f8eab05000491982a0e6b4b3e66b3e0c6c,
+the commit recorded in the published crate.

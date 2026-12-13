@@ -1,0 +1,22 @@
+[package]
+name = "miravryn-adb"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Native Rust ADB TCP 127.0.0.1:5037 smart-socket client and CLI fallback"
+
+[dependencies]
+miravryn-protocol = { path = "../miravryn-protocol" }
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

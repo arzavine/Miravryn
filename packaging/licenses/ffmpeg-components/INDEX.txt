@@ -1,0 +1,96 @@
+License and notice files of FFmpeg and the libraries built into its DLLs.
+
+10-glib: COPYING, LICENSES-AFL-2.0.txt, LICENSES-Apache-2.0.txt, LICENSES-CC-BY-SA-3.0.txt, LICENSES-CC0-1.0.txt, LICENSES-GPL-2.0-or-later.txt, LICENSES-LGPL-2.1-only.txt, LICENSES-LGPL-2.1-or-later.txt, LICENSES-LLVM-exception.txt, LICENSES-LicenseRef-old-glib-tests.txt, LICENSES-MIT.txt, LICENSES-MPL-1.1.txt, gmodule-COPYING
+10-mingw-std-threads: LICENSE
+10-mingw: mingw-COPYING
+20-cairo: COPYING, COPYING-LGPL-2.1, COPYING-MPL-1.1, perf-COPYING, test-COPYING, util-COPYING
+20-libiconv: iconv-COPYING, iconv-COPYING.LIB
+20-zlib: LICENSE
+25-fftw3: COPYING, COPYRIGHT, doc-license.texi
+25-freetype: LICENSE.TXT, docs-FTL.TXT, docs-GPLv2.TXT
+25-fribidi: COPYING
+25-gmp: COPYING.LESSERv3
+25-libogg: COPYING
+25-libpng: LICENSE.md, LICENSES-MIT-0.txt, LICENSES-MIT.txt
+25-libxml2: Copyright
+25-openssl: LICENSE.txt, cloudflare-quiche-COPYING, gost-engine-LICENSE, krb5-NOTICE, oqs-provider-LICENSE.txt, pkcs11-provider-COPYING, pkcs11-provider-LICENSES-Apache-2.0.txt, pkcs11-provider-LICENSES-LicenseRef-Public-Domain-PKCS11-Headers.txt, pyca-cryptography-LICENSE, pyca-cryptography-LICENSE.APACHE, pyca-cryptography-LICENSE.BSD, python-ecdsa-LICENSE, tlsfuzzer-LICENSE, tlslite-ng-LICENSE, wycheproof-LICENSE
+25-xz: COPYING, COPYING.0BSD, COPYING.GPLv2, COPYING.GPLv3, COPYING.LGPLv2.1
+30-pango: COPYING
+35-fontconfig: COPYING
+40-libpsl: COPYING, LICENSE, list-LICENSE, src-LICENSE.chromium
+40-mbedtls: LICENSE, framework-LICENSE, tf-psa-crypto-LICENSE
+40-nghttp2: COPYING
+40-nghttp3: COPYING
+40-ngtcp2: COPYING
+40-vulkan-headers: LICENSE.md, LICENSES-Apache-2.0.txt, LICENSES-MIT.txt
+45-brotli: LICENSE
+45-harfbuzz: COPYING, test-COPYING
+45-lcms2: LICENSE
+45-libffi: LICENSE, LICENSE-BUILDTOOLS
+45-libsamplerate: COPYING, docs-license.md
+45-libudfread: COPYING
+45-libunibreak: LICENCE
+45-libvorbis: COPYING, debian-copyright
+45-opencl: headers-LICENSE, loader-LICENSE
+45-pcre2: LICENCE.md, cmake-COPYING-CMAKE-SCRIPTS
+45-pixman: COPYING
+45-vmaf: LICENSE
+45-vulkan-loader: LICENSE, Vulkan-Headers-LICENSE.md, Vulkan-Headers-LICENSES-Apache-2.0.txt, Vulkan-Headers-LICENSES-MIT.txt
+45-xxhash: LICENSE, cli-COPYING
+45-zstd: COPYING, LICENSE
+50-amf: LICENSE.txt
+50-aom: LICENSE, PATENTS
+50-chromaprint: LICENSE.md
+50-dav1d: COPYING, doc-PATENTS
+50-freetype: LICENSE.TXT, docs-FTL.TXT, docs-GPLv2.TXT
+50-gme: license.gpl2.txt, license.txt
+50-kvazaar: LICENSE, LICENSE.EXT.greatest
+50-lcevcdec: COPYING, LICENSE.md
+50-libaribb24: COPYING
+50-libaribcaption: LICENSE
+50-libass: COPYING
+50-libbluray: COPYING
+50-libjxl: LICENSE, PATENTS, debian-copyright
+50-libmp3lame: lame-COPYING, lame-LICENSE
+50-libopus: COPYING, LICENSE_PLEASE_READ.txt
+50-libplacebo: LICENSE, demos-LICENSE
+50-librist: COPYING
+50-libssh: COPYING
+50-libtheora: COPYING, LICENSE
+50-libva: COPYING
+50-libvpx: LICENSE, PATENTS
+50-libwebp: COPYING, PATENTS
+50-libzmq: LICENSE
+50-onevpl: LICENSE
+50-openal: COPYING, LICENSE-pffft, LICENSE.Apache-2.0.txt, LICENSE.BSD-3-Clause.txt, fmt-11.2.0-LICENSE, gsl-LICENSE
+50-openapv: LICENSE
+50-opencore-amr: LICENSE, opencore-NOTICE
+50-openh264: LICENSE
+50-openjpeg: LICENSE
+50-openmpt: LICENSE
+50-rav1e: LICENSE, PATENTS, ivf-LICENSE, license_template.txt
+50-sdl: LICENSE.txt, test-COPYING, visualtest-COPYING.txt
+50-shaderc: LICENSE, license-checker.cfg, third_party-LICENSE.glslang, third_party-LICENSE.spirv-tools
+50-snappy: COPYING, COPYING.notestdata
+50-soxr: COPYING.LGPL, LICENCE, lsr-tests-COPYING
+50-srt: LICENSE
+50-svtav1: LICENSE-BSD2.md, LICENSE.md, PATENTS.md
+50-twolame: COPYING
+50-uavs3d: COPYING
+50-vapoursynth: COPYING.LESSER
+50-vvenc: LICENSE.txt
+50-zimg: COPYING, graphengine-COPYING
+55-spirv-cross: LICENSE, LICENSES-Apache-2.0.txt, LICENSES-CC-BY-4.0.txt, LICENSES-LicenseRef-KhronosFreeUse.txt, LICENSES-MIT.txt
+60-spirv-headers: LICENSE, LICENSES-CC-BY-4.0.txt, LICENSES-MIT.txt
+96-lv2: COPYING, LICENSES-0BSD.txt, LICENSES-Apache-2.0.txt, LICENSES-CC-BY-1.0.txt, LICENSES-CC-BY-4.0.txt, LICENSES-ISC.txt, LICENSES-MIT.txt, LICENSES-W3C-19980720.txt, LICENSES-W3C-20150513.txt
+96-serd: COPYING, LICENSES-0BSD.txt, LICENSES-BSD-3-Clause.txt, LICENSES-ISC.txt
+96-zix: COPYING, LICENSES-0BSD.txt, LICENSES-ISC.txt
+97-sord: COPYING, LICENSES-0BSD.txt, LICENSES-BSD-3-Clause.txt, LICENSES-ISC.txt
+98-sratom: COPYING, LICENSES-0BSD.txt, LICENSES-ISC.txt
+99-librsvg: COPYING.LIB, gdk-pixbuf-loader-COPYING.LIB, librsvg-c-COPYING.LIB, librsvg-rebind-LICENSE, rsvg-COPYING.LIB, rsvg-bench-COPYING.LIB, rsvg_convert-COPYING.LIB
+99-lilv: COPYING, LICENSES-0BSD.txt, LICENSES-ISC.txt
+ffmpeg-b017be31ff: ffmpeg-b017be31ff-COPYING.GPLv2, ffmpeg-b017be31ff-COPYING.GPLv3, ffmpeg-b017be31ff-COPYING.LGPLv2.1, ffmpeg-b017be31ff-COPYING.LGPLv3, ffmpeg-b017be31ff-LICENSE.md
+FFmpeg-Builds-451e14d68f79: FFmpeg-Builds-LICENSE
+
+No separate notice file (see the headers in the corresponding source):
+50-ffnvcodec

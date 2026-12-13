@@ -1,0 +1,2 @@
+Copied from https://github.com/rustaudio/sample.git at commit 97c3bb9b2363c0b46ac1633858bf1054fd02a980,
+the commit recorded in the published crate.

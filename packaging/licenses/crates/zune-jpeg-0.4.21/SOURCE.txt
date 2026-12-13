@@ -1,0 +1,2 @@
+Copied from https://github.com/etemesi254/zune-image at commit fa2c767a01d7d9373911d0bf63e0588553d67e0e,
+the commit recorded in the published crate.

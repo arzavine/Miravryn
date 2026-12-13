@@ -1,0 +1,24 @@
+[package]
+name = "miravryn-media"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "FFmpeg LGPL dynamic multimedia integration, video demuxing, bounded queue, and HW/SW decoding"
+
+[dependencies]
+cpal = "0.18.2"
+rtrb = "0.4.1"
+crossbeam-channel.workspace = true
+tempfile = "3"
+ffmpeg-next = { version = "9.1", default-features = false, features = ["codec", "format", "software-resampling", "software-scaling"] }
+miravryn-protocol = { path = "../miravryn-protocol" }
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ffmpeg-next = { version = "9.1", default-features = false, features = ["device"] }
+
+[lints]
+workspace = true

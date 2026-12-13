@@ -1,0 +1,20 @@
+# Ignore build artifacts, local caches, and downloaded toolkits
+/target/
+/android/.gradle/
+/android/build/
+/android/server/build/
+!/android/server/build/outputs/miravryn-server.jar
+*.rs.bk
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
+
+# Third-party prebuilt binaries, pre-phase rollback zips, test build output
+/research/phase-00/benchmarks/bin/
+/research/*/rollback/
+/research/phase-04/tmp_test_apk/build/
+__pycache__/
+
+# Generated distribution artifacts
+/dist/

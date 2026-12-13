@@ -1,0 +1,2 @@
+ffmpeg-sys-next declares "WTFPL" in its manifest and ships no license file. LICENSE is the WTFPL
+text from its sibling crate ffmpeg-next 9.1.0 (same authors and project).

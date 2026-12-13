@@ -1,0 +1,3 @@
+The commit recorded in the published crate (0ecf60664df7b8ac7d7aef5f7279d5323027f693) is no longer
+available from https://github.com/iced-rs/iced. LICENSE is the repository license as of commit
+3997291f318a8bc06fa522f5579836fb3feb94df (the other iced 0.14.0 crates).

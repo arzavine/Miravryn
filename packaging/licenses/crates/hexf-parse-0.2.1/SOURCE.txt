@@ -1,0 +1,2 @@
+hexf-parse declares "CC0-1.0" in its manifest; neither the crate nor its repository ships a
+license file. CC0-1.0.txt is the official legal code from creativecommons.org.

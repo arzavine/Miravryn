@@ -1,0 +1,63 @@
+apply plugin: 'com.android.application'
+
+// The workspace Cargo.toml is the single source of the version.
+def miravrynVersion = (rootProject.file('../Cargo.toml').text =~ /(?m)^version = "([^"]+)"/)[0][1]
+def versionNumbers = miravrynVersion.tokenize('-')[0].tokenize('.').collect { it as int }
+
+android {
+    namespace = 'com.miravryn.server'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.miravryn.server'
+        minSdk = 21
+        targetSdk = 36
+        versionCode = versionNumbers[0] * 10000 + versionNumbers[1] * 100 + versionNumbers[2]
+        versionName = miravrynVersion
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+        }
+    }
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+    }
+
+    lint {
+        disable 'UseRequiresApi'
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Copies the assembled APK to the JAR name the desktop client looks for. Distributed packages
+// use the release variant.
+['Debug', 'Release'].each { variant ->
+    def type = variant.toLowerCase()
+    def apkName = type == 'release' ? 'server-release-unsigned.apk' : 'server-debug.apk'
+    tasks.register("sync${variant}ServerJar") {
+        // A plain copy: declaring outputs/ as a task output would overlap the APK directory.
+        doLast {
+            def apk = layout.buildDirectory.file("outputs/apk/${type}/${apkName}").get().asFile
+            def jar = layout.buildDirectory.file('outputs/miravryn-server.jar').get().asFile
+            java.nio.file.Files.copy(apk.toPath(), jar.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+    }
+    afterEvaluate {
+        tasks.named("assemble${variant}").configure {
+            finalizedBy("sync${variant}ServerJar")
+        }
+    }
+}

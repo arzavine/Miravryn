@@ -1,0 +1,2 @@
+Copied from https://github.com/iced-rs/iced at commit 38237dd294da3256c2ac4d3f8288fc73956c91e0,
+the commit recorded in the published crate.

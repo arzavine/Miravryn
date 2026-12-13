@@ -1,0 +1,2 @@
+<!-- Headless Android server executed directly by app_process (not installed as a launcher app) -->
+<manifest />

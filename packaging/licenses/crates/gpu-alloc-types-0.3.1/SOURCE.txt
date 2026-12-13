@@ -1,0 +1,2 @@
+Copied from https://github.com/zakarumych/gpu-alloc at commit 7ddd1fe576fcfc503347eb97e476a47581479f22,
+the commit recorded in the published crate.

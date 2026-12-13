@@ -1,0 +1,2 @@
+Copied from https://github.com/zakarumych/gpu-descriptor at commit bb28b4e55b742e0ea3e7a0968e7ee6287ba0e06a,
+the commit recorded in the published crate.

@@ -1,0 +1,2 @@
+Copied from https://github.com/gfx-rs/rspirv at commit e91a5debc10c395b36db7721dfff6326d697a1e2,
+the commit recorded in the published crate.
