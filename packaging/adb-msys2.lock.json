@@ -1,0 +1,139 @@
+{
+ "files": {
+  "mingw-w64-android-tools-37.0.0-2.src.tar.zst": "9e3e89c52a53c93944a4c70071e84f3297f55012675ff1c50792bdabeba6cdb7",
+  "mingw-w64-gcc-16.2.0-7.src.tar.zst": "bdd1b2cd820cd67d38b42a174180bdd589b80b97af1a8b042d6c4da9176bac93",
+  "mingw-w64-ucrt-x86_64-abseil-cpp-20260817.0-1-any.pkg.tar.zst": "7808e122c744a56bdf1fc8a2f444942a7bc06c1a08053dc4fecac324515039a6",
+  "mingw-w64-ucrt-x86_64-android-tools-37.0.0-2-any.pkg.tar.zst": "cba2e7ea759c7ac2bd537cad771c945d6a28b1cecd18098817c6178de7e039e0",
+  "mingw-w64-ucrt-x86_64-brotli-1.2.1-1-any.pkg.tar.zst": "e3257d4303fc0aca4c64f702d4c8cd766a321351c5e61927631c30bfdf2e7536",
+  "mingw-w64-ucrt-x86_64-fmt-12.2.1-1-any.pkg.tar.zst": "ef3b7d1d45e8725441232036b6a3cfbdb873a0b72577e8febe1f23816a9e6015",
+  "mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst": "bc0ae31c582e0847964b4c8c4b55bb2404a9b7ddce7ebf0b176b6693b76e0c62",
+  "mingw-w64-ucrt-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst": "4dd4b216b0e92ffa160127dd50620372609e98cb219ff1c5dcb9b3fbfe153253",
+  "mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst": "521ff237e112e56378d0a29457e88dabdccc1d8d1718d26cd813ab22e25ea875",
+  "mingw-w64-ucrt-x86_64-lz4-1.11.1-3-any.pkg.tar.zst": "0ecc9880b20cf7a1d82bf079a1b4272d9093abfa1a40a299cef4dd9bcf364d4e",
+  "mingw-w64-ucrt-x86_64-pcre2-10.49-2-any.pkg.tar.zst": "44ca7a873b71f1e6ce2b7b671d60bc067249009bd6c732733caa822153ebc4f9",
+  "mingw-w64-ucrt-x86_64-protobuf-36.2-2-any.pkg.tar.zst": "82a4e50d9058a90536960dd3d0cdaeb8e25be1b00b6afc87e3d8b5ab32a19864",
+  "mingw-w64-ucrt-x86_64-zlib-1.4-3-any.pkg.tar.zst": "6fdf77245cf360cb487e5494178092fc6108fdc6271f8c058af84cf679be9356",
+  "mingw-w64-ucrt-x86_64-zstd-1.6.0-1-any.pkg.tar.zst": "d3595d9ea9f2f8dc40c497c7386a4a666479833d9b46cc3a4ea8b70cf524e0e5"
+ },
+ "runtime": {
+  "mingw-w64-ucrt-x86_64-abseil-cpp-20260817.0-1-any.pkg.tar.zst": {
+   "files": [
+    "libabsl_base-2608.0.0.dll",
+    "libabsl_city-2608.0.0.dll",
+    "libabsl_cord-2608.0.0.dll",
+    "libabsl_cord_internal-2608.0.0.dll",
+    "libabsl_cordz_handle-2608.0.0.dll",
+    "libabsl_cordz_info-2608.0.0.dll",
+    "libabsl_crc32c-2608.0.0.dll",
+    "libabsl_crc_cord_state-2608.0.0.dll",
+    "libabsl_crc_internal-2608.0.0.dll",
+    "libabsl_die_if_null-2608.0.0.dll",
+    "libabsl_examine_stack-2608.0.0.dll",
+    "libabsl_hash-2608.0.0.dll",
+    "libabsl_hashtablez_sampler-2608.0.0.dll",
+    "libabsl_int128-2608.0.0.dll",
+    "libabsl_kernel_timeout_internal-2608.0.0.dll",
+    "libabsl_leak_check-2608.0.0.dll",
+    "libabsl_log_globals-2608.0.0.dll",
+    "libabsl_log_internal_check_op-2608.0.0.dll",
+    "libabsl_log_internal_conditions-2608.0.0.dll",
+    "libabsl_log_internal_format-2608.0.0.dll",
+    "libabsl_log_internal_globals-2608.0.0.dll",
+    "libabsl_log_internal_log_sink_set-2608.0.0.dll",
+    "libabsl_log_internal_message-2608.0.0.dll",
+    "libabsl_log_internal_nullguard-2608.0.0.dll",
+    "libabsl_log_internal_proto-2608.0.0.dll",
+    "libabsl_log_internal_structured_proto-2608.0.0.dll",
+    "libabsl_log_sink-2608.0.0.dll",
+    "libabsl_malloc_internal-2608.0.0.dll",
+    "libabsl_raw_hash_set-2608.0.0.dll",
+    "libabsl_raw_logging_internal-2608.0.0.dll",
+    "libabsl_spinlock_wait-2608.0.0.dll",
+    "libabsl_stacktrace-2608.0.0.dll",
+    "libabsl_status-2608.0.0.dll",
+    "libabsl_statusor-2608.0.0.dll",
+    "libabsl_str_format_internal-2608.0.0.dll",
+    "libabsl_strerror-2608.0.0.dll",
+    "libabsl_strings-2608.0.0.dll",
+    "libabsl_strings_internal-2608.0.0.dll",
+    "libabsl_symbolize-2608.0.0.dll",
+    "libabsl_synchronization-2608.0.0.dll",
+    "libabsl_throw_delegate-2608.0.0.dll",
+    "libabsl_time-2608.0.0.dll",
+    "libabsl_time_zone-2608.0.0.dll",
+    "libabsl_tracing_internal-2608.0.0.dll"
+   ],
+   "license": "Apache-2.0",
+   "name": "abseil-cpp"
+  },
+  "mingw-w64-ucrt-x86_64-android-tools-37.0.0-2-any.pkg.tar.zst": {
+   "files": [
+    "adb.exe",
+    "AdbWinApi.dll",
+    "AdbWinUsbApi.dll"
+   ],
+   "license": "Apache-2.0 and others, with libusb (LGPL-2.1-or-later)",
+   "name": "android-tools"
+  },
+  "mingw-w64-ucrt-x86_64-brotli-1.2.1-1-any.pkg.tar.zst": {
+   "files": [
+    "libbrotlicommon.dll",
+    "libbrotlidec.dll",
+    "libbrotlienc.dll"
+   ],
+   "license": "MIT",
+   "name": "brotli"
+  },
+  "mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst": {
+   "files": [
+    "libgcc_s_seh-1.dll"
+   ],
+   "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "name": "libgcc"
+  },
+  "mingw-w64-ucrt-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst": {
+   "files": [
+    "libstdc++-6.dll"
+   ],
+   "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "name": "libstdc++"
+  },
+  "mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst": {
+   "files": [
+    "libwinpthread-1.dll"
+   ],
+   "license": "MIT AND BSD-3-Clause",
+   "name": "libwinpthread"
+  },
+  "mingw-w64-ucrt-x86_64-lz4-1.11.1-3-any.pkg.tar.zst": {
+   "files": [
+    "liblz4.dll"
+   ],
+   "license": "BSD-2-Clause",
+   "name": "lz4"
+  },
+  "mingw-w64-ucrt-x86_64-protobuf-36.2-2-any.pkg.tar.zst": {
+   "files": [
+    "libprotobuf.dll",
+    "libutf8_validity.dll"
+   ],
+   "license": "BSD-3-Clause",
+   "name": "protobuf"
+  },
+  "mingw-w64-ucrt-x86_64-zlib-1.4-3-any.pkg.tar.zst": {
+   "files": [
+    "zlib1.dll"
+   ],
+   "license": "Zlib",
+   "name": "zlib"
+  },
+  "mingw-w64-ucrt-x86_64-zstd-1.6.0-1-any.pkg.tar.zst": {
+   "files": [
+    "libzstd.dll"
+   ],
+   "license": "BSD-3-Clause",
+   "name": "zstd"
+  }
+ },
+ "version": "37.0.0-2"
+}

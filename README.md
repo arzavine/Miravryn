@@ -90,7 +90,7 @@ You need Windows with:
 - LLVM (for `libclang`);
 - the FFmpeg 8.1 LGPL shared SDK, for example from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds);
 - JDK 17 or later, Gradle 9 and the Android SDK (platform 36 and platform-tools);
-- Inno Setup 6 for the installer.
+- Python 3.14 and Inno Setup 6 for packaging.
 
 ```powershell
 gradle -p android :server:assembleRelease
@@ -100,8 +100,14 @@ gradle -p android :server:assembleRelease
 $env:FFMPEG_DIR = "C:\path\to\ffmpeg-8.1-lgpl-shared"; cargo build --release
 ```
 
+Packaging also needs the pinned ADB runtime, prepared once:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1
+python scripts\fetch-adb.py C:\path\to\work C:\path\to\adb-runtime
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1 -AdbDir C:\path\to\adb-runtime
 ```
 
 The last command builds the release packages into `dist\windows`; see [packaging/README.md](packaging/README.md).

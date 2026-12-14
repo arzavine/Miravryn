@@ -4,10 +4,11 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1
 #
 # Prerequisites (build machine only): Rust (MSVC), Windows SDK, LLVM (libclang), the FFmpeg
-# LGPL shared SDK, Android platform-tools, the built Android server JAR and Inno Setup 6.
+# LGPL shared SDK, the ADB runtime from scripts/fetch-adb.py, the built Android server JAR and
+# Inno Setup 6.
 param(
     [string]$FfmpegDir = $(if ($env:FFMPEG_DIR) { $env:FFMPEG_DIR } else { "D:\Tools\ffmpeg-8.1-lgpl-shared" }),
-    [string]$PlatformTools,
+    [string]$AdbDir = $(if ($env:MIRAVRYN_ADB_DIR) { $env:MIRAVRYN_ADB_DIR } else { "D:\Tools\miravryn-adb-37.0.0" }),
     [string]$Iscc,
     [switch]$SkipBuild,
     [switch]$SkipInstaller
@@ -29,11 +30,6 @@ $cargoBin = Join-Path $env:USERPROFILE ".cargo\bin"
 if (Test-Path $cargoBin) { $env:PATH = "$cargoBin;$env:PATH" }
 
 # --- Prerequisites ---------------------------------------------------------------------------
-# The redistributed ADB is pinned: its matching source is published with the release.
-$AdbVersion = "35.0.2"
-if (-not $PlatformTools) {
-    $PlatformTools = if ($env:MIRAVRYN_PLATFORM_TOOLS) { $env:MIRAVRYN_PLATFORM_TOOLS } else { "D:\Tools\platform-tools-$AdbVersion" }
-}
 if (-not $Iscc) {
     $Iscc = @(
         "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
@@ -45,7 +41,6 @@ $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" 
     Sort-Object FullName | Select-Object -Last 1
 
 $ffmpegDlls = @("avcodec-62.dll", "avformat-62.dll", "avutil-60.dll", "swresample-6.dll", "swscale-9.dll")
-$adbFiles = @("adb.exe", "AdbWinApi.dll", "AdbWinUsbApi.dll")
 
 $missing = @()
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { $missing += "cargo (rustup, MSVC toolchain)" }
@@ -54,14 +49,19 @@ foreach ($dll in $ffmpegDlls) {
     if (-not (Test-Path (Join-Path $FfmpegDir "bin\$dll"))) { $missing += "$dll in $FfmpegDir\bin (-FfmpegDir)" }
 }
 if (-not (Test-Path (Join-Path $FfmpegDir "LICENSE.txt"))) { $missing += "FFmpeg LICENSE.txt in $FfmpegDir" }
-foreach ($file in ($adbFiles + "NOTICE.txt")) {
-    if (-not $PlatformTools -or -not (Test-Path (Join-Path $PlatformTools $file))) {
-        $missing += "$file in Android platform-tools (-PlatformTools)"
+$adbListing = Join-Path $AdbDir "runtime.json"
+$adbFiles = @()
+if (Test-Path $adbListing) {
+    $adbRuntime = Get-Content $adbListing -Raw | ConvertFrom-Json
+    $adbFiles = @($adbRuntime.files)
+    foreach ($item in $adbFiles) {
+        $path = Join-Path $AdbDir $item.file
+        if (-not (Test-Path $path) -or (Get-FileHash -LiteralPath $path).Hash -ne $item.sha256) {
+            $missing += "$($item.file) with the recorded checksum in $AdbDir"
+        }
     }
-}
-$adbProperties = Join-Path "$PlatformTools" "source.properties"
-if (-not (Test-Path $adbProperties) -or (Get-Content $adbProperties -Raw) -notmatch "Pkg\.Revision=$([regex]::Escape($AdbVersion))\s") {
-    $missing += "Android platform-tools $AdbVersion exactly (-PlatformTools or MIRAVRYN_PLATFORM_TOOLS)"
+} else {
+    $missing += "ADB runtime in $AdbDir (python scripts/fetch-adb.py <work-dir> $AdbDir)"
 }
 if (-not (Test-Path $Jar)) { $missing += "$Jar (gradle -p android :server:assembleRelease)" }
 if (-not $SkipInstaller -and -not $Iscc) { $missing += "Inno Setup 6 ISCC.exe (-Iscc, or -SkipInstaller)" }
@@ -199,8 +199,8 @@ $ffmpegId = ([regex]'ffmpeg version (\S+)').Match($ffmpegVersion).Groups[1].Valu
 foreach ($dll in $ffmpegDlls) {
     Add-Component (Join-Path $FfmpegDir "bin\$dll") $dll "FFmpeg $ffmpegId (BtbN win64 lgpl-shared)" "LGPL-3.0-or-later"
 }
-foreach ($file in $adbFiles) {
-    Add-Component (Join-Path $PlatformTools $file) $file "Android SDK platform-tools $AdbVersion" "Apache-2.0 and others, see platform-tools-NOTICE.txt"
+foreach ($item in $adbFiles) {
+    Add-Component (Join-Path $AdbDir $item.file) $item.file $item.origin $item.license
 }
 
 # Licenses and notices
@@ -209,7 +209,7 @@ Copy-Item (Join-Path $Repo "TRADEMARK_POLICY.md") "$Stage\licenses\TRADEMARK_POL
 Copy-Item (Join-Path $Repo "THIRD_PARTY_NOTICES.md") "$Stage\licenses\THIRD_PARTY_NOTICES.md"
 Copy-Item (Join-Path $Repo "packaging\licenses\scrcpy-Apache-2.0.txt") "$Stage\licenses\scrcpy-Apache-2.0.txt"
 Copy-Item (Join-Path $FfmpegDir "LICENSE.txt") "$Stage\licenses\FFmpeg-LGPL-3.0.txt"
-Copy-Item (Join-Path $PlatformTools "NOTICE.txt") "$Stage\licenses\platform-tools-NOTICE.txt"
+Copy-Item -Recurse (Join-Path $Repo "packaging\licenses\adb-components") "$Stage\licenses\adb-components"
 $commit = ([regex]'-g([0-9a-f]{7,})').Match($ffmpegId).Groups[1].Value
 [System.IO.File]::WriteAllText("$Stage\licenses\FFmpeg-SOURCE.txt", @"
 The FFmpeg DLLs next to this application are unmodified shared libraries from the
@@ -233,10 +233,13 @@ $(([regex]'configuration: (.*)').Match($ffmpegVersion).Groups[1].Value)
 Copy-Item -Recurse (Join-Path $Repo "packaging\licenses\ffmpeg-components") "$Stage\licenses\ffmpeg-components"
 Copy-Item (Join-Path $Repo "packaging\licenses\libusb-LGPL-2.1.txt") "$Stage\licenses\libusb-LGPL-2.1.txt"
 [System.IO.File]::WriteAllText("$Stage\licenses\ADB-SOURCE.txt", @"
-adb.exe, AdbWinApi.dll and AdbWinUsbApi.dll are unmodified binaries from Android SDK
-Platform-Tools $AdbVersion. Their source, and that of the libraries linked into adb.exe
-(including libusb, LGPL-2.1), at AOSP's platform-tools-$AdbVersion tag, is published with
-this Miravryn release as:
+adb.exe and the DLLs listed for ADB in runtime-manifest.json are unmodified binaries from the
+MSYS2 project (ucrt64 android-tools $($adbRuntime.version) and its dependency packages).
+adb.exe contains libusb, licensed under the GNU LGPL 2.1 or later (libusb-LGPL-2.1.txt). You may
+modify it and relink adb.exe; you may also reverse engineer adb.exe to debug such changes.
+
+The source, build recipes, link inputs and instructions are published with this Miravryn
+release as:
 
     Miravryn-$Version-adb-corresponding-source.tar
 "@, $Utf8)

@@ -23,10 +23,11 @@ Some codecs may be covered by patents in some jurisdictions. No patent license o
 
 ## Android Debug Bridge (Windows packages)
 
-- Files: `adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll`, unmodified from Android SDK Platform-Tools 35.0.2.
-- These are open-source components of the Android Open Source Project, mainly under the Apache License 2.0. `adb.exe` also links other libraries, among them libusb under the GNU LGPL version 2.1 (`licenses/libusb-LGPL-2.1.txt`). All notices are in `licenses/platform-tools-NOTICE.txt`.
-- Redistribution basis: section 3.5 of the Android SDK License Agreement states that use, reproduction and distribution of open-source components of the SDK are governed solely by their open-source licenses.
-- Corresponding source at AOSP's `platform-tools-35.0.2` tag, including libusb, is published with each release.
+- Files: `adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll` and the runtime DLLs they need, unmodified from [MSYS2's ucrt64 `android-tools` 37.0.0-2](https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-android-tools) and its dependency packages. `runtime-manifest.json` lists each file with its origin and license. This is not Google's Platform-Tools build.
+- `adb.exe` and the USB DLLs are mainly Apache-2.0 (Android Open Source Project), built with [nmeum/android-tools](https://github.com/nmeum/android-tools). `adb.exe` links libusb statically, under the GNU LGPL version 2.1 or later (`licenses/libusb-LGPL-2.1.txt`).
+- Runtime DLLs: Abseil (Apache-2.0), Protocol Buffers (BSD-3-Clause), Brotli (MIT), LZ4 (BSD-2-Clause), Zstandard (BSD-3-Clause), zlib (Zlib), winpthreads (MIT and BSD-3-Clause), and GCC's `libgcc` and `libstdc++` (GPL-3.0-or-later with the GCC Runtime Library Exception). All notices are in `licenses/adb-components/`.
+- You may modify libusb or any other part and relink `adb.exe`, and reverse engineer it to debug such changes.
+- Corresponding source (android-tools with libusb, GCC, build recipes, the packages linked against and relinking instructions) is published with each release.
 - ADB is a separate program that Miravryn runs; it is not part of Miravryn's code.
 
 ## Rust crates
