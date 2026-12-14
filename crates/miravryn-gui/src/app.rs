@@ -1,5 +1,8 @@
+use miravryn_i18n::{Language, count, english, locale, message as trf, set_locale, tr};
+
 use std::time::{Duration, Instant};
 
+use crate::connectivity::{Connectivity, ManualCode, PairMethod, PairState, WirelessMessage};
 use iced::{
     Subscription, Task, Theme, keyboard, theme,
     widget::{image, svg},
@@ -56,17 +59,17 @@ impl Page {
     pub fn title(self) -> &'static str {
         use Page::*;
         match self {
-            Home => "Overview",
-            Devices => "Devices",
-            Apps => "Applications",
-            Video => "Video & display",
-            Audio => "Audio",
-            Controls => "Controls",
-            Virtual => "Virtual display",
-            Camera => "Camera",
-            Recording => "Recording",
-            Settings => "Settings",
-            About => "About",
+            Home => tr("ui.overview"),
+            Devices => tr("ui.devices"),
+            Apps => tr("ui.applications"),
+            Video => tr("ui.video.display"),
+            Audio => tr("ui.audio"),
+            Controls => tr("ui.controls"),
+            Virtual => tr("ui.virtual.display"),
+            Camera => tr("ui.camera"),
+            Recording => tr("ui.recording"),
+            Settings => tr("ui.settings"),
+            About => tr("ui.about"),
         }
     }
 
@@ -170,7 +173,7 @@ impl Method {
         match self {
             Self::Usb => "USB",
             Self::Wifi => "Wi-Fi",
-            Self::Wireless => "Wireless pairing",
+            Self::Wireless => tr("ui.wireless.pairing"),
         }
     }
 }
@@ -195,6 +198,7 @@ pub enum Message {
     Preset(Preset),
     Restore(usize),
     Appearance(Appearance),
+    Language(Language),
     ReducedEffects(bool),
     Advanced,
     Custom(Field),
@@ -223,12 +227,12 @@ pub enum Message {
     Method(Method),
     Host(String),
     Port(String),
+    WirelessHost(String),
     WirelessPort(String),
-    PairPort(String),
-    Code(String),
-    Pair,
-    Paired(Result<String, String>),
+    PairAddress(String),
+    Code(ManualCode),
     Connect,
+    Wireless(WirelessMessage),
     EnableWifi,
     LoadApps,
     Apps(Result<Vec<AndroidApp>, String>, bool),
@@ -255,24 +259,9 @@ pub enum Message {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Work {
     Refresh,
-    Connect,
-    Pair,
     Apps,
     Cameras,
     Capabilities,
-}
-
-impl Work {
-    pub fn description(self) -> &'static str {
-        match self {
-            Self::Refresh => "Looking for devices…",
-            Self::Connect => "Connecting to Android…",
-            Self::Pair => "Waiting for Android pairing…",
-            Self::Apps => "Reading Android applications…",
-            Self::Cameras => "Reading camera capabilities…",
-            Self::Capabilities => "Reading encoders and displays…",
-        }
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -300,6 +289,26 @@ pub struct Notice {
     pub error: bool,
 }
 
+pub enum RecordResult {
+    Saved(std::path::PathBuf),
+    Missing,
+    Failed(String),
+}
+
+impl RecordResult {
+    pub fn error(&self) -> bool {
+        !matches!(self, Self::Saved(_))
+    }
+
+    pub fn description(&self) -> String {
+        match self {
+            Self::Saved(path) => trf("ui.saved.to.path", &[("path", &path.display().to_string())]),
+            Self::Missing => tr("ui.session.ended.before.a.recording.was.saved").into(),
+            Self::Failed(error) => trf("ui.session_error", &[("error", error)]),
+        }
+    }
+}
+
 pub struct Launcher {
     pub page: Page,
     pub width: f32,
@@ -323,17 +332,19 @@ pub struct Launcher {
     pub show_licenses: bool,
     pub reset_pending: bool,
     pub choosing_folder: bool,
-    pub record_result: Option<Notice>,
+    pub record_result: Option<RecordResult>,
     pub system_theme: theme::Mode,
     pub devices: Vec<AdbDeviceInfo>,
     pub serial: Option<String>,
     pub busy: Option<Work>,
     pub notice: Option<Notice>,
     pub method: Method,
+    pub wireless: Connectivity,
     pub host: String,
     pub port: String,
+    pub wireless_host: String,
     pub wireless_port: String,
-    pub pair_port: String,
+    pub pair_address: String,
     pub code: String,
     pub apps: Option<Vec<AndroidApp>>,
     pub search: String,
@@ -346,21 +357,23 @@ pub struct Launcher {
     pub companion: bool,
     pub volume: Option<u16>,
     pub brightness: Option<u16>,
-    exit: Option<window::Id>,
+    pub(crate) exit: Option<window::Id>,
 }
 
 impl Launcher {
     pub fn boot() -> (Self, Task<Message>) {
-        let (preferences, notice) = match Preferences::load() {
+        let (preferences, preference_error) = match Preferences::load() {
             Ok(preferences) => (preferences, None),
-            Err(error) => (
-                Preferences::default(),
-                Some(Notice {
-                    label: format!("Could not load preferences. Using defaults. {error}"),
-                    error: true,
-                }),
-            ),
+            Err(error) => (Preferences::default(), Some(error)),
         };
+        set_locale(preferences.language.resolve());
+        let notice = preference_error.map(|error| Notice {
+            label: trf(
+                "ui.could.not.load.preferences.using.defaults.error",
+                &[("error", &error)],
+            ),
+            error: true,
+        });
         let draft = if preferences.restore_setup {
             preferences.setup.clone()
         } else {
@@ -396,10 +409,12 @@ impl Launcher {
             busy: None,
             notice,
             method: Method::Usb,
+            wireless: Connectivity::default(),
             host: String::new(),
             port: "5555".into(),
+            wireless_host: String::new(),
             wireless_port: String::new(),
-            pair_port: String::new(),
+            pair_address: String::new(),
             code: String::new(),
             apps: None,
             search: String::new(),
@@ -428,7 +443,7 @@ impl Launcher {
 
     pub fn title(&self) -> String {
         if self.live.is_some() {
-            "Miravryn  ·  Live session".into()
+            tr("ui.miravryn.live.session").into()
         } else {
             "Miravryn".into()
         }
@@ -436,6 +451,7 @@ impl Launcher {
 
     pub fn subscription(&self) -> Subscription<Message> {
         Subscription::batch([
+            self.wireless_subscription(),
             if self.lens.time.is_some() && self.full_glass() {
                 iced::time::every(Duration::from_millis(16)).map(Message::NavFrame)
             } else {
@@ -521,16 +537,32 @@ impl Launcher {
     }
 
     pub fn can_start(&self) -> bool {
-        self.ready().is_some() && self.live.is_none() && self.busy.is_none()
+        self.ready().is_some()
+            && self.live.is_none()
+            && self.busy.is_none()
+            && !self.wireless.busy()
     }
 
     pub fn device_label(device: &AdbDeviceInfo) -> String {
+        let label = Self::device_label_for_storage(device);
+        Self::localized_device_label(&label).to_owned()
+    }
+
+    pub(crate) fn device_label_for_storage(device: &AdbDeviceInfo) -> String {
         device
             .model
             .as_deref()
             .or(device.device.as_deref())
-            .unwrap_or(&device.serial)
+            .unwrap_or(english("ui.android.device"))
             .replace('_', " ")
+    }
+
+    pub(crate) fn localized_device_label(label: &str) -> &str {
+        if label == english("ui.android.device") {
+            tr("ui.android.device")
+        } else {
+            label
+        }
     }
 
     pub fn transport(device: &AdbDeviceInfo) -> &'static str {
@@ -543,15 +575,15 @@ impl Launcher {
 
     pub fn state_label(device: &AdbDeviceInfo) -> &'static str {
         match device.state {
-            AdbDeviceState::Device => "Ready",
-            AdbDeviceState::Unauthorized => "Authorize on Android",
-            AdbDeviceState::Offline => "Offline",
-            _ => "Unavailable",
+            AdbDeviceState::Device => tr("ui.ready"),
+            AdbDeviceState::Unauthorized => tr("ui.authorize.on.android"),
+            AdbDeviceState::Offline => tr("ui.offline"),
+            _ => tr("ui.unavailable"),
         }
     }
 
-    fn refresh(&mut self) -> Task<Message> {
-        if self.busy.is_some() {
+    pub(crate) fn refresh(&mut self) -> Task<Message> {
+        if self.busy.is_some() || self.wireless.busy() {
             return Task::none();
         }
         self.busy = Some(Work::Refresh);
@@ -569,7 +601,7 @@ impl Launcher {
         }
     }
 
-    fn set_devices(&mut self, devices: Vec<AdbDeviceInfo>, connected: bool) {
+    pub(crate) fn set_devices(&mut self, devices: Vec<AdbDeviceInfo>, connected: bool) {
         let still_selected = self
             .serial
             .as_ref()
@@ -586,18 +618,19 @@ impl Launcher {
                     .map(|d| d.serial.clone())
             })
         };
+        self.wireless.update_verified(&devices);
         self.devices = devices;
         self.select(serial);
     }
 
-    fn notice(&mut self, label: impl Into<String>, error: bool) {
+    pub(crate) fn notice(&mut self, label: impl Into<String>, error: bool) {
         self.notice = Some(Notice {
             label: label.into(),
             error,
         });
     }
 
-    fn save(&mut self) -> Result<(), String> {
+    pub(crate) fn save(&mut self) -> Result<(), String> {
         self.preferences.serial = self.serial.clone();
         if self.preferences.restore_setup {
             self.preferences.setup = self.draft.clone();
@@ -675,7 +708,7 @@ impl Launcher {
             return Task::none();
         }
         let device = self.ready().expect("ready already checked");
-        let label = Self::device_label(device);
+        let label = Self::device_label_for_storage(device);
         let serial = device.serial.clone();
         let mut draft = self.draft.clone();
         draft.source = source;
@@ -702,8 +735,8 @@ impl Launcher {
                 .and_then(|apps| apps.iter().find(|app| &app.package == package))
         });
         let heading = target_app.map_or_else(
-            || format!("{source} · {label}"),
-            |entry| format!("{} · {source}", entry.name),
+            || format!("{} · {label}", english(source.label_id())),
+            |entry| format!("{} · {}", entry.name, english(source.label_id())),
         );
         let recent_app = app.as_ref().map(|package| RecentApp {
             package: package.clone(),
@@ -713,6 +746,7 @@ impl Launcher {
             device: serial.clone(),
             setup: launch_setup,
             app,
+            locale: locale(),
         }) {
             Ok((handle, events)) => {
                 self.volume = None;
@@ -746,7 +780,10 @@ impl Launcher {
                 self.preferences.recent.truncate(4);
                 self.update_recent_icons();
                 if let Err(error) = self.save() {
-                    self.notice(format!("Could not save preferences. {error}"), true);
+                    self.notice(
+                        trf("ui.could.not.save.preferences.error", &[("error", &error)]),
+                        true,
+                    );
                 }
                 Task::run(events, Message::Event)
             }
@@ -780,15 +817,19 @@ impl Launcher {
                         live.state = LiveState::Stopping;
                     }
                     Ok(()) => {}
-                    Err(error) => {
-                        self.notice(format!("Could not reach the Live Surface. {error}"), true)
-                    }
+                    Err(error) => self.notice(
+                        trf(
+                            "ui.could.not.reach.the.live.surface.error",
+                            &[("error", &error)],
+                        ),
+                        true,
+                    ),
                 }
             }
         }
     }
 
-    fn scroll_top(page: Page) -> Task<Message> {
+    pub(crate) fn scroll_top(page: Page) -> Task<Message> {
         iced::widget::operation::scroll_to(
             format!("page-{page:?}"),
             iced::widget::scrollable::AbsoluteOffset { x: 0.0, y: 0.0 },
@@ -798,6 +839,7 @@ impl Launcher {
     pub fn update(&mut self, message: Message) -> Task<Message> {
         use Message::*;
         match message {
+            Wireless(message) => return self.update_wireless(message),
             Resize(size) => {
                 self.width = size.width;
                 self.window_size = size;
@@ -831,6 +873,9 @@ impl Launcher {
             Go(page) => {
                 self.expanded_choices = None;
                 let changed = self.page != page;
+                if changed && self.page == Page::Devices {
+                    self.stop_wireless_page();
+                }
                 if self.page != page {
                     self.advanced = false;
                     self.reset_pending = false;
@@ -849,6 +894,13 @@ impl Launcher {
                 };
                 if page == Page::Apps && self.apps.is_none() {
                     return Task::batch([top, self.update(LoadApps)]);
+                }
+                if page == Page::Devices
+                    && self.method == crate::app::Method::Wireless
+                    && self.wireless.mode == PairMethod::Qr
+                    && matches!(self.wireless.state, PairState::Idle | PairState::Cancelled)
+                {
+                    return Task::batch([top, self.update_wireless(WirelessMessage::Generate)]);
                 }
                 return top;
             }
@@ -922,12 +974,35 @@ impl Launcher {
             Restore(index) => {
                 if let Some(recent) = self.preferences.recent.get(index) {
                     self.draft = recent.draft.clone();
-                    self.notice("Recent configuration loaded.", false);
+                    self.notice(tr("ui.recent.configuration.loaded"), false);
                 }
             }
             Appearance(value) => {
                 self.preferences.appearance = value;
                 self.lens = NavLens::new(self.page);
+                if let Err(error) = self.save() {
+                    self.notice(error, true);
+                }
+            }
+            Language(value) => {
+                self.preferences.language = value;
+                let locale = value.resolve();
+                set_locale(locale);
+                self.notice = None;
+                if matches!(self.wireless.state, PairState::Error(_)) {
+                    self.wireless.state = PairState::Idle;
+                }
+                if let Some(live) = &mut self.live {
+                    if let Err(error) = live.handle.send(Action::Locale(locale)) {
+                        self.notice(
+                            trf(
+                                "ui.could.not.reach.the.live.surface.error",
+                                &[("error", &error)],
+                            ),
+                            true,
+                        );
+                    }
+                }
                 if let Err(error) = self.save() {
                     self.notice(error, true);
                 }
@@ -947,7 +1022,13 @@ impl Launcher {
             ToggleLicenses => self.show_licenses = !self.show_licenses,
             OpenDocument(path) => {
                 if let Err(error) = crate::folder::open_document(&path) {
-                    self.notice(format!("Could not open {}. {error}", path.display()), true);
+                    self.notice(
+                        trf(
+                            "ui.could.not.open.path.error",
+                            &[("path", &path.display().to_string()), ("error", &error)],
+                        ),
+                        true,
+                    );
                 }
             }
             ConfirmReset => self.reset_pending = true,
@@ -1014,24 +1095,31 @@ impl Launcher {
             RefreshOnOpen(value) => self.preferences.refresh_on_open = value,
             RestoreSetup(value) => self.preferences.restore_setup = value,
             Save => match self.save() {
-                Ok(()) => self.notice("Preferences saved.", false),
-                Err(error) => self.notice(format!("Could not save preferences. {error}"), true),
+                Ok(()) => self.notice(tr("ui.preferences.saved"), false),
+                Err(error) => self.notice(
+                    trf("ui.could.not.save.preferences.error", &[("error", &error)]),
+                    true,
+                ),
             },
             Reset if self.reset_pending => {
                 self.reset_pending = false;
                 self.draft = Draft::default();
-                self.notice("Session options reset to Balanced defaults.", false);
+                self.notice(tr("ui.session.options.reset.to.balanced.defaults"), false);
             }
             Close(id) => {
+                self.wireless.cancel_all();
                 let _ = self.save();
-                if self.live.is_none() {
+                if self.live.is_none() && !self.wireless.busy() {
                     return window::close(id);
                 }
                 self.exit = Some(id);
-                self.live_action(Action::Stop);
+                if self.live.is_some() {
+                    self.live_action(Action::Stop);
+                }
             }
             Refresh => {
                 self.notice = None;
+                self.wireless.discovery_error = false;
                 return self.refresh();
             }
             SelectDevice(serial) => {
@@ -1048,7 +1136,7 @@ impl Launcher {
                     Ok(devices) => {
                         self.set_devices(devices, connected);
                         if connected {
-                            self.notice("Android connection ready.", false);
+                            self.notice(tr("ui.android.connection.ready"), false);
                         }
                         if self.page == Page::Apps && self.apps.is_none() {
                             return self.update(LoadApps);
@@ -1069,31 +1157,35 @@ impl Launcher {
                 }
             }
             Method(method) => {
+                if method != crate::app::Method::Wireless {
+                    self.wireless.cancel_pairing();
+                    self.code.clear();
+                }
                 self.method = method;
                 self.notice = None;
+                if method == crate::app::Method::Wireless
+                    && self.wireless.mode == PairMethod::Qr
+                    && matches!(self.wireless.state, PairState::Idle | PairState::Cancelled)
+                {
+                    return Task::batch([
+                        Self::scroll_top(Page::Devices),
+                        self.update_wireless(WirelessMessage::Generate),
+                    ]);
+                }
+                return Self::scroll_top(Page::Devices);
             }
             Host(value) => self.host = value,
             Port(value) => self.port = value,
+            WirelessHost(value) => self.wireless_host = value,
             WirelessPort(value) => self.wireless_port = value,
-            PairPort(value) => self.pair_port = value,
-            Code(value) => self.code = value.chars().take(6).collect(),
-            Pair if self.busy.is_none() => match backend::endpoint(&self.host, &self.pair_port) {
-                Ok(address) => {
-                    self.busy = Some(Work::Pair);
-                    let code = std::mem::take(&mut self.code);
-                    return backend::background(move || backend::pair(address, code), Paired);
-                }
-                Err(error) => self.notice(error, true),
-            },
-            Paired(result) => {
-                self.busy = None;
-                match result {
-                    Ok(message) => self.notice(message, false),
-                    Err(error) => self.notice(error, true),
-                }
-            }
+            PairAddress(value) => self.pair_address = value,
+            Code(value) => self.code = value.0,
             Connect if self.busy.is_none() => match backend::endpoint(
-                &self.host,
+                if self.method == crate::app::Method::Wireless {
+                    &self.wireless_host
+                } else {
+                    &self.host
+                },
                 if self.method == crate::app::Method::Wireless {
                     &self.wireless_port
                 } else {
@@ -1101,11 +1193,7 @@ impl Launcher {
                 },
             ) {
                 Ok(address) => {
-                    self.busy = Some(Work::Connect);
-                    return backend::background(
-                        move || backend::connect(address, None),
-                        |result| Devices(result, true),
-                    );
+                    return self.update_wireless(WirelessMessage::ConnectManual(address));
                 }
                 Err(error) => self.notice(error, true),
             },
@@ -1115,11 +1203,7 @@ impl Launcher {
                     .filter(|d| d.transport_kind == AdbTransportKind::Usb)
                     .map(|d| d.serial.clone())
                 {
-                    self.busy = Some(Work::Connect);
-                    return backend::background(
-                        move || backend::connect(String::new(), Some(serial)),
-                        |result| Devices(result, true),
-                    );
+                    return self.update_wireless(WirelessMessage::EnableClassic(serial));
                 }
             }
             LoadApps
@@ -1243,13 +1327,13 @@ impl Launcher {
                 }
                 let mut details = Vec::new();
                 if frames > 0 {
-                    details.push(format!("{frames} frames"));
+                    details.push(count("session.frame", "ui.count.frames", frames));
                 }
                 if !tier.is_empty() {
                     details.push(tier);
                 }
                 if audio {
-                    details.push("audio received".into());
+                    details.push(tr("ui.audio.received").into());
                 }
                 let detail = if details.is_empty() {
                     String::new()
@@ -1258,23 +1342,23 @@ impl Launcher {
                 };
                 if let Some(path) = recording {
                     if path.is_file() {
-                        self.record_result = Some(Notice {
-                            label: format!("Saved to {}", path.display()),
-                            error: false,
-                        });
                         self.notice(
-                            format!("Recording saved to {}{detail}", path.display()),
+                            trf(
+                                "ui.recording.saved.to.path.detail",
+                                &[("path", &path.display().to_string()), ("detail", &detail)],
+                            ),
                             false,
                         );
+                        self.record_result = Some(RecordResult::Saved(path));
                     } else {
-                        self.record_result = Some(Notice {
-                            label: "Session ended before a recording was saved.".into(),
-                            error: true,
-                        });
-                        self.notice("Session ended before a recording was saved.", true);
+                        self.record_result = Some(RecordResult::Missing);
+                        self.notice(tr("ui.session.ended.before.a.recording.was.saved"), true);
                     }
                 } else {
-                    self.notice(format!("Session ended{detail}"), false);
+                    self.notice(
+                        trf("ui.session.ended.detail", &[("detail", &detail)]),
+                        false,
+                    );
                 }
                 return self.refresh();
             }
@@ -1284,15 +1368,12 @@ impl Launcher {
                     .take()
                     .is_some_and(|live| live.record_path.is_some())
                 {
-                    self.record_result = Some(Notice {
-                        label: error.clone(),
-                        error: true,
-                    });
+                    self.record_result = Some(RecordResult::Failed(error.clone()));
                 }
                 if let Some(id) = self.exit.take() {
                     return window::close(id);
                 }
-                self.notice(error, true);
+                self.notice(trf("ui.session_error", &[("error", &error)]), true);
                 // The device may be what failed; do not keep showing it as ready.
                 return self.refresh();
             }

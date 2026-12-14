@@ -38,15 +38,15 @@ fn test_select_wireless_debugging_mdns_target() {
 #[test]
 fn test_parse_and_select_device_states() {
     let raw = "\
-FAKEUSB0001            device product:S688LN model:itel_S688LN device:itel-S688LN transport_id:1
-192.168.1.50:5555      unauthorized transport_id:2
+FAKEUSB0001            device product:example model:Example_Android device:example-android transport_id:1
+192.0.2.50:5555      unauthorized transport_id:2
 deadbeef               offline transport_id:3
 ";
     let devs = parse_devices_long(raw);
     assert_eq!(devs.len(), 3);
     assert_eq!(devs[0].state, AdbDeviceState::Device);
     assert_eq!(devs[0].transport_kind, AdbTransportKind::Usb);
-    assert_eq!(devs[0].model.as_deref(), Some("itel_S688LN"));
+    assert_eq!(devs[0].model.as_deref(), Some("Example_Android"));
     assert_eq!(devs[1].state, AdbDeviceState::Unauthorized);
     assert_eq!(devs[1].transport_kind, AdbTransportKind::TcpIp);
     assert_eq!(devs[2].state, AdbDeviceState::Offline);

@@ -1,3 +1,5 @@
+use miravryn_i18n::{Language, english, message, tr};
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
@@ -20,11 +22,11 @@ pub enum Appearance {
 impl std::fmt::Display for Appearance {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            Self::Light => "Light",
-            Self::Dark => "Dark",
-            Self::GlassLight => "Liquid Glass Light",
-            Self::GlassDark => "Liquid Glass Dark",
-            Self::System => "System",
+            Self::Light => tr("ui.light"),
+            Self::Dark => tr("ui.dark"),
+            Self::GlassLight => tr("ui.liquid.glass.light"),
+            Self::GlassDark => tr("ui.liquid.glass.dark"),
+            Self::System => tr("ui.system"),
         })
     }
 }
@@ -58,16 +60,20 @@ impl Source {
     pub fn display(self) -> bool {
         matches!(self, Self::Physical | Self::Virtual)
     }
+
+    pub fn label_id(self) -> &'static str {
+        match self {
+            Self::Physical => "ui.device.display",
+            Self::Virtual => "ui.virtual.display",
+            Self::Camera => "ui.device.camera",
+            Self::AudioOnly => "ui.audio.only",
+        }
+    }
 }
 
 impl std::fmt::Display for Source {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(match self {
-            Self::Physical => "Device display",
-            Self::Virtual => "Virtual display",
-            Self::Camera => "Device camera",
-            Self::AudioOnly => "Audio only",
-        })
+        f.write_str(tr(self.label_id()))
     }
 }
 
@@ -203,17 +209,22 @@ impl Preset {
 
     pub fn description(self) -> &'static str {
         match self {
-            Self::Performance => "720 px max · 30 fps · 3 Mbps",
-            Self::Balanced => "1080 px max · 60 fps · 8 Mbps",
-            Self::Quality => "Device resolution · 16 Mbps",
-            Self::Custom => "Your video settings",
+            Self::Performance => tr("ui.720.px.max.30.fps.3.mbps"),
+            Self::Balanced => tr("ui.1080.px.max.60.fps.8.mbps"),
+            Self::Quality => tr("ui.device.resolution.16.mbps"),
+            Self::Custom => tr("ui.your.video.settings"),
         }
     }
 }
 
 impl std::fmt::Display for Preset {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{self:?}")
+        f.write_str(tr(match self {
+            Self::Performance => "preset.performance",
+            Self::Balanced => "preset.balanced",
+            Self::Quality => "preset.quality",
+            Self::Custom => "preset.custom",
+        }))
     }
 }
 
@@ -253,7 +264,11 @@ impl Draft {
 
     fn number<T: std::str::FromStr>(&self, field: Field, label: &str) -> Result<Option<T>, String> {
         self.filled(field)
-            .map(|value| value.parse().map_err(|_| format!("Enter a valid {label}.")))
+            .map(|value| {
+                value
+                    .parse()
+                    .map_err(|_| message("ui.enter.a.valid.value.for.label", &[("label", label)]))
+            })
             .transpose()
     }
 
@@ -349,9 +364,9 @@ impl Draft {
             .filled(Field::RecordDir)
             .map(PathBuf::from)
             .or_else(|| user_home().map(|home| home.join("Videos")))
-            .ok_or("Enter a recording destination.")?;
+            .ok_or(tr("ui.enter.a.recording.destination"))?;
         if !directory.is_dir() {
-            return Err("Choose an existing recording folder.".into());
+            return Err(tr("ui.choose.an.existing.recording.folder").into());
         }
         Ok(directory)
     }
@@ -362,7 +377,7 @@ impl Draft {
         (1..=99999)
             .map(|number| format!("Miravryn-{number:03}"))
             .find(|name| !directory.join(format!("{name}.{format}")).exists())
-            .ok_or_else(|| "Enter a new recording filename.".into())
+            .ok_or_else(|| tr("ui.enter.a.new.recording.filename").into())
     }
 
     pub fn apply(&mut self, preset: Preset) {
@@ -388,7 +403,7 @@ impl Draft {
         }
         let name = self
             .filled(Field::RecordName)
-            .ok_or("Enter a recording filename.")?;
+            .ok_or(tr("ui.enter.a.recording.filename"))?;
         if name.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|'])
             || name == "."
             || name == ".."
@@ -428,22 +443,22 @@ impl Draft {
         let explicit_camera_size =
             self.source == Source::Camera && self.filled(F::CameraSize).is_some();
         config.max_size = if config.video && !flex && !explicit_camera_size {
-            self.number(F::Size, "maximum dimension")?
+            self.number(F::Size, tr("ui.maximum.dimension"))?
         } else {
             None
         };
-        config.max_fps = self.number(F::Fps, "frame rate")?;
+        config.max_fps = self.number(F::Fps, tr("ui.frame.rate.2"))?;
         config.video_bit_rate = self
             .filled(F::VideoRate)
             .map(|value| ui_rate(value, " Mbps", 1_000_000.0, parse_video_bitrate))
             .transpose()?;
-        config.video_codec =
-            VideoCodec::parse_cli(self.value(F::VideoCodec)).ok_or("Choose a video codec.")?;
+        config.video_codec = VideoCodec::parse_cli(self.value(F::VideoCodec))
+            .ok_or(tr("ui.choose.a.video.codec"))?;
         config.video_encoder = self.filled(F::VideoEncoder).map(str::to_owned);
         config.hwdec =
             HwDecMode::parse(self.value(F::Decoder)).map_err(|error| error.to_string())?;
         config.video_buffer_ms = self
-            .number(F::VideoBuffer, "video buffer")?
+            .number(F::VideoBuffer, tr("ui.video.buffer"))?
             .unwrap_or_default();
         config.runtime.display_orientation = DisplayOrientation::parse(self.value(F::Rotation))?;
         config.render_fit = if flex {
@@ -453,10 +468,10 @@ impl Draft {
         };
         config.runtime.disable_screensaver = self.flag(T::DisableScreensaver);
         config.window_title = self.filled(F::Title).map(str::to_owned);
-        config.window_width = self.number(F::WindowWidth, "window width")?;
-        config.window_height = self.number(F::WindowHeight, "window height")?;
-        config.window_x = self.number(F::WindowX, "horizontal window position")?;
-        config.window_y = self.number(F::WindowY, "vertical window position")?;
+        config.window_width = self.number(F::WindowWidth, tr("ui.window.width"))?;
+        config.window_height = self.number(F::WindowHeight, tr("ui.window.height"))?;
+        config.window_x = self.number(F::WindowX, tr("ui.horizontal.window.position"))?;
+        config.window_y = self.number(F::WindowY, tr("ui.vertical.window.position"))?;
         config.fullscreen = self.flag(T::Fullscreen);
         config.always_on_top = self.flag(T::Topmost);
         config.window_borderless = self.flag(T::Borderless);
@@ -468,16 +483,17 @@ impl Draft {
         config.audio.duplicate = self.flag(T::AudioDuplicate);
         config.audio.source =
             (self.value(F::AudioSource) != "auto").then(|| self.value(F::AudioSource).to_owned());
-        config.audio.codec =
-            AudioCodec::parse_cli(self.value(F::AudioCodec)).ok_or("Choose an audio codec.")?;
+        config.audio.codec = AudioCodec::parse_cli(self.value(F::AudioCodec))
+            .ok_or(tr("ui.choose.an.audio.codec"))?;
         config.audio.encoder = self.filled(F::AudioEncoder).map(str::to_owned);
         config.audio.bit_rate = self
             .filled(F::AudioRate)
             .map(|value| ui_rate(value, " kbps", 1_000.0, parse_audio_bitrate))
             .transpose()?;
-        config.audio.buffer_ms = self.number(F::AudioBuffer, "audio buffer")?;
-        config.audio.output_buffer_ms =
-            self.number(F::OutputBuffer, "output buffer")?.unwrap_or(10);
+        config.audio.buffer_ms = self.number(F::AudioBuffer, tr("ui.audio.buffer"))?;
+        config.audio.output_buffer_ms = self
+            .number(F::OutputBuffer, tr("ui.output.buffer"))?
+            .unwrap_or(10);
 
         config.control = self.source.display() && self.flag(T::Control);
         if config.control {
@@ -504,9 +520,12 @@ impl Draft {
             .and_then(|v| v.strip_suffix('s'))
         {
             Some(seconds) => {
-                Some(scale_number(seconds, 1_000.0, i64::MAX as f64, "screen timeout")? as i64)
+                Some(
+                    scale_number(seconds, 1_000.0, i64::MAX as f64, tr("ui.screen.timeout"))?
+                        as i64,
+                )
             }
-            None => self.number(F::ScreenTimeout, "screen timeout")?,
+            None => self.number(F::ScreenTimeout, tr("ui.screen.timeout"))?,
         };
         config.runtime.no_key_repeat = self.flag(T::NoRepeat);
         config.runtime.prefer_text = self.flag(T::PreferText);
@@ -525,7 +544,7 @@ impl Draft {
             }
             if let Some(crop) = self.filled(F::Crop) {
                 if flex {
-                    return Err("Clear crop in Video & display before using flex resize.".into());
+                    return Err(tr("ui.clear.crop.in.video.display.before.using.flex").into());
                 }
                 let parts = crop
                     .split(':')
@@ -548,10 +567,7 @@ impl Draft {
                         args.push(format!("crop={w}:{h}:{x}:{y}"));
                     }
                     _ => {
-                        return Err(
-                            "Enter a positive crop width and height and non-negative offsets."
-                                .into(),
-                        );
+                        return Err(tr("ui.enter.a.positive.crop.width.and.height.and").into());
                     }
                 }
             }
@@ -561,15 +577,15 @@ impl Draft {
             if !size.is_empty() {
                 validate_size(size)?;
             }
-            let dpi: Option<u16> = self.number(F::Dpi, "display DPI")?;
+            let dpi: Option<u16> = self.number(F::Dpi, tr("ui.display.dpi"))?;
             if dpi == Some(0) {
-                return Err("Display DPI must be positive.".into());
+                return Err(tr("ui.display.dpi.must.be.positive").into());
             }
             let density = dpi.map_or_else(String::new, |value| format!("/{value}"));
             args.push(format!("new_display={size}{density}"));
             if flex {
                 if !config.control {
-                    return Err("Flex resize requires device control.".into());
+                    return Err(tr("ui.flex.resize.requires.device.control").into());
                 }
                 args.push("flex_display=true".into());
                 config.advanced.flex_display = true;
@@ -586,20 +602,20 @@ impl Draft {
             if let Some(size) = self.filled(F::CameraSize) {
                 validate_size(size)?;
                 if self.filled(F::CameraAspect).is_some() {
-                    return Err("Use a camera resolution or an aspect ratio.".into());
+                    return Err(tr("ui.use.a.camera.resolution.or.an.aspect.ratio").into());
                 }
                 args.push(format!("camera_size={size}"));
             }
-            let fps: Option<u16> = self.number(F::CameraFps, "camera frame rate")?;
+            let fps: Option<u16> = self.number(F::CameraFps, tr("ui.camera.frame.rate"))?;
             if let Some(fps) = fps {
                 if fps == 0 {
-                    return Err("Camera frame rate must be positive.".into());
+                    return Err(tr("ui.camera.frame.rate.must.be.positive").into());
                 }
                 args.push(format!("camera_fps={fps}"));
             }
             if self.flag(T::HighSpeed) {
                 if fps.is_none() {
-                    return Err("Enter a camera frame rate for high-speed capture.".into());
+                    return Err(tr("ui.enter.a.camera.frame.rate.for.high.speed").into());
                 }
                 args.push("camera_high_speed=true".into());
             }
@@ -617,9 +633,7 @@ impl Draft {
         }
         if let Some(app) = app {
             if !config.control || app.len() > miravryn_core::START_APP_NAME_MAX_LEN {
-                return Err(
-                    "Launching an app requires a valid package and display control.".into(),
-                );
+                return Err(tr("ui.launching.an.app.requires.a.valid.package.and").into());
             }
             config.advanced.start_app = Some(app);
         }
@@ -628,10 +642,12 @@ impl Draft {
         if config.record_path.is_some() {
             config.record_format = Some(
                 RecordFormat::parse(self.value(F::RecordFormat))
-                    .ok_or("Choose a supported recording format.")?,
+                    .ok_or(tr("ui.choose.a.supported.recording.format"))?,
             );
         }
-        config.validate().map_err(|error| error.to_string())
+        config
+            .validate()
+            .map_err(|error| message("ui.session_error", &[("error", &error.to_string())]))
     }
 }
 
@@ -642,7 +658,7 @@ fn scale_number(raw: &str, factor: f64, upper: f64, label: &str) -> Result<u64, 
         .map(|value| (value * factor).round())
         .filter(|value| value.is_finite() && *value >= 0.0 && *value <= upper)
         .map(|value| value as u64)
-        .ok_or_else(|| format!("Enter a valid {label}."))
+        .ok_or_else(|| message("ui.enter.a.valid.value.for.label", &[("label", label)]))
 }
 
 fn ui_rate(
@@ -665,7 +681,7 @@ fn validate_size(value: &str) -> Result<(), String> {
     }) {
         Ok(())
     } else {
-        Err("Enter a resolution as widthxheight, for example 1080x1920.".into())
+        Err(tr("ui.enter.a.resolution.as.widthxheight.for.example.1080x1920").into())
     }
 }
 
@@ -684,7 +700,23 @@ pub struct Recent {
 impl Recent {
     pub fn legacy_app_name(&self) -> Option<&str> {
         let (name, source) = self.label.rsplit_once(" · ")?;
-        (source == self.draft.source.to_string()).then_some(name)
+        (source == english(self.draft.source.label_id())).then_some(name)
+    }
+
+    pub fn display_label(&self) -> String {
+        let id = self.draft.source.label_id();
+        if let Some(app) = self.legacy_app_name() {
+            format!("{app} · {}", tr(id))
+        } else if let Some(device) = self
+            .label
+            .strip_prefix(english(id))
+            .and_then(|rest| rest.strip_prefix(" · "))
+        {
+            let device = crate::app::Launcher::localized_device_label(device);
+            format!("{} · {device}", tr(id))
+        } else {
+            self.label.clone()
+        }
     }
 }
 
@@ -697,6 +729,7 @@ pub struct RecentApp {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Preferences {
+    pub language: Language,
     pub appearance: Appearance,
     pub reduced_effects: bool,
     pub refresh_on_open: bool,
@@ -704,11 +737,13 @@ pub struct Preferences {
     pub serial: Option<String>,
     pub setup: Draft,
     pub recent: Vec<Recent>,
+    pub connections: crate::connectivity::SavedConnections,
 }
 
 impl Default for Preferences {
     fn default() -> Self {
         Self {
+            language: Language::System,
             appearance: Appearance::GlassDark,
             reduced_effects: false,
             refresh_on_open: true,
@@ -716,6 +751,7 @@ impl Default for Preferences {
             serial: None,
             setup: Draft::default(),
             recent: Vec::new(),
+            connections: Default::default(),
         }
     }
 }
@@ -732,7 +768,7 @@ impl Preferences {
                 .or_else(|| user_home().map(|home| home.join(".config")))
         };
         Ok(base
-            .ok_or("Your system configuration directory is unavailable.")?
+            .ok_or(tr("ui.your.system.configuration.directory.is.unavailable"))?
             .join("Miravryn")
             .join("preferences.json"))
     }
@@ -762,6 +798,24 @@ impl Preferences {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn language_preference_round_trips_with_existing_settings() {
+        let mut old: Preferences = serde_json::from_str(
+            r#"{"appearance":"GlassLight","reduced_effects":true,"refresh_on_open":false}"#,
+        )
+        .unwrap();
+        assert_eq!(old.language, Language::System);
+        for language in Language::ALL {
+            old.language = language;
+            let read: Preferences =
+                serde_json::from_slice(&serde_json::to_vec(&old).unwrap()).unwrap();
+            assert_eq!(read.language, language);
+            assert_eq!(read.appearance, Appearance::GlassLight);
+            assert!(read.reduced_effects);
+            assert!(!read.refresh_on_open);
+        }
+    }
 
     #[test]
     fn legacy_recents_distinguish_app_names_from_device_names() {

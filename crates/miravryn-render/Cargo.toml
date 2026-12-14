@@ -9,6 +9,7 @@ description = "wgpu GPU video presentation, Windows D3D12/NV12 interop, and nati
 
 [dependencies]
 miravryn-media = { path = "../miravryn-media" }
+miravryn-i18n = { path = "../miravryn-i18n" }
 png = "0.18"
 pollster = "1.0"
 raw-window-handle = "0.6"

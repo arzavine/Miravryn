@@ -1,3 +1,5 @@
+use miravryn_i18n::{Language, count, decimal, message as trf, tr};
+
 use iced::{
     Alignment, Color, ContentFit,
     Length::{Fill, FillPortion},
@@ -22,48 +24,51 @@ const SIDEBAR_WIDTH: f32 = 192.0;
 const PAGE_WIDTH: f32 = 1130.0;
 const PAGE_GUTTER: f32 = 26.0;
 const CAPTURE_ORIENTATION: &[(&str, &str)] = &[
-    ("auto", "Follow device"),
+    ("auto", "@ui.follow.device"),
     ("0", "0°"),
     ("90", "90°"),
     ("180", "180°"),
     ("270", "270°"),
-    ("@", "Lock at start"),
-    ("@0", "Lock at 0°"),
-    ("@90", "Lock at 90°"),
-    ("@180", "Lock at 180°"),
-    ("@270", "Lock at 270°"),
-    ("flip0", "Flip horizontally"),
-    ("flip90", "Flip and rotate 90°"),
-    ("flip180", "Flip and rotate 180°"),
-    ("flip270", "Flip and rotate 270°"),
-    ("@flip0", "Lock flipped 0°"),
-    ("@flip90", "Lock flipped 90°"),
-    ("@flip180", "Lock flipped 180°"),
-    ("@flip270", "Lock flipped 270°"),
+    ("@", "@ui.lock.at.start"),
+    ("@0", "@ui.lock.at.0"),
+    ("@90", "@ui.lock.at.90"),
+    ("@180", "@ui.lock.at.180"),
+    ("@270", "@ui.lock.at.270"),
+    ("flip0", "@ui.flip.horizontally"),
+    ("flip90", "@ui.flip.and.rotate.90"),
+    ("flip180", "@ui.flip.and.rotate.180"),
+    ("flip270", "@ui.flip.and.rotate.270"),
+    ("@flip0", "@ui.lock.flipped.0"),
+    ("@flip90", "@ui.lock.flipped.90"),
+    ("@flip180", "@ui.lock.flipped.180"),
+    ("@flip270", "@ui.lock.flipped.270"),
 ];
 const VIEWER_ORIENTATION: &[(&str, &str)] = &[
     ("0", "0°"),
     ("90", "90°"),
     ("180", "180°"),
     ("270", "270°"),
-    ("flip0", "Flip horizontally"),
-    ("flip90", "Flip and rotate 90°"),
-    ("flip180", "Flip and rotate 180°"),
-    ("flip270", "Flip and rotate 270°"),
+    ("flip0", "@ui.flip.horizontally"),
+    ("flip90", "@ui.flip.and.rotate.90"),
+    ("flip180", "@ui.flip.and.rotate.180"),
+    ("flip270", "@ui.flip.and.rotate.270"),
 ];
 const AUDIO_SOURCES: &[(&str, &str)] = &[
-    ("auto", "Automatic"),
-    ("output", "Device output"),
-    ("playback", "App playback"),
-    ("mic", "Microphone"),
-    ("mic-unprocessed", "Unprocessed microphone"),
-    ("mic-camcorder", "Camera microphone"),
-    ("mic-voice-recognition", "Voice recognition microphone"),
-    ("mic-voice-communication", "Voice communication microphone"),
-    ("voice-call", "Call audio"),
-    ("voice-call-uplink", "Call microphone"),
-    ("voice-call-downlink", "Call speaker"),
-    ("voice-performance", "Live performance"),
+    ("auto", "@ui.automatic"),
+    ("output", "@ui.device.output"),
+    ("playback", "@ui.app.playback"),
+    ("mic", "@ui.microphone"),
+    ("mic-unprocessed", "@ui.unprocessed.microphone"),
+    ("mic-camcorder", "@ui.camera.microphone"),
+    ("mic-voice-recognition", "@ui.voice.recognition.microphone"),
+    (
+        "mic-voice-communication",
+        "@ui.voice.communication.microphone",
+    ),
+    ("voice-call", "@ui.call.audio"),
+    ("voice-call-uplink", "@ui.call.microphone"),
+    ("voice-call-downlink", "@ui.call.speaker"),
+    ("voice-performance", "@ui.live.performance"),
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -88,14 +93,18 @@ fn options<'a>(
         .iter()
         .map(|&(key, label)| OptionLabel {
             key: key.to_owned(),
-            label: label.to_owned(),
+            label: label
+                .strip_prefix('@')
+                .map_or_else(|| label.to_owned(), |id| tr(id).to_owned()),
         })
         .collect();
     let selected = items.iter().find(|item| item.key == selected).cloned();
     pick_list(items, selected, move |item| callback(item.key))
-        .placeholder("Choose an option")
+        .placeholder(tr("ui.choose.an.option"))
         .padding([8, 11])
         .text_size(14)
+        .font(style::ui_font(style::REGULAR))
+        .text_shaping(iced::widget::text::Shaping::Advanced)
         .width(Fill)
         .style(move |_, status| style::pick_style(c, status))
         .menu_style(move |_| style::menu_style(c))
@@ -104,16 +113,12 @@ fn options<'a>(
 
 fn audio_source_detail(source: &str) -> &'static str {
     match source {
-        "auto" | "output" => {
-            "Capture device-wide output. Choose app playback to also keep sound on Android where supported."
-        }
-        "playback" => {
-            "Capture supported Android apps. Turn on Keep playback on Android to hear them on the phone."
-        }
+        "auto" | "output" => tr("ui.capture.device.wide.output.choose.app.playback.to"),
+        "playback" => tr("ui.capture.supported.android.apps.turn.on.keep.playback"),
         source if source.starts_with("mic") => {
-            "Capture the phone’s microphone using the chosen Android mode."
+            tr("ui.capture.the.phone.s.microphone.using.the.chosen")
         }
-        _ => "This source depends on Android permissions and device support.",
+        _ => tr("ui.this.source.depends.on.android.permissions.and.device"),
     }
 }
 
@@ -142,11 +147,11 @@ impl Launcher {
     pub fn view(&self) -> View<'_> {
         let c = self.colors();
         let header = row![
-            typeface(self.page.title(), 34, c.ink).font(style::BOLD),
+            typeface(self.page.title(), 34, c.ink).font(style::ui_font(style::BOLD)),
             space::horizontal(),
             if self.page == Page::Home {
                 icon_button(
-                    "Refresh",
+                    tr("ui.refresh"),
                     Icon::Refresh,
                     self.busy.is_none().then_some(Message::Refresh),
                     c,
@@ -155,9 +160,9 @@ impl Launcher {
             } else if self.page == Page::Apps {
                 icon_button(
                     if self.app_in_live_target() {
-                        "Open in session"
+                        tr("ui.open.in.session")
                     } else {
-                        "Launch app"
+                        tr("ui.launch.app")
                     },
                     Icon::Play,
                     self.can_open_app().then_some(Message::OpenApp),
@@ -171,9 +176,9 @@ impl Launcher {
                 space::horizontal().width(0).into()
             } else {
                 let (label, source) = match self.page {
-                    Page::Virtual => ("Start virtual display", Some(Source::Virtual)),
-                    Page::Camera => ("Start camera", Some(Source::Camera)),
-                    _ => ("Start session", None),
+                    Page::Virtual => (tr("ui.start.virtual.display"), Some(Source::Virtual)),
+                    Page::Camera => (tr("ui.start.camera"), Some(Source::Camera)),
+                    _ => (tr("ui.start.session"), None),
                 };
                 icon_button(
                     label,
@@ -217,7 +222,7 @@ impl Launcher {
                         ),
                         typeface(&notice.label, 14, c.ink).width(Fill),
                         action(
-                            typeface("Dismiss", 13, c.muted),
+                            typeface(tr("ui.dismiss"), 13, c.muted),
                             Some(Message::Dismiss),
                             c,
                             B::Navigation(false)
@@ -314,14 +319,14 @@ impl Launcher {
 
     fn title_bar(&self, c: Colors) -> View<'_> {
         let middle = if self.maximized {
-            (Icon::Restore, "Restore down")
+            (Icon::Restore, tr("ui.restore.down"))
         } else {
-            (Icon::Maximize, "Maximize")
+            (Icon::Maximize, tr("ui.maximize"))
         };
         let controls = [
-            (Icon::Minimize, "Minimize", Message::WindowMinimize),
+            (Icon::Minimize, tr("ui.minimize"), Message::WindowMinimize),
             (middle.0, middle.1, Message::WindowToggleMax),
-            (Icon::Close, "Close", Message::WindowClose),
+            (Icon::Close, tr("ui.close"), Message::WindowClose),
         ];
         let mut bar = row![
             container(
@@ -367,9 +372,9 @@ impl Launcher {
         .align_y(Alignment::Center);
         let mut navigation = Column::new().spacing(Page::GROUP_GAP).width(Fill);
         for (label, pages) in [
-            ("Workspace", &Page::WORKSPACE[..]),
-            ("Session setup", &Page::SETUP[..]),
-            ("Preferences", &Page::SYSTEM[..]),
+            (tr("ui.workspace"), &Page::WORKSPACE[..]),
+            (tr("ui.session.setup"), &Page::SETUP[..]),
+            (tr("ui.preferences"), &Page::SYSTEM[..]),
         ] {
             let mut group = Column::new().spacing(Page::ROW_GAP);
             for &page in pages {
@@ -441,7 +446,7 @@ impl Launcher {
         }
         let label = self
             .ready()
-            .map_or("No device ready", |_| "Android device ready");
+            .map_or(tr("ui.no.device.ready"), |_| tr("ui.android.device.ready"));
         let status = row![
             status_dot(if self.ready().is_some() {
                 c.success
@@ -507,44 +512,47 @@ impl Launcher {
         let ready = self.ready();
         let spinner = self.busy == Some(Work::Refresh);
         let caption = if spinner {
-            "Looking for Android devices…"
+            tr("ui.looking.for.android.devices")
         } else if ready.is_some() {
-            "Ready to mirror"
+            tr("ui.ready.to.mirror")
         } else if let Some(device) = device {
             Self::state_label(device)
         } else {
-            "No device connected"
+            tr("ui.no.device.connected")
         };
         let status_color = if ready.is_some() { c.success } else { c.muted };
         let title = device.map(Self::device_label).unwrap_or_else(|| {
             if self.width < 920.0 {
-                "Connect your phone"
+                tr("ui.connect.your.phone")
             } else {
-                "Connect an Android device"
+                tr("ui.connect.an.android.device")
             }
             .into()
         });
         let detail = if let Some(device) = ready {
-            format!("Connected via {}", Self::transport(device))
+            trf(
+                "ui.connected.via.transport",
+                &[("transport", Self::transport(device))],
+            )
         } else if let Some(device) = device {
-            format!(
-                "{} detected. Check the device connection.",
-                Self::transport(device)
+            trf(
+                "ui.device.detected.check.the.device.connection",
+                &[("device", Self::transport(device))],
             )
         } else {
-            "Use a USB cable or connect over your local network.".into()
+            tr("ui.use.a.usb.cable.or.connect.over.your").into()
         };
         let controls = if ready.is_some() {
             row![
                 icon_button(
-                    "Start session",
+                    tr("ui.start.session"),
                     Icon::Play,
                     self.can_start().then_some(Message::Start),
                     c,
                     B::Primary
                 ),
                 label_button(
-                    "Switch device",
+                    tr("ui.switch.device"),
                     Some(Message::Go(Page::Devices)),
                     c,
                     B::Quiet
@@ -553,7 +561,7 @@ impl Launcher {
             .spacing(9)
         } else {
             row![icon_button(
-                "Open Devices",
+                tr("ui.open.devices"),
                 Icon::Arrow,
                 Some(Message::Go(Page::Devices)),
                 c,
@@ -566,7 +574,7 @@ impl Launcher {
                 .align_y(Alignment::Center),
             row![
                 glyph(Icon::Devices, 28.0, c.accent),
-                typeface(title, 30, c.ink).font(style::BOLD)
+                typeface(title, 30, c.ink).font(style::ui_font(style::BOLD))
             ]
             .spacing(9)
             .align_y(Alignment::Center),
@@ -664,13 +672,15 @@ impl Launcher {
         let source = pick_list(Source::ALL, Some(self.draft.source), Message::Source)
             .padding([8, 10])
             .text_size(14)
+            .font(style::ui_font(style::REGULAR))
+            .text_shaping(iced::widget::text::Shaping::Advanced)
             .style(move |_, status| style::pick_style(c, status))
             .menu_style(move |_| style::menu_style(c))
             .width(160);
         let setup = column![
             row![
                 glyph(Icon::Layers, 20.0, c.accent),
-                heading("Session preset", c),
+                heading(tr("ui.session.preset"), c),
                 space::horizontal(),
                 source
             ]
@@ -683,7 +693,7 @@ impl Launcher {
         let mut recent = column![
             row![
                 glyph(Icon::Clock, 20.0, c.accent),
-                heading("Recent configurations", c)
+                heading(tr("ui.recent.configurations"), c)
             ]
             .spacing(8)
             .align_y(Alignment::Center)
@@ -694,7 +704,11 @@ impl Launcher {
                 container(
                     row![
                         glyph(Icon::Clock, 18.0, c.muted),
-                        typeface("Your session configurations will appear here.", 14, c.muted)
+                        typeface(
+                            tr("ui.your.session.configurations.will.appear.here"),
+                            14,
+                            c.muted
+                        )
                     ]
                     .spacing(10)
                     .align_y(Alignment::Center),
@@ -729,8 +743,8 @@ impl Launcher {
                 action(
                     row![
                         container(icon).center(29),
-                        typeface(&item.label, 14, c.ink).width(Fill),
-                        typeface("Load setup", 13, c.accent),
+                        typeface(item.display_label(), 14, c.ink).width(Fill),
+                        typeface(tr("ui.load.setup"), 13, c.accent),
                         glyph(Icon::Arrow, 14.0, c.accent)
                     ]
                     .align_y(Alignment::Center)
@@ -747,75 +761,13 @@ impl Launcher {
     }
 
     fn devices(&self, c: Colors) -> View<'_> {
-        let mut devices = column![
-            row![
-                heading("ADB devices", c),
-                space::horizontal(),
-                icon_button(
-                    "Refresh devices",
-                    Icon::Refresh,
-                    self.busy.is_none().then_some(Message::Refresh),
-                    c,
-                    B::Quiet
-                )
-            ]
-            .align_y(Alignment::Center)
-        ]
-        .spacing(9);
-        if self.devices.is_empty() {
-            devices = devices.push(empty(
-                Icon::Devices,
-                if self.busy == Some(Work::Refresh) {
-                    "Looking for devices…"
-                } else {
-                    "No devices found"
-                },
-                "Enable USB debugging on Android, then connect and refresh.",
-                c,
-            ));
-        }
-        for device in &self.devices {
-            let selected = self.serial.as_ref() == Some(&device.serial);
-            let state = Self::state_label(device);
-            let status = if state == "Ready" { c.success } else { c.muted };
-            devices = devices.push(
-                action(
-                    row![
-                        glyph(
-                            Icon::Devices,
-                            21.0,
-                            if selected { c.accent } else { c.muted }
-                        ),
-                        column![
-                            strong(Self::device_label(device), 15, c.ink),
-                            typeface(
-                                format!("{}  ·  {}", Self::transport(device), device.serial),
-                                12,
-                                c.muted
-                            )
-                        ]
-                        .spacing(3)
-                        .width(Fill),
-                        status_dot(status),
-                        typeface(state, 13, status),
-                        if selected {
-                            View::from(glyph(Icon::Check, 15.0, c.accent))
-                        } else {
-                            space::horizontal().width(15).into()
-                        }
-                    ]
-                    .spacing(11)
-                    .align_y(Alignment::Center),
-                    self.busy
-                        .is_none()
-                        .then(|| Message::SelectDevice(device.serial.clone())),
-                    c,
-                    B::Choice(selected),
-                )
-                .padding([11, 13])
-                .width(Fill),
-            );
-        }
+        use crate::connectivity::{DeviceIdentity, WirelessMessage as W};
+        use miravryn_adb::{
+            AdbDeviceState, AdbTransportKind,
+            wireless::{ServiceKind, unique_endpoint},
+        };
+
+        let idle = self.busy.is_none() && !self.wireless.busy() && self.live.is_none();
         let methods = Row::with_children(Method::ALL.into_iter().map(|method| {
             icon_button(
                 method.label(),
@@ -829,46 +781,669 @@ impl Launcher {
                 B::Choice(self.method == method),
             )
         }))
-        .spacing(8);
-        let allow = self.busy.is_none();
-        let network = match self.method {
+        .spacing(8)
+        .wrap()
+        .vertical_spacing(8);
+
+        let network: View<'_> = match self.method {
             Method::Usb => column![
-                heading("Connect with a cable", c),
-                detail("Unlock your device, switch on USB debugging in Developer options, and approve the Android authorization prompt. Then refresh the device list.", c),
-            ].spacing(6),
+                heading(tr("ui.connect.with.a.usb.cable"), c),
+                detail(
+                    tr("ui.unlock.android.enable.usb.debugging.in.developer.options"),
+                    c
+                ),
+            ]
+            .spacing(6)
+            .into(),
             Method::Wifi => column![
-                heading("Set up over USB or connect directly", c),
-                detail("To enable classic Wi-Fi ADB, select an authorized USB device on the same network. You can also connect to a device already listening for ADB.", c),
-                label_button("Enable Wi-Fi on selected USB device", (allow && self.live.is_none() && self.ready().is_some_and(|device|
-                    device.transport_kind == miravryn_adb::AdbTransportKind::Usb)).then_some(Message::EnableWifi), c, B::Quiet),
+                heading(tr("ui.classic.wi.fi.adb"), c),
+                detail(
+                    tr("ui.use.an.android.device.already.listening.for.classic"),
+                    c
+                ),
                 row![
-                    form("Device IP or hostname", style::input("192.168.1.20", &self.host, c).on_input(Message::Host).into(), c),
-                    form("Connection port", style::input("5555", &self.port, c).on_input(Message::Port).into(), c),
-                ].spacing(12),
-                icon_button("Connect", Icon::Link, allow.then_some(Message::Connect), c, B::Primary),
-            ].spacing(11),
-            Method::Wireless => column![
-                heading("Pair with Android 11 or later", c),
-                detail("Open Developer options → Wireless debugging → Pair device with pairing code. Enter the address, pairing port and code Android displays.", c),
+                    form(
+                        tr("ui.device.ip.or.hostname"),
+                        style::input(tr("ui.address.shown.by.android"), &self.host, c)
+                            .on_input(Message::Host)
+                            .into(),
+                        c
+                    ),
+                    form(
+                        tr("ui.connection.port"),
+                        style::input("5555", &self.port, c)
+                            .on_input(Message::Port)
+                            .into(),
+                        c
+                    ),
+                ]
+                .spacing(12),
                 row![
-                    form("Android IP or hostname", style::input("192.168.1.20", &self.host, c).on_input(Message::Host).into(), c),
-                    form("Pairing port", style::input("Port in pairing dialog", &self.pair_port, c).on_input(Message::PairPort).into(), c),
-                    form("Pairing code", style::input("6 digits", &self.code, c).secure(true).on_input(Message::Code).into(), c),
-                ].spacing(12),
-                icon_button("Pair device", Icon::Link, allow.then_some(Message::Pair), c, B::Primary),
-                divider(c),
-                detail("After pairing, use the separate connection port from the main Wireless debugging screen.", c),
-                row![
-                    form("Connection port", style::input("Port on main screen", &self.wireless_port, c).on_input(Message::WirelessPort).into(), c),
-                    label_button("Connect", allow.then_some(Message::Connect), c, B::Quiet),
-                ].spacing(12).align_y(Alignment::End),
-            ].spacing(11),
+                    icon_button(
+                        tr("ui.connect"),
+                        Icon::Link,
+                        idle.then_some(Message::Connect),
+                        c,
+                        B::Primary
+                    ),
+                    label_button(
+                        tr("ui.enable.wi.fi.on.usb.device"),
+                        (idle
+                            && self.ready().is_some_and(
+                                |device| device.transport_kind == AdbTransportKind::Usb
+                            ))
+                        .then_some(Message::EnableWifi),
+                        c,
+                        B::Quiet
+                    ),
+                ]
+                .spacing(8)
+                .wrap()
+                .vertical_spacing(7),
+            ]
+            .spacing(10)
+            .into(),
+            Method::Wireless => self.wireless_pairing(c, idle),
         };
-        let mut view = column![devices, divider(c), methods, network].spacing(17);
-        if let Some(work @ (Work::Refresh | Work::Connect | Work::Pair)) = self.busy {
-            view = view.push(strong(work.description(), 14, c.accent));
+        let mut list = column![
+            row![
+                heading(tr("ui.connected.devices"), c),
+                space::horizontal(),
+                label_button(
+                    if self.wireless.details {
+                        tr("ui.hide.details")
+                    } else {
+                        tr("ui.details")
+                    },
+                    Some(Message::Wireless(W::ToggleDetails)),
+                    c,
+                    B::Quiet
+                ),
+                icon_button(
+                    tr("ui.refresh"),
+                    Icon::Refresh,
+                    (self.busy.is_none() && !self.wireless.busy()).then_some(Message::Refresh),
+                    c,
+                    B::Quiet
+                ),
+            ]
+            .spacing(8)
+            .align_y(Alignment::Center),
+        ]
+        .spacing(8);
+        if self.devices.is_empty() {
+            list = list.push(detail(
+                tr("ui.connected.devices.will.appear.here.after.android.authorizes"),
+                c,
+            ));
         }
-        view.into()
+        for device in &self.devices {
+            let selected = self.serial.as_ref() == Some(&device.serial);
+            let authorized = device.state == AdbDeviceState::Device;
+            let status = if authorized { c.success } else { c.muted };
+            let wireless = device.transport_kind == AdbTransportKind::TcpIp
+                && !device.serial.starts_with("emulator-");
+            let identity = self.wireless.identity(&device.serial);
+            let secure = matches!(&identity, Some(DeviceIdentity::Wireless(_)));
+            let transport = if secure {
+                tr("ui.wireless.debugging")
+            } else if wireless {
+                tr("ui.wi.fi.adb")
+            } else {
+                Self::transport(device)
+            };
+            let description = if self.wireless.details {
+                format!("{transport}  ·  {}", device.serial)
+            } else {
+                transport.to_owned()
+            };
+            let card = action(
+                row![
+                    glyph(
+                        if wireless { Icon::Wifi } else { Icon::Usb },
+                        20.0,
+                        c.accent
+                    ),
+                    column![
+                        strong(Self::device_label(device), 15, c.ink),
+                        typeface(description, 13, c.muted)
+                    ]
+                    .width(Fill)
+                    .spacing(2),
+                    typeface(Self::state_label(device), 13, status),
+                    if selected {
+                        View::from(glyph(Icon::Check, 15.0, c.accent))
+                    } else {
+                        space::horizontal().width(15).into()
+                    },
+                ]
+                .spacing(9)
+                .align_y(Alignment::Center),
+                (self.busy.is_none() && !self.wireless.busy())
+                    .then(|| Message::SelectDevice(device.serial.clone())),
+                c,
+                B::Choice(selected),
+            )
+            .width(Fill)
+            .padding([9, 12]);
+            let mut line = row![card].align_y(Alignment::Center).spacing(7);
+            if wireless {
+                line = line.push(label_button(
+                    tr("ui.disconnect"),
+                    idle.then(|| Message::Wireless(W::Disconnect(device.serial.clone()))),
+                    c,
+                    B::Quiet,
+                ));
+            }
+            if let Some(identity) = identity.filter(|identity| {
+                authorized
+                    && self
+                        .preferences
+                        .connections
+                        .remembered
+                        .iter()
+                        .any(|entry| &entry.identity == identity)
+            }) {
+                line = line.push(label_button(
+                    tr("ui.forget"),
+                    Some(Message::Wireless(W::Forget(identity))),
+                    c,
+                    B::Quiet,
+                ));
+            }
+            list = list.push(line);
+        }
+
+        let mut saved = column![
+            heading(tr("ui.remembered.devices"), c),
+            style::check(
+                tr("ui.automatically.reconnect.to.the.last.wireless.device"),
+                self.preferences.connections.auto_reconnect,
+                c,
+                |enabled| Message::Wireless(W::AutoReconnect(enabled))
+            ),
+            detail(
+                tr("ui.reconnection.restores.access.to.a.known.device.start"),
+                c
+            ),
+        ]
+        .spacing(8);
+        if self.preferences.connections.remembered.is_empty() {
+            saved = saved.push(detail(
+                tr("ui.authorized.wireless.devices.you.connect.here.will.be"),
+                c,
+            ));
+        }
+        for entry in &self.preferences.connections.remembered {
+            let connected = self.devices.iter().any(|device| {
+                device.state == AdbDeviceState::Device
+                    && self.wireless.identity(&device.serial).as_ref() == Some(&entry.identity)
+            });
+            if connected {
+                continue;
+            }
+            let available = entry.available(&self.wireless.services);
+            let legacy = matches!(entry.identity, DeviceIdentity::Hardware(_));
+            let status = if available.is_some() {
+                tr("ui.available")
+            } else if legacy {
+                tr("ui.saved.address")
+            } else {
+                tr("ui.offline")
+            };
+            let mut info = column![
+                strong(Self::localized_device_label(&entry.label), 14, c.ink),
+                typeface(status, 12, c.muted)
+            ]
+            .spacing(3)
+            .width(Fill);
+            if self.wireless.details {
+                info = info.push(typeface(
+                    available.map_or_else(
+                        || entry.last_endpoint.clone(),
+                        |address| address.to_string(),
+                    ),
+                    13,
+                    c.muted,
+                ));
+            }
+            let actions = row![
+                label_button(
+                    if available.is_some() || legacy {
+                        tr("ui.connect")
+                    } else {
+                        tr("ui.enter.address")
+                    },
+                    idle.then(|| Message::Wireless(W::ConnectKnown(entry.identity.clone()))),
+                    c,
+                    B::Quiet
+                ),
+                label_button(
+                    tr("ui.forget"),
+                    Some(Message::Wireless(W::Forget(entry.identity.clone()))),
+                    c,
+                    B::Quiet
+                ),
+            ]
+            .spacing(5);
+            saved = saved.push(
+                container(
+                    row![glyph(Icon::Clock, 18.0, c.accent), info, actions]
+                        .align_y(Alignment::Center)
+                        .spacing(9),
+                )
+                .width(Fill)
+                .padding([7, 11])
+                .style(move |_| style::surface(c, Material::Status)),
+            );
+        }
+
+        let mut nearby = column![heading(tr("ui.discovered.on.this.network"), c)].spacing(8);
+        let mut services: Vec<_> = self.wireless.services.iter().filter(|service| {
+            service.kind != ServiceKind::Pairing
+                && !self.preferences.connections.remembered.iter().any(|entry| matches!(&entry.identity, DeviceIdentity::Wireless(guid) if service.kind == ServiceKind::Tls && guid.eq_ignore_ascii_case(&service.instance)))
+                && !self.devices.iter().any(|device| {
+                    service.endpoints.iter().any(|address| device.serial == address.to_string()) ||
+                    matches!(self.wireless.identity(&device.serial), Some(DeviceIdentity::Wireless(guid)) if service.kind == ServiceKind::Tls && guid.eq_ignore_ascii_case(&service.instance))
+                })
+        }).collect();
+        services.sort_by(|a, b| (a.kind, &a.instance).cmp(&(b.kind, &b.instance)));
+        if services.is_empty() {
+            nearby = nearby.push(detail(
+                if self.wireless.discovery_error {
+                    tr("ui.local.discovery.is.unavailable.use.the.manual.address")
+                } else {
+                    tr("ui.no.wireless.devices.are.visible.use.manual.setup")
+                },
+                c,
+            ));
+        }
+        for (i, service) in services.into_iter().enumerate() {
+            let endpoint =
+                unique_endpoint(&self.wireless.services, service.kind, &service.instance);
+            let tls = service.kind == ServiceKind::Tls;
+            let description = match (self.wireless.details, endpoint) {
+                (_, None) => tr("ui.multiple.addresses.enter.the.address.shown.on.android").into(),
+                (true, Some(address)) => address.to_string(),
+                (false, Some(_)) if tls => tr("ui.wireless.debugging").into(),
+                _ => tr("ui.classic.wi.fi.adb").into(),
+            };
+            nearby = nearby.push(
+                container(
+                    row![
+                        glyph(if tls { Icon::Pair } else { Icon::Wifi }, 18.0, c.accent),
+                        column![
+                            strong(
+                                trf(
+                                    "ui.nearby.android.number",
+                                    &[("number", &(i + 1).to_string())]
+                                ),
+                                14,
+                                c.ink
+                            ),
+                            typeface(description, 13, c.muted)
+                        ]
+                        .width(Fill)
+                        .spacing(2),
+                        label_button(
+                            if tls {
+                                tr("ui.pair.device")
+                            } else {
+                                tr("ui.connect")
+                            },
+                            (idle && (tls || endpoint.is_some())).then(|| {
+                                if tls {
+                                    Message::Method(Method::Wireless)
+                                } else {
+                                    Message::Wireless(W::ConnectDiscovered(
+                                        service.instance.clone(),
+                                    ))
+                                }
+                            }),
+                            c,
+                            B::Quiet
+                        )
+                    ]
+                    .align_y(Alignment::Center)
+                    .spacing(10),
+                )
+                .width(Fill)
+                .padding([7, 11])
+                .style(move |_| style::surface(c, Material::Status)),
+            );
+        }
+        if !self.preferences.connections.remembered.is_empty() {
+            saved = saved.push(detail(
+                tr("ui.forget.removes.the.saved.device.here.to.revoke"),
+                c,
+            ));
+        }
+        let mut body = column![methods, network];
+        if self.wireless.busy() && self.method != Method::Wireless {
+            body = body.push(detail(tr("ui.working.with.android"), c));
+        }
+        if self.wireless.state.shows_connection_form() && self.method != Method::Wireless {
+            body = body.push(label_button(
+                tr("ui.finish.wireless.setup"),
+                Some(Message::Method(Method::Wireless)),
+                c,
+                B::Quiet,
+            ));
+        }
+        body.push(divider(c))
+            .push(list)
+            .push(divider(c))
+            .push(saved)
+            .push(divider(c))
+            .push(nearby)
+            .spacing(13)
+            .into()
+    }
+
+    fn wireless_pairing(&self, c: Colors, idle: bool) -> View<'_> {
+        use crate::connectivity::{PairMethod, PairState, WirelessMessage as W};
+        let mode = self.wireless.mode;
+        let state = &self.wireless.state;
+        let selector = row![
+            icon_button(
+                tr("ui.scan.qr.code"),
+                Icon::Pair,
+                Some(Message::Wireless(W::Mode(PairMethod::Qr))),
+                c,
+                B::Choice(mode == PairMethod::Qr)
+            ),
+            label_button(
+                tr("ui.manual.pairing"),
+                Some(Message::Wireless(W::Mode(PairMethod::Manual))),
+                c,
+                B::Choice(mode == PairMethod::Manual)
+            ),
+            icon_button(
+                if self.wireless.show_pairing_help {
+                    tr("ui.hide.pairing.guide")
+                } else {
+                    tr("ui.how.to.pair")
+                },
+                Icon::About,
+                Some(Message::Wireless(W::TogglePairingHelp)),
+                c,
+                B::Quiet,
+            ),
+        ]
+        .spacing(8)
+        .wrap()
+        .vertical_spacing(7);
+        let tint = match state {
+            PairState::Complete => c.success,
+            PairState::Error(_) | PairState::Expired => c.danger,
+            _ => c.accent,
+        };
+        let description = if mode == PairMethod::Manual && matches!(state, PairState::Idle) {
+            tr("ui.waiting.for.a.pairing.code")
+        } else {
+            state.description()
+        };
+        let status = row![
+            glyph(
+                if matches!(state, PairState::Complete) {
+                    Icon::Check
+                } else {
+                    Icon::Clock
+                },
+                17.0,
+                tint
+            ),
+            strong(description, 14, c.ink).width(Fill),
+        ]
+        .spacing(8)
+        .align_y(Alignment::Center);
+        let body: View<'_> = if state.shows_connection_form() {
+            let host = form(
+                tr("ui.ip.address.or.hostname"),
+                style::input(tr("ui.address.on.main.screen"), &self.wireless_host, c)
+                    .on_input(Message::WirelessHost)
+                    .into(),
+                c,
+            );
+            let port = container(form(
+                tr("ui.connection.port"),
+                style::input(tr("ui.enter.connection.port"), &self.wireless_port, c)
+                    .on_input(Message::WirelessPort)
+                    .into(),
+                c,
+            ))
+            .width(192);
+            let fields: View<'_> = if self.width < 850.0 {
+                column![host, port].spacing(9).into()
+            } else {
+                row![host, port].spacing(10).into()
+            };
+            column![
+                heading(tr("ui.finish.connecting"), c),
+                detail(tr("ui.use.the.ip.address.and.connection.port.from"), c),
+                container(fields).max_width(660),
+                row![
+                    icon_button(
+                        tr("ui.connect"),
+                        Icon::Link,
+                        idle.then_some(Message::Connect),
+                        c,
+                        B::Primary
+                    ),
+                    label_button(
+                        tr("ui.back.to.pairing"),
+                        idle.then_some(Message::Wireless(W::ReturnToPairing)),
+                        c,
+                        B::Quiet
+                    ),
+                ]
+                .spacing(8)
+                .wrap()
+                .vertical_spacing(7),
+            ]
+            .spacing(10)
+            .into()
+        } else if mode == PairMethod::Qr {
+            let size = if self.width < 865.0 { 172 } else { 194 };
+            let qr: View<'_> = if let PairState::Scan(invitation) = state {
+                // Solid white quiet zone and nearest-neighbor resampling keep the QR scannable at fractional DPI.
+                image(invitation.qr.clone())
+                    .width(size)
+                    .height(size)
+                    .filter_method(iced::widget::image::FilterMethod::Nearest)
+                    .content_fit(ContentFit::Contain)
+                    .into()
+            } else {
+                container(glyph(Icon::Pair, 54.0, c.accent))
+                    .center(size)
+                    .style(move |_| style::surface(c, Material::Status))
+                    .into()
+            };
+            let mut guide = column![
+                heading(tr("ui.pair.from.your.android.phone"), c),
+                detail(tr("ui.scan.with.pair.device.with.qr.code.in"), c),
+                status,
+            ]
+            .spacing(8)
+            .width(Fill);
+            if let PairState::Scan(invitation) = state {
+                guide = guide.push(typeface(
+                    count(
+                        "time.second",
+                        "ui.expires.in.count.seconds",
+                        invitation.seconds_left(),
+                    ),
+                    12,
+                    c.muted,
+                ));
+                if !c.reduced {
+                    guide = guide.push(
+                        iced::widget::progress_bar(0.0..=100.0, invitation.seconds_left() as f32)
+                            .girth(3)
+                            .length(150),
+                    );
+                }
+            }
+            let active = state.is_pairing();
+            let mut buttons = row![label_button(
+                tr("ui.new.qr.code"),
+                (self.live.is_none() && !self.wireless.busy())
+                    .then_some(Message::Wireless(W::Generate)),
+                c,
+                if active { B::Quiet } else { B::Primary }
+            ),]
+            .spacing(7);
+            if active {
+                buttons = buttons.push(label_button(
+                    tr("ui.cancel.pairing"),
+                    Some(Message::Wireless(W::Cancel)),
+                    c,
+                    B::Quiet,
+                ));
+            }
+            guide = guide.push(buttons.wrap().vertical_spacing(7));
+            if self.wireless.discovery_error {
+                guide = guide.push(detail(
+                    tr("ui.local.discovery.is.unavailable.use.manual.pairing"),
+                    c,
+                ));
+            }
+            row![qr, guide].spacing(16).align_y(Alignment::Start).into()
+        } else {
+            let active = state.is_pairing();
+            let pair = (idle && !active).then_some(Message::Wireless(W::PairManual));
+            let mut address = style::input("192.0.2.10:12345", &self.pair_address, c)
+                .on_input(Message::PairAddress);
+            let mut code = style::input(tr("ui.enter.6.digit.code"), &self.code, c)
+                .secure(true)
+                .on_input(|code| Message::Code(crate::connectivity::ManualCode(code)));
+            if let Some(submit) = pair.clone() {
+                address = address.on_submit(submit.clone());
+                code = code.on_submit(submit);
+            }
+            let address = form(tr("ui.ip.address.pairing.port"), address.into(), c);
+            let code = container(form(tr("ui.pairing.code"), code.into(), c)).width(192);
+            let fields: View<'_> = if self.width < 850.0 {
+                column![address, code].spacing(9).into()
+            } else {
+                row![address, code].spacing(10).into()
+            };
+            let mut actions = row![icon_button(
+                tr("ui.pair.device"),
+                Icon::Link,
+                pair,
+                c,
+                B::Primary
+            )]
+            .spacing(8);
+            if active {
+                actions = actions.push(label_button(
+                    tr("ui.cancel.pairing"),
+                    Some(Message::Wireless(W::Cancel)),
+                    c,
+                    B::Quiet,
+                ));
+            } else if !matches!(state, PairState::Complete) {
+                actions = actions.push(label_button(
+                    tr("ui.already.paired"),
+                    idle.then_some(Message::Wireless(W::OpenConnectionForm)),
+                    c,
+                    B::Quiet,
+                ));
+            }
+            column![
+                heading(tr("ui.pair.using.a.six.digit.code"), c),
+                detail(tr("ui.copy.both.values.from.android.s.pair.device"), c),
+                container(fields).max_width(660),
+                actions.wrap().vertical_spacing(7),
+                status,
+            ]
+            .spacing(9)
+            .into()
+        };
+        let mut panel = column![body].spacing(14);
+        if self.wireless.show_pairing_help {
+            panel = panel.push(divider(c)).push(self.pairing_guide(c));
+        }
+        column![
+            selector,
+            container(panel)
+                .padding([15, 17])
+                .width(Fill)
+                .style(move |_| style::surface(c, Material::Sheet))
+        ]
+        .spacing(11)
+        .into()
+    }
+
+    fn pairing_guide(&self, c: Colors) -> View<'_> {
+        use crate::connectivity::PairMethod;
+        let manual = self.wireless.mode == PairMethod::Manual;
+        let prepare = [
+            tr("ui.enable.developer.options.if.needed.in.android.settings"),
+            tr("ui.open.developer.options.in.settings.and.turn.on"),
+            tr("ui.connect.the.phone.and.computer.to.the.same"),
+        ];
+        let steps: &[&str] = if manual {
+            &[
+                tr("ui.open.pair.device.with.pairing.code.in.wireless"),
+                tr("ui.find.ip.address.port.in.the.android.dialog"),
+                tr("ui.find.the.six.digit.wi.fi.pairing.code"),
+                tr("ui.enter.the.full.address.in.ip.address.pairing"),
+                tr("ui.wait.for.ready.in.miravryn.if.prompted.for"),
+            ]
+        } else {
+            &[
+                tr("ui.open.pair.device.with.qr.code.in.wireless"),
+                tr("ui.point.the.android.scanner.at.the.qr.code"),
+                tr("ui.wait.for.miravryn.to.pair.and.connect.your"),
+                tr("ui.if.android.does.not.offer.a.qr.scanner"),
+            ]
+        };
+        let instructions = column![heading(tr("ui.pairing.guide"), c)]
+            .spacing(8)
+            .width(Fill)
+            .extend(
+                prepare
+                    .into_iter()
+                    .chain(steps.iter().copied())
+                    .enumerate()
+                    .map(|(i, step)| {
+                        row![
+                            typeface(format!("{}.", i + 1), 14, c.accent).width(24),
+                            detail(step, c)
+                        ]
+                        .align_y(Alignment::Start)
+                        .into()
+                    }),
+            );
+        if !manual {
+            return container(instructions).max_width(690).into();
+        }
+        let example = container(
+            column![
+                strong(tr("ui.android.dialog.example"), 13, c.accent),
+                heading(tr("ui.pair.with.device"), c),
+                divider(c),
+                detail(tr("ui.ip.address.port"), c),
+                strong("192.0.2.10:12345", 16, c.ink),
+                detail(tr("ui.wi.fi.pairing.code"), c),
+                strong("123456", 16, c.ink),
+                typeface(tr("ui.fictional.values.for.illustration.only"), 12, c.muted),
+            ]
+            .spacing(7),
+        )
+        .padding([12, 14])
+        .width(250)
+        .style(move |_| style::surface(c, Material::Status));
+        if self.width < 930.0 {
+            column![instructions, example].spacing(14).into()
+        } else {
+            row![instructions, example]
+                .spacing(18)
+                .align_y(Alignment::Start)
+                .into()
+        }
     }
 
     fn applications(&self, c: Colors) -> View<'_> {
@@ -880,6 +1455,8 @@ impl Launcher {
         .padding([8, 10])
         .width(150)
         .text_size(14)
+        .font(style::ui_font(style::REGULAR))
+        .text_shaping(iced::widget::text::Shaping::Advanced)
         .style(move |_, status| style::pick_style(c, status))
         .menu_style(move |_| style::menu_style(c));
         let can_load = self.ready().is_some()
@@ -890,9 +1467,9 @@ impl Launcher {
                 .is_some_and(|live| live.state == LiveState::Starting);
         let mut controls = column![
             row![
-                form("Launch target", target.into(), c),
+                form(tr("ui.launch.target"), target.into(), c),
                 icon_button(
-                    "Refresh apps",
+                    tr("ui.refresh.apps"),
                     Icon::Refresh,
                     can_load.then_some(Message::LoadApps),
                     c,
@@ -903,11 +1480,11 @@ impl Launcher {
             .spacing(9),
             detail(
                 if self.live.is_some() && !self.app_in_live_target() {
-                    "To launch here, choose the active display or end the current session."
+                    tr("ui.to.launch.here.choose.the.active.display.or")
                 } else if self.app_target == Source::Virtual {
-                    "Uses the resolution and scaling set in Virtual display."
+                    tr("ui.uses.the.resolution.and.scaling.set.in.virtual")
                 } else {
-                    "Opens on the selected Android display."
+                    tr("ui.opens.on.the.selected.android.display")
                 },
                 c
             ),
@@ -919,7 +1496,7 @@ impl Launcher {
                 .and_then(|apps| apps.iter().find(|app| &app.package == pkg))
         }) {
             controls = controls.push(strong(
-                format!("Selected  ·  {}", selected.name),
+                trf("ui.selected.app", &[("app", &selected.name)]),
                 13,
                 c.accent,
             ));
@@ -929,8 +1506,8 @@ impl Launcher {
                 controls,
                 empty(
                     Icon::Apps,
-                    "Reading applications…",
-                    "Miravryn is retrieving names and icons from Android.",
+                    tr("ui.reading.applications"),
+                    tr("ui.miravryn.is.retrieving.names.and.icons.from.android"),
                     c
                 )
             ]
@@ -942,11 +1519,11 @@ impl Launcher {
                 controls,
                 empty(
                     Icon::Apps,
-                    "App catalog unavailable",
+                    tr("ui.app.catalog.unavailable"),
                     if self.ready().is_some() {
-                        "Refresh apps to read the selected device."
+                        tr("ui.refresh.apps.to.read.the.selected.device")
                     } else {
-                        "Connect an authorized device to browse installed applications."
+                        tr("ui.connect.an.authorized.device.to.browse.installed.applications")
                     },
                     c
                 )
@@ -965,18 +1542,14 @@ impl Launcher {
         let pages = total.div_ceil(per_page);
         let search = row![
             glyph(Icon::Search, 18.0, c.muted),
-            style::input("Search by app name or package", &self.search, c)
+            style::input(tr("ui.search.by.app.name.or.package"), &self.search, c)
                 .on_input(Message::Search)
                 .on_submit_maybe(
                     (total == 1).then(|| Message::SelectApp(filtered[0].package.clone()))
                 )
                 .width(Fill),
             typeface(
-                if total == 1 {
-                    "1 app".to_owned()
-                } else {
-                    format!("{total} apps")
-                },
+                count("ui.count.app", "ui.count.apps", total as u64),
                 13,
                 c.muted
             ),
@@ -1054,8 +1627,8 @@ impl Launcher {
         if total == 0 {
             listing = listing.push(empty(
                 Icon::Search,
-                "No matching apps",
-                "Search for a different name or package.",
+                tr("ui.no.matching.apps"),
+                tr("ui.search.for.a.different.name.or.package"),
                 c,
             ));
         } else {
@@ -1065,14 +1638,24 @@ impl Launcher {
             listing = listing.push(
                 row![
                     label_button(
-                        "Previous",
+                        tr("ui.previous"),
                         (current > 0).then(|| Message::AppPage(current - 1)),
                         c,
                         B::Quiet
                     ),
-                    typeface(format!("Page {} of {pages}", current + 1), 13, c.muted),
+                    typeface(
+                        trf(
+                            "ui.page.page.of.pages",
+                            &[
+                                ("page", &(current + 1).to_string()),
+                                ("pages", &pages.to_string())
+                            ]
+                        ),
+                        13,
+                        c.muted
+                    ),
                     label_button(
-                        "Next",
+                        tr("ui.next"),
                         (current + 1 < pages).then_some(Message::AppPage(current + 1)),
                         c,
                         B::Quiet
@@ -1103,17 +1686,31 @@ impl Launcher {
         let displays = capabilities
             .into_iter()
             .flat_map(|list| &list.displays)
-            .map(|(id, label)| (id.as_str(), label.as_str()))
+            .map(|(id, detail)| {
+                let name = if id == "0" {
+                    tr("ui.primary_display").into()
+                } else {
+                    trf("ui.display.id.2", &[("id", id)])
+                };
+                (
+                    id.as_str(),
+                    if detail.is_empty() {
+                        name
+                    } else {
+                        format!("{name} · {detail}")
+                    },
+                )
+            })
             .collect::<Vec<_>>();
         let resolution = [
-            ("", "Device resolution"),
-            ("720", "720 px max"),
-            ("1080", "1080 px max"),
-            ("1440", "1440 px max"),
-            ("2160", "2160 px max"),
+            ("", tr("ui.device.resolution")),
+            ("720", tr("ui.720.px.max")),
+            ("1080", tr("ui.1080.px.max")),
+            ("1440", tr("ui.1440.px.max")),
+            ("2160", tr("ui.2160.px.max")),
         ];
         let framerate = [
-            ("", "Uncapped"),
+            ("", tr("ui.uncapped")),
             ("24", "24 fps"),
             ("30", "30 fps"),
             ("60", "60 fps"),
@@ -1122,10 +1719,10 @@ impl Launcher {
         ];
         let mut window_settings = column![self.checks(
             &[
-                ("Start fullscreen", T::Fullscreen),
-                ("Always on top", T::Topmost),
-                ("Borderless", T::Borderless),
-                ("Lock aspect ratio", T::AspectLock)
+                (tr("ui.start.fullscreen"), T::Fullscreen),
+                (tr("ui.always.on.top"), T::Topmost),
+                (tr("ui.borderless"), T::Borderless),
+                (tr("ui.lock.aspect.ratio"), T::AspectLock)
             ],
             c
         ),]
@@ -1133,45 +1730,64 @@ impl Launcher {
         if self.advanced {
             window_settings = window_settings
                 .push(self.fields(
-                    self.field("Window title", "Device name", F::Title, c),
-                    self.checks(&[("Prevent desktop sleep", T::DisableScreensaver)], c),
+                    self.field(tr("ui.window.title"), tr("ui.device.name"), F::Title, c),
+                    self.checks(
+                        &[(tr("ui.prevent.desktop.sleep"), T::DisableScreensaver)],
+                        c,
+                    ),
                 ))
                 .push(self.fields(
-                    self.field("Window width (px)", "Automatic", F::WindowWidth, c),
-                    self.field("Window height (px)", "Automatic", F::WindowHeight, c),
+                    self.field(
+                        tr("ui.window.width.px"),
+                        tr("ui.automatic"),
+                        F::WindowWidth,
+                        c,
+                    ),
+                    self.field(
+                        tr("ui.window.height.px"),
+                        tr("ui.automatic"),
+                        F::WindowHeight,
+                        c,
+                    ),
                 ))
                 .push(self.fields(
-                    self.field("Window X", "Centered", F::WindowX, c),
-                    self.field("Window Y", "Centered", F::WindowY, c),
+                    self.field(tr("ui.window.x"), tr("ui.centered"), F::WindowX, c),
+                    self.field(tr("ui.window.y"), tr("ui.centered"), F::WindowY, c),
                 ));
         }
         column![
             section(
-                "Picture quality",
-                "Choose the capture size and frame rate for this session.",
+                tr("ui.picture.quality"),
+                tr("ui.choose.the.capture.size.and.frame.rate.for"),
                 c,
                 column![
                     self.fields(
                         self.preset_field(
-                            "Resolution",
+                            tr("ui.resolution"),
                             F::Size,
                             &resolution,
-                            "Maximum edge (px)",
+                            tr("ui.maximum.edge.px"),
                             c
                         ),
-                        self.preset_field("Frame rate", F::Fps, &framerate, "Frames per second", c)
+                        self.preset_field(
+                            tr("ui.frame.rate"),
+                            F::Fps,
+                            &framerate,
+                            tr("ui.frames.per.second"),
+                            c
+                        )
                     ),
                     self.fields(
                         self.units(
-                            "Video bitrate (Mbps)",
-                            "Encoder default",
+                            tr("ui.video.bitrate.mbps"),
+                            tr("ui.encoder.default"),
                             F::VideoRate,
                             " Mbps",
                             1_000_000.0,
                             c
                         ),
                         self.named(
-                            "Video codec",
+                            tr("ui.video.codec"),
                             F::VideoCodec,
                             &[
                                 ("h264", "H.264 / AVC"),
@@ -1189,18 +1805,20 @@ impl Launcher {
             ),
             divider(c),
             section(
-                "Viewer window",
-                "Position and size are automatic unless you set them under Advanced.",
+                tr("ui.viewer.window"),
+                tr("ui.position.and.size.are.automatic.unless.you.set"),
                 c,
                 window_settings.into()
             ),
             divider(c),
-            self.disclosure("Advanced video settings", c),
+            self.disclosure(tr("ui.advanced.video.settings"), c),
             if self.advanced {
                 let crop = self.draft.crop();
-                let crop_fields =
-                    Row::with_children(["Width", "Height", "X", "Y"].into_iter().enumerate().map(
-                        |(index, label)| {
+                let crop_fields = Row::with_children(
+                    [tr("ui.width"), tr("ui.height"), "X", "Y"]
+                        .into_iter()
+                        .enumerate()
+                        .map(|(index, label)| {
                             form(
                                 label,
                                 style::input(if index < 2 { "px" } else { "0" }, crop[index], c)
@@ -1208,57 +1826,59 @@ impl Launcher {
                                     .into(),
                                 c,
                             )
-                        },
-                    ))
-                    .spacing(10)
-                    .width(Fill);
-                let mut encoder_options = vec![("", "Automatic")];
+                        }),
+                )
+                .spacing(10)
+                .width(Fill);
+                let mut encoder_options = vec![("", tr("ui.automatic"))];
                 encoder_options.extend(encoders);
-                let mut display_options = vec![("", "Primary display")];
-                display_options.extend(displays);
+                let mut display_options = vec![("", tr("ui.primary_display"))];
+                display_options.extend(displays.iter().map(|(id, label)| (*id, label.as_str())));
                 column![
                     self.capability_button(c),
                     self.fields(
                         self.preset_field(
-                            "Android encoder",
+                            tr("ui.android.encoder"),
                             F::VideoEncoder,
                             &encoder_options,
-                            "Encoder name",
+                            tr("ui.encoder.name"),
                             c
                         ),
-                        self.select_value("Desktop decoder", F::Decoder, decoders, c)
+                        self.select_value(tr("ui.desktop.decoder"), F::Decoder, decoders, c)
                     ),
                     self.fields(
                         self.preset_field(
-                            "Capture display",
+                            tr("ui.capture.display"),
                             F::Display,
                             &display_options,
-                            "Display ID",
+                            tr("ui.display.id"),
                             c
                         ),
-                        self.field("Video buffer (ms)", "0", F::VideoBuffer, c)
+                        self.field(tr("ui.video.buffer.ms"), "0", F::VideoBuffer, c)
                     ),
                     self.fields(
                         self.named(
-                            "Capture orientation",
+                            tr("ui.capture.orientation"),
                             F::CaptureRotation,
                             CAPTURE_ORIENTATION,
                             c
                         ),
-                        self.named("Viewer orientation", F::Rotation, VIEWER_ORIENTATION, c)
+                        self.named(
+                            tr("ui.viewer.orientation"),
+                            F::Rotation,
+                            VIEWER_ORIENTATION,
+                            c
+                        )
                     ),
-                    detail(
-                        "Crop coordinates refer to the device's natural orientation.",
-                        c
-                    ),
+                    detail(tr("ui.crop.coordinates.refer.to.the.device.s.natural"), c),
                     crop_fields,
                     self.named(
-                        "Fit to window",
+                        tr("ui.fit.to.window"),
                         F::Fit,
                         &[
-                            ("letterbox", "Keep proportions"),
-                            ("stretched", "Fill window"),
-                            ("unscaled", "Actual pixels")
+                            ("letterbox", tr("ui.keep.proportions")),
+                            ("stretched", tr("ui.fill.window")),
+                            ("unscaled", tr("ui.actual.pixels"))
                         ],
                         c
                     ),
@@ -1283,23 +1903,20 @@ impl Launcher {
             .flat_map(|list| &list.audio)
             .filter(|(codec, _)| codec == self.draft.value(F::AudioCodec))
             .map(|(_, name)| (name.as_str(), name.as_str()));
-        let mut encoders = vec![("", "Automatic")];
+        let mut encoders = vec![("", tr("ui.automatic"))];
         encoders.extend(advanced_encoders);
         column![
             section(
-                "Forward audio",
-                "Listen to the device's audio on this computer.",
+                tr("ui.forward.audio"),
+                tr("ui.listen.to.the.device.s.audio.on.this"),
                 c,
                 column![
-                    style::check(
-                        "Forward Android audio",
-                        enabled,
-                        c,
-                        |value| Message::Toggle(T::ViewAudio, value)
-                    ),
+                    style::check(tr("ui.forward.android.audio"), enabled, c, |value| {
+                        Message::Toggle(T::ViewAudio, value)
+                    }),
                     row![
                         style::switch(
-                            "Play on this computer",
+                            tr("ui.play.on.this.computer"),
                             self.draft.flag(T::PlayAudio),
                             enabled,
                             c,
@@ -1307,7 +1924,7 @@ impl Launcher {
                         )
                         .width(Fill),
                         style::switch(
-                            "Require audio when starting",
+                            tr("ui.require.audio.when.starting"),
                             self.draft.flag(T::AudioRequired),
                             enabled,
                             c,
@@ -1319,22 +1936,22 @@ impl Launcher {
                     if enabled {
                         column![
                             self.fields(
-                                self.named("Audio source", F::AudioSource, AUDIO_SOURCES, c),
+                                self.named(tr("ui.audio.source"), F::AudioSource, AUDIO_SOURCES, c),
                                 self.named(
-                                    "Audio codec",
+                                    tr("ui.audio.codec"),
                                     F::AudioCodec,
                                     &[
                                         ("opus", "Opus"),
                                         ("aac", "AAC"),
                                         ("flac", "FLAC"),
-                                        ("raw", "Raw PCM")
+                                        ("raw", tr("ui.raw.pcm"))
                                     ],
                                     c
                                 )
                             ),
                             detail(audio_source_detail(source), c),
                             style::switch(
-                                "Keep playback on Android",
+                                tr("ui.keep.playback.on.android"),
                                 self.draft.flag(T::AudioDuplicate),
                                 matches!(source, "auto" | "playback"),
                                 c,
@@ -1345,7 +1962,7 @@ impl Launcher {
                         .into()
                     } else {
                         detail(
-                            "Enable forwarding to configure the source, codec, and playback.",
+                            tr("ui.enable.forwarding.to.configure.the.source.codec.and"),
                             c,
                         )
                     },
@@ -1357,13 +1974,13 @@ impl Launcher {
                 row![
                     glyph(Icon::Audio, 27.0, c.accent),
                     column![
-                        heading("Audio only", c),
-                        detail("Listen with the video window closed.", c)
+                        heading(tr("ui.audio.only"), c),
+                        detail(tr("ui.listen.with.the.video.window.closed"), c)
                     ]
                     .spacing(4)
                     .width(Fill),
                     icon_button(
-                        "Start audio only",
+                        tr("ui.start.audio.only"),
                         Icon::Play,
                         (enabled && self.can_start())
                             .then_some(Message::StartAs(Source::AudioOnly)),
@@ -1377,21 +1994,21 @@ impl Launcher {
             .width(Fill)
             .padding(14)
             .style(move |_| style::surface(c, Material::Sheet)),
-            self.disclosure("Advanced audio settings", c),
+            self.disclosure(tr("ui.advanced.audio.settings"), c),
             if self.advanced && enabled {
                 column![
                     self.capability_button(c),
                     self.fields(
                         self.preset_field(
-                            "Android encoder",
+                            tr("ui.android.encoder"),
                             F::AudioEncoder,
                             &encoders,
-                            "Encoder name",
+                            tr("ui.encoder.name"),
                             c
                         ),
                         self.units(
-                            "Audio bitrate (kbps)",
-                            "Encoder default",
+                            tr("ui.audio.bitrate.kbps"),
+                            tr("ui.encoder.default"),
                             F::AudioRate,
                             " kbps",
                             1_000.0,
@@ -1399,8 +2016,13 @@ impl Launcher {
                         )
                     ),
                     self.fields(
-                        self.field("Audio buffer (ms)", "Automatic", F::AudioBuffer, c),
-                        self.field("Playback buffer (ms)", "10", F::OutputBuffer, c)
+                        self.field(
+                            tr("ui.audio.buffer.ms"),
+                            tr("ui.automatic"),
+                            F::AudioBuffer,
+                            c
+                        ),
+                        self.field(tr("ui.playback.buffer.ms"), "10", F::OutputBuffer, c)
                     ),
                 ]
                 .spacing(11)
@@ -1417,37 +2039,103 @@ impl Launcher {
         let modes = [
             ("sdk", "SDK"),
             ("uhid", "UHID"),
-            ("aoa", "AOA over USB"),
-            ("disabled", "Off"),
+            ("aoa", tr("ui.aoa.over.usb")),
+            ("disabled", tr("ui.off")),
         ];
         column![
-            section("Mouse, keyboard and gamepad", "SDK sends Android input events. UHID emulates a connected device. AOA uses compatible USB access.", c, column![
-                self.checks(&[("Control Android", T::Control), ("Sync clipboard", T::Clipboard)], c),
-                self.fields(self.named("Keyboard", F::Keyboard, &modes, c), self.named("Mouse", F::Mouse, &modes, c)),
-                self.named("Gamepad", F::Gamepad, &[("disabled","Off"),("uhid","UHID"),("aoa","AOA over USB")], c),
-            ].spacing(11).into()),
+            section(
+                tr("ui.mouse.keyboard.and.gamepad"),
+                tr("ui.sdk.sends.android.input.events.uhid.emulates.a"),
+                c,
+                column![
+                    self.checks(
+                        &[
+                            (tr("ui.control.android"), T::Control),
+                            (tr("ui.sync.clipboard"), T::Clipboard)
+                        ],
+                        c
+                    ),
+                    self.fields(
+                        self.named(tr("ui.keyboard"), F::Keyboard, &modes, c),
+                        self.named(tr("ui.mouse"), F::Mouse, &modes, c)
+                    ),
+                    self.named(
+                        tr("ui.gamepad"),
+                        F::Gamepad,
+                        &[
+                            ("disabled", tr("ui.off")),
+                            ("uhid", "UHID"),
+                            ("aoa", tr("ui.aoa.over.usb"))
+                        ],
+                        c
+                    ),
+                ]
+                .spacing(11)
+                .into()
+            ),
             divider(c),
-            section("Device and power", "Manage the Android screen and synchronize levels while a session is active.", c, column![
-                self.checks(&[("Wake on connection", T::PowerOn), ("Turn screen off on start", T::ScreenOff),
-                    ("Turn screen off on close", T::PowerOff), ("Stay awake", T::StayAwake),
-                    ("Sync volume", T::VolumeSync), ("Sync brightness", T::BrightnessSync)], c),
-                self.units("Screen timeout (seconds)", "Android default", F::ScreenTimeout, "s", 1000.0, c),
-            ].spacing(12).into()),
-            self.disclosure("Advanced input and shortcuts", c),
+            section(
+                tr("ui.device.and.power"),
+                tr("ui.manage.the.android.screen.and.synchronize.levels.while"),
+                c,
+                column![
+                    self.checks(
+                        &[
+                            (tr("ui.wake.on.connection"), T::PowerOn),
+                            (tr("ui.turn.screen.off.on.start"), T::ScreenOff),
+                            (tr("ui.turn.screen.off.on.close"), T::PowerOff),
+                            (tr("ui.stay.awake"), T::StayAwake),
+                            (tr("ui.sync.volume"), T::VolumeSync),
+                            (tr("ui.sync.brightness"), T::BrightnessSync)
+                        ],
+                        c
+                    ),
+                    self.units(
+                        tr("ui.screen.timeout.seconds"),
+                        tr("ui.android.default"),
+                        F::ScreenTimeout,
+                        "s",
+                        1000.0,
+                        c
+                    ),
+                ]
+                .spacing(12)
+                .into()
+            ),
+            self.disclosure(tr("ui.advanced.input.and.shortcuts"), c),
             if self.advanced {
                 column![
-                    detail("Left Alt still captures or releases the mouse. Choose which modifier activates viewer shortcuts.", c),
+                    detail(tr("ui.left.alt.still.captures.or.releases.the.mouse"), c),
                     self.shortcut_editor(c),
-                    heading("Mouse actions", c),
+                    heading(tr("ui.mouse.actions"), c),
                     self.mouse_mappings(c, false),
                     self.mouse_mappings(c, true),
-                    self.checks(&[("Suppress key repeats", T::NoRepeat), ("Prefer text input", T::PreferText),
-                        ("Send raw key events", T::RawKey), ("Disable mouse hover", T::NoHover),
-                        ("Show touches", T::ShowTouches), ("Keep Android active", T::KeepActive)], c),
-                    self.field("Android file-drop folder", "/sdcard/Download/", F::PushTarget, c),
-                ].spacing(12).into()
-            } else { View::from(space::vertical().height(0)) },
-        ].spacing(15).into()
+                    self.checks(
+                        &[
+                            (tr("ui.suppress.key.repeats"), T::NoRepeat),
+                            (tr("ui.prefer.text.input"), T::PreferText),
+                            (tr("ui.send.raw.key.events"), T::RawKey),
+                            (tr("ui.disable.mouse.hover"), T::NoHover),
+                            (tr("ui.show.touches"), T::ShowTouches),
+                            (tr("ui.keep.android.active"), T::KeepActive)
+                        ],
+                        c
+                    ),
+                    self.field(
+                        tr("ui.android.file.drop.folder"),
+                        "/sdcard/Download/",
+                        F::PushTarget,
+                        c
+                    ),
+                ]
+                .spacing(12)
+                .into()
+            } else {
+                View::from(space::vertical().height(0))
+            },
+        ]
+        .spacing(15)
+        .into()
     }
 
     fn virtual_display(&self, c: Colors) -> View<'_> {
@@ -1466,40 +2154,43 @@ impl Launcher {
         let geometry = column![
             self.fields(
                 self.preset_field(
-                    "Resolution",
+                    tr("ui.resolution"),
                     F::VirtualSize,
                     &[
-                        ("1080x1920", "Portrait 1080 × 1920"),
-                        ("1920x1080", "Landscape 1920 × 1080"),
-                        ("720x1280", "Portrait 720 × 1280"),
-                        ("1280x720", "Landscape 1280 × 720"),
-                        ("", "Match the device")
+                        ("1080x1920", tr("ui.portrait.1080.1920")),
+                        ("1920x1080", tr("ui.landscape.1920.1080")),
+                        ("720x1280", tr("ui.portrait.720.1280")),
+                        ("1280x720", tr("ui.landscape.1280.720")),
+                        ("", tr("ui.match.the.device"))
                     ],
-                    "Width × height (px)",
+                    tr("ui.width.height.px"),
                     c
                 ),
                 self.preset_field(
-                    "Display density",
+                    tr("ui.display.density"),
                     F::Dpi,
                     &[
-                        ("", "Device density"),
+                        ("", tr("ui.device.density")),
                         ("160", "160 dpi"),
                         ("240", "240 dpi"),
                         ("320", "320 dpi"),
                         ("480", "480 dpi")
                     ],
-                    "Density (dpi)",
+                    tr("ui.density.dpi"),
                     c
                 )
             ),
-            detail("Higher density makes Android text and controls larger.", c),
+            detail(
+                tr("ui.higher.density.makes.android.text.and.controls.larger"),
+                c
+            ),
         ]
         .spacing(10)
         .width(Fill);
         column![
             section(
-                "Display geometry",
-                "Create a second Android display for a separate workspace.",
+                tr("ui.display.geometry"),
+                tr("ui.create.a.second.android.display.for.a.separate"),
                 c,
                 row![geometry, container(silhouette).center_x(105).center_y(106)]
                     .spacing(14)
@@ -1508,26 +2199,26 @@ impl Launcher {
             ),
             divider(c),
             section(
-                "Window resizing",
+                tr("ui.window.resizing"),
                 if flex {
-                    "Android resizes its virtual display as you adjust the desktop window."
+                    tr("ui.android.resizes.its.virtual.display.as.you.adjust")
                 } else {
-                    "Android keeps the chosen resolution as you adjust the desktop window."
+                    tr("ui.android.keeps.the.chosen.resolution.as.you.adjust")
                 },
                 c,
-                self.checks(&[("Resize display with window", T::Flex)], c)
+                self.checks(&[(tr("ui.resize.display.with.window"), T::Flex)], c)
             ),
             container(
                 row![
                     glyph(Icon::Apps, 23.0, c.accent),
                     column![
-                        heading("Launch an app", c),
-                        detail("Open an Android app directly on this virtual display.", c)
+                        heading(tr("ui.launch.an.app"), c),
+                        detail(tr("ui.open.an.android.app.directly.on.this.virtual"), c)
                     ]
                     .spacing(4)
                     .width(Fill),
                     icon_button(
-                        "Choose an application",
+                        tr("ui.choose.an.application"),
                         Icon::Apps,
                         Some(Message::VirtualApps),
                         c,
@@ -1540,16 +2231,21 @@ impl Launcher {
             .padding(14)
             .width(Fill)
             .style(move |_| style::surface(c, Material::Sheet)),
-            self.disclosure("Advanced orientation", c),
+            self.disclosure(tr("ui.advanced.orientation"), c),
             if self.advanced {
                 self.fields(
                     self.named(
-                        "Capture orientation",
+                        tr("ui.capture.orientation"),
                         F::CaptureRotation,
                         CAPTURE_ORIENTATION,
                         c,
                     ),
-                    self.named("Viewer orientation", F::Rotation, VIEWER_ORIENTATION, c),
+                    self.named(
+                        tr("ui.viewer.orientation"),
+                        F::Rotation,
+                        VIEWER_ORIENTATION,
+                        c,
+                    ),
                 )
             } else {
                 space::vertical().height(0).into()
@@ -1575,14 +2271,14 @@ impl Launcher {
         let fast_available = reported.is_none_or(|camera| !camera.fast_sizes.is_empty());
         let capture_modes = row![
             icon_button(
-                "Rear camera",
+                tr("ui.rear.camera"),
                 Icon::Camera,
                 Some(Message::Field(F::CameraFacing, "back".into())),
                 c,
                 B::Choice(facing == "back" && id.is_empty())
             ),
             icon_button(
-                "Front camera",
+                tr("ui.front.camera"),
                 Icon::Devices,
                 Some(Message::Field(F::CameraFacing, "front".into())),
                 c,
@@ -1590,9 +2286,9 @@ impl Launcher {
             ),
             icon_button(
                 if self.busy == Some(Work::Cameras) {
-                    "Reading cameras…"
+                    tr("ui.reading.cameras")
                 } else {
-                    "Read camera capabilities"
+                    tr("ui.read.camera.capabilities")
                 },
                 Icon::Refresh,
                 (self.ready().is_some() && self.busy.is_none() && self.live.is_none())
@@ -1604,8 +2300,8 @@ impl Launcher {
         .spacing(8)
         .wrap()
         .vertical_spacing(8);
-        let mut resolutions = vec![("", "Automatic")];
-        let mut fps = vec![("", "Camera default")];
+        let mut resolutions = vec![("", tr("ui.automatic"))];
+        let mut fps = vec![("", tr("ui.camera.default"))];
         if let Some(mode) = reported {
             let sizes = if high { &mode.fast_sizes } else { &mode.sizes };
             let rates = if high { &mode.fast_fps } else { &mode.fps };
@@ -1625,7 +2321,12 @@ impl Launcher {
             && max > min
         {
             row![
-                strong(format!("Zoom  {zoom:.1}×"), 13, c.ink).width(100),
+                strong(
+                    trf("ui.zoom.zoom", &[("zoom", &decimal(zoom as f64, 1))]),
+                    13,
+                    c.ink
+                )
+                .width(100),
                 slider(min..=max, zoom.clamp(min, max), |value| Message::Field(
                     F::CameraZoom,
                     format!("{value:.1}")
@@ -1638,102 +2339,252 @@ impl Launcher {
             .spacing(10)
             .into()
         } else {
-            self.field("Magnification (×)", "1.0", F::CameraZoom, c)
+            self.field(tr("ui.magnification"), "1.0", F::CameraZoom, c)
         };
         column![
-            section("Camera selection", "Orientation follows the handset. Android camera permissions and privacy settings apply.", c,
-                column![capture_modes, if let Some(camera) = reported {
-                    detail(&camera.description, c)
-                } else if self.cameras.is_some() {
-                    detail("This selection was not reported by Android. Choose another lens or an available camera ID.", c)
-                } else { detail("Read the device to populate available sizes and frame rates.", c) }].spacing(9).into()),
+            section(
+                tr("ui.camera.selection"),
+                tr("ui.orientation.follows.the.handset.android.camera.permissions.and"),
+                c,
+                column![
+                    capture_modes,
+                    if let Some(camera) = reported {
+                        typeface(camera.display_description(), 14, c.muted).into()
+                    } else if self.cameras.is_some() {
+                        detail(
+                            tr("ui.this.selection.was.not.reported.by.android.choose"),
+                            c,
+                        )
+                    } else {
+                        detail(tr("ui.read.the.device.to.populate.available.sizes.and"), c)
+                    }
+                ]
+                .spacing(9)
+                .into()
+            ),
             divider(c),
-            section("Capture format", "Set a resolution or an aspect ratio. Automatic capture uses Android’s available modes.", c, column![
-                self.fields(self.preset_field("Resolution", F::CameraSize, &resolutions, "Width × height (px)", c),
-                    self.preset_field("Frame rate", F::CameraFps, &fps, "Frames per second", c)),
-                self.fields(self.preset_field("Aspect ratio", F::CameraAspect, &[("","Automatic"),("16:9","16:9 wide"),("4:3","4:3 classic"),
-                    ("1:1","Square 1:1"),("sensor","Match sensor")], "Aspect ratio", c), zoom_control),
-                row![
-                    style::switch("High-speed capture", high, fast_available, c, |value| Message::Toggle(T::HighSpeed,value)).width(Fill),
-                    style::check("Enable torch", self.draft.flag(T::Torch), c, |value| Message::Toggle(T::Torch,value)).width(Fill),
-                ].spacing(12),
-                detail(if !fast_available { "This camera reported no high-speed sizes. Android checks torch support at launch." }
-                    else { "High-speed capture needs an explicit frame rate. Android checks torch support at launch." }, c),
-            ].spacing(11).into()),
-            self.disclosure("Advanced camera selection", c),
+            section(
+                tr("ui.capture.format"),
+                tr("ui.set.a.resolution.or.an.aspect.ratio.automatic"),
+                c,
+                column![
+                    self.fields(
+                        self.preset_field(
+                            tr("ui.resolution"),
+                            F::CameraSize,
+                            &resolutions,
+                            tr("ui.width.height.px"),
+                            c
+                        ),
+                        self.preset_field(
+                            tr("ui.frame.rate"),
+                            F::CameraFps,
+                            &fps,
+                            tr("ui.frames.per.second"),
+                            c
+                        )
+                    ),
+                    self.fields(
+                        self.preset_field(
+                            tr("ui.aspect.ratio"),
+                            F::CameraAspect,
+                            &[
+                                ("", tr("ui.automatic")),
+                                ("16:9", tr("ui.16.9.wide")),
+                                ("4:3", tr("ui.4.3.classic")),
+                                ("1:1", tr("ui.square.1.1")),
+                                ("sensor", tr("ui.match.sensor"))
+                            ],
+                            tr("ui.aspect.ratio"),
+                            c
+                        ),
+                        zoom_control
+                    ),
+                    row![
+                        style::switch(
+                            tr("ui.high.speed.capture"),
+                            high,
+                            fast_available,
+                            c,
+                            |value| Message::Toggle(T::HighSpeed, value)
+                        )
+                        .width(Fill),
+                        style::check(
+                            tr("ui.enable.torch"),
+                            self.draft.flag(T::Torch),
+                            c,
+                            |value| Message::Toggle(T::Torch, value)
+                        )
+                        .width(Fill),
+                    ]
+                    .spacing(12),
+                    detail(
+                        if !fast_available {
+                            tr("ui.this.camera.reported.no.high.speed.sizes.android")
+                        } else {
+                            tr("ui.high.speed.capture.needs.an.explicit.frame.rate")
+                        },
+                        c
+                    ),
+                ]
+                .spacing(11)
+                .into()
+            ),
+            self.disclosure(tr("ui.advanced.camera.selection"), c),
             if self.advanced {
                 column![
-                    self.field("Camera ID override", "Use the selected lens", F::CameraId, c),
+                    self.field(
+                        tr("ui.camera.id.override"),
+                        tr("ui.use.the.selected.lens"),
+                        F::CameraId,
+                        c
+                    ),
                     if let Some(modes) = &self.cameras {
-                        Row::with_children(modes.iter().map(|mode|
-                            label_button(format!("{} · {}", mode.id, mode.description.split(',').next().unwrap_or("Camera")),
-                                Some(Message::ChooseCamera(mode.id.clone())), c, B::Choice(id == mode.id)))).spacing(8).wrap().into()
-                    } else { View::from(space::vertical().height(0)) },
-                ].spacing(9).into()
-            } else { View::from(space::vertical().height(0)) },
-        ].spacing(15).into()
+                        Row::with_children(modes.iter().map(|mode| {
+                            label_button(
+                                format!("{} · {}", mode.id, mode.label()),
+                                Some(Message::ChooseCamera(mode.id.clone())),
+                                c,
+                                B::Choice(id == mode.id),
+                            )
+                        }))
+                        .spacing(8)
+                        .wrap()
+                        .into()
+                    } else {
+                        View::from(space::vertical().height(0))
+                    },
+                ]
+                .spacing(9)
+                .into()
+            } else {
+                View::from(space::vertical().height(0))
+            },
+        ]
+        .spacing(15)
+        .into()
     }
 
     fn recording(&self, c: Colors) -> View<'_> {
         let (title, description, tone) = if let Some(live) = &self.live {
             if let Some(path) = &live.record_path {
                 let title = match live.state {
-                    LiveState::Stopping => "Finalizing recording".into(),
-                    _ if live.recording_since.is_some() => {
-                        format!("Recording   {}", recording_time(live.recording_since))
-                    }
-                    _ => "Preparing recording".into(),
+                    LiveState::Stopping => tr("ui.finalizing.recording").into(),
+                    _ if live.recording_since.is_some() => trf(
+                        "ui.recording.duration",
+                        &[("duration", &recording_time(live.recording_since))],
+                    ),
+                    _ => tr("ui.preparing.recording").into(),
                 };
                 (title, path.display().to_string(), c.accent)
             } else {
                 (
-                    "Recording off for this session".into(),
-                    "You can prepare the next session below.".into(),
+                    tr("ui.recording.off.for.this.session").into(),
+                    tr("ui.you.can.prepare.the.next.session.below").into(),
                     c.muted,
                 )
             }
         } else if let Some(result) = &self.record_result {
             (
-                if result.error {
-                    "Recording error"
+                if result.error() {
+                    tr("ui.recording.error")
                 } else {
-                    "Recording saved"
+                    tr("ui.recording.saved")
                 }
                 .into(),
-                result.label.clone(),
-                if result.error { c.danger } else { c.success },
+                result.description(),
+                if result.error() { c.danger } else { c.success },
             )
         } else if self.draft.flag(T::Record) {
             (
-                "Ready to record".into(),
-                "Recording begins when the next session’s streams are ready.".into(),
+                tr("ui.ready.to.record").into(),
+                tr("ui.recording.begins.when.the.next.session.s.streams").into(),
                 c.accent,
             )
         } else {
             (
-                "Recording off".into(),
-                "Arm the next session to save its streams to a file.".into(),
+                tr("ui.recording.off").into(),
+                tr("ui.arm.the.next.session.to.save.its.streams").into(),
                 c.muted,
             )
         };
         column![
-            container(row![glyph(Icon::Record, 27.0, tone),
-                column![strong(title, 17, c.ink), typeface(description, 13, c.muted)].spacing(4).width(Fill)]
-                .spacing(12).align_y(Alignment::Center)).padding(15).width(Fill)
-                .style(move |_| style::surface(c, Material::Hero)),
-            section("Recording destination", "Miravryn protects existing recordings. Disconnect when you’re ready to finalize the file.", c, column![
-                self.checks(&[("Record the next session", T::Record)], c),
-                row![self.field("Destination folder", "Videos folder", F::RecordDir, c),
-                    icon_button(if self.choosing_folder { "Choosing folder…" } else { "Choose folder" }, Icon::Folder,
-                        (!self.choosing_folder).then_some(Message::PickFolder), c, B::Quiet),
-                ].spacing(9).align_y(Alignment::End),
-                self.fields(self.field("Filename", "Generate automatically on start", F::RecordName, c),
-                    self.named("Recording format", F::RecordFormat, &[("mkv","Matroska (.mkv)"),("mp4","MPEG-4 (.mp4)"),
-                    ("mka","Matroska audio (.mka)"),("m4a","MPEG-4 audio (.m4a)"),("opus","Ogg Opus (.opus)"),
-                    ("aac","AAC audio (.aac)"),("flac","Lossless FLAC (.flac)"),("wav","WAV audio (.wav)")], c)),
-                label_button("Generate filename", Some(Message::GenerateName), c, B::Quiet),
-            ].spacing(11).into()),
-        ].spacing(16).into()
+            container(
+                row![
+                    glyph(Icon::Record, 27.0, tone),
+                    column![strong(title, 17, c.ink), typeface(description, 13, c.muted)]
+                        .spacing(4)
+                        .width(Fill)
+                ]
+                .spacing(12)
+                .align_y(Alignment::Center)
+            )
+            .padding(15)
+            .width(Fill)
+            .style(move |_| style::surface(c, Material::Hero)),
+            section(
+                tr("ui.recording.destination"),
+                tr("ui.miravryn.protects.existing.recordings.disconnect.when.you.re"),
+                c,
+                column![
+                    self.checks(&[(tr("ui.record.the.next.session"), T::Record)], c),
+                    row![
+                        self.field(
+                            tr("ui.destination.folder"),
+                            tr("ui.videos.folder"),
+                            F::RecordDir,
+                            c
+                        ),
+                        icon_button(
+                            if self.choosing_folder {
+                                tr("ui.choosing.folder")
+                            } else {
+                                tr("ui.choose.folder")
+                            },
+                            Icon::Folder,
+                            (!self.choosing_folder).then_some(Message::PickFolder),
+                            c,
+                            B::Quiet
+                        ),
+                    ]
+                    .spacing(9)
+                    .align_y(Alignment::End),
+                    self.fields(
+                        self.field(
+                            tr("ui.filename"),
+                            tr("ui.generate.automatically.on.start"),
+                            F::RecordName,
+                            c
+                        ),
+                        self.named(
+                            tr("ui.recording.format"),
+                            F::RecordFormat,
+                            &[
+                                ("mkv", "Matroska (.mkv)"),
+                                ("mp4", tr("ui.mpeg.4.mp4")),
+                                ("mka", tr("ui.matroska.audio.mka")),
+                                ("m4a", tr("format.audio_mp4")),
+                                ("opus", "Ogg Opus (.opus)"),
+                                ("aac", tr("ui.aac.audio.aac")),
+                                ("flac", tr("ui.lossless.flac.flac")),
+                                ("wav", tr("ui.wav.audio.wav"))
+                            ],
+                            c
+                        )
+                    ),
+                    label_button(
+                        tr("ui.generate.filename"),
+                        Some(Message::GenerateName),
+                        c,
+                        B::Quiet
+                    ),
+                ]
+                .spacing(11)
+                .into()
+            ),
+        ]
+        .spacing(16)
+        .into()
     }
 
     fn settings(&self, c: Colors) -> View<'_> {
@@ -1835,58 +2686,119 @@ impl Launcher {
             );
         }
         let preference_controls = column![
-            style::check("Refresh devices on launch", self.preferences.refresh_on_open, c, Message::RefreshOnOpen),
-            style::check("Restore the last session setup", self.preferences.restore_setup, c, Message::RestoreSetup),
+            style::check(
+                tr("ui.refresh.devices.on.launch"),
+                self.preferences.refresh_on_open,
+                c,
+                Message::RefreshOnOpen
+            ),
+            style::check(
+                tr("ui.restore.the.last.session.setup"),
+                self.preferences.restore_setup,
+                c,
+                Message::RestoreSetup
+            ),
             if self.reset_pending {
-                container(column![
-                    strong("Reset the current session setup?", 14, c.ink),
-                    detail("Video, audio, input and recording options will return to their defaults.", c),
-                    row![
-                        label_button("Cancel", Some(Message::CancelReset), c, B::Quiet),
-                        label_button("Reset session setup", Some(Message::Reset), c, B::Alert),
-                    ].spacing(8)
-                ].spacing(8)).width(Fill).padding(12).style(move |_| style::surface(c, Material::Status)).into()
+                container(
+                    column![
+                        strong(tr("ui.reset.the.current.session.setup"), 14, c.ink),
+                        detail(
+                            tr("ui.video.audio.input.and.recording.options.will.return"),
+                            c
+                        ),
+                        row![
+                            label_button(tr("ui.cancel"), Some(Message::CancelReset), c, B::Quiet),
+                            label_button(
+                                tr("ui.reset.session.setup"),
+                                Some(Message::Reset),
+                                c,
+                                B::Alert
+                            ),
+                        ]
+                        .spacing(8)
+                    ]
+                    .spacing(8),
+                )
+                .width(Fill)
+                .padding(12)
+                .style(move |_| style::surface(c, Material::Status))
+                .into()
             } else {
-                View::from(row![label_button("Save preferences", Some(Message::Save), c, B::Primary),
-                    label_button("Reset session setup", Some(Message::ConfirmReset), c, B::Quiet)].spacing(8))
+                View::from(
+                    row![
+                        label_button(
+                            tr("ui.save.preferences"),
+                            Some(Message::Save),
+                            c,
+                            B::Primary
+                        ),
+                        label_button(
+                            tr("ui.reset.session.setup"),
+                            Some(Message::ConfirmReset),
+                            c,
+                            B::Quiet
+                        )
+                    ]
+                    .spacing(8),
+                )
             },
-        ].spacing(10);
+        ]
+        .spacing(10);
         column![
             section(
-                "Appearance",
-                "System follows the desktop’s light or dark setting.",
+                tr("language.title"),
+                tr("language.description"),
+                c,
+                pick_list(
+                    Language::ALL,
+                    Some(self.preferences.language),
+                    Message::Language
+                )
+                .padding([8, 11])
+                .width(242)
+                .text_size(14)
+                .font(style::ui_font(style::REGULAR))
+                .text_shaping(iced::widget::text::Shaping::Advanced)
+                .style(move |_, status| style::pick_style(c, status))
+                .menu_style(move |_| style::menu_style(c))
+                .into(),
+            ),
+            divider(c),
+            section(
+                tr("ui.appearance"),
+                tr("ui.system.follows.the.desktop.s.light.or.dark"),
                 c,
                 column![
                     themes.wrap().vertical_spacing(8),
                     style::check(
-                        "Reduce visual effects",
+                        tr("ui.reduce.visual.effects"),
                         self.preferences.reduced_effects,
                         c,
                         Message::ReducedEffects
                     ),
-                    detail("Keep the selected theme and aurora with still glass surfaces and simpler highlights.", c),
+                    detail(tr("ui.keep.the.selected.theme.and.aurora.with.still"), c),
                 ]
                 .spacing(11)
                 .into()
             ),
             divider(c),
             section(
-                "Startup and preferences",
-                "Miravryn saves appearance changes immediately and session preferences on close.",
+                tr("ui.startup.and.preferences"),
+                tr("ui.miravryn.saves.appearance.changes.immediately.and.session.preferences"),
                 c,
                 preference_controls.into()
             ),
             divider(c),
             section(
-                "Desktop shortcuts",
-                "Change the Live Surface shortcut modifiers in Controls.",
+                tr("ui.desktop.shortcuts"),
+                tr("ui.change.the.live.surface.shortcut.modifiers.in.controls"),
                 c,
                 column![
-                    shortcut("F5", "Refresh devices", c),
-                    shortcut("F6", "Show or hide live controls", c),
+                    shortcut("F5", tr("ui.refresh.devices"), c),
+                    shortcut("F6", tr("ui.show.or.hide.live.controls"), c),
                     shortcut(
                         "Left Alt",
-                        "Capture or release the mouse in Live Surface",
+                        tr("ui.capture.or.release.the.mouse.in.live.surface"),
                         c
                     ),
                 ]
@@ -1906,12 +2818,17 @@ impl Launcher {
             })
         };
         let actions = row![]
-            .extend(open("View license", Icon::About, "GPL-3.0.txt", "LICENSE"))
+            .extend(open(
+                tr("ui.view.license"),
+                Icon::About,
+                "GPL-3.0.txt",
+                "LICENSE",
+            ))
             .push(icon_button(
                 if self.show_licenses {
-                    "Hide third-party licenses"
+                    tr("ui.hide.third.party.licenses")
                 } else {
-                    "Third-party licenses"
+                    tr("ui.third.party.licenses")
                 },
                 Icon::Layers,
                 Some(Message::ToggleLicenses),
@@ -1920,23 +2837,45 @@ impl Launcher {
             ))
             .spacing(7);
         let mut page = column![
-            container(row![
-                self.brand(95),
-                column![typeface("Miravryn", 36, c.ink).font(style::BOLD), strong("Beyond Mirroring.", 16, c.accent),
-                    typeface(format!("Version {}", env!("CARGO_PKG_VERSION")), 13, c.muted),
-                    detail("A native Android mirroring and control application.", c)].spacing(5)
-            ].align_y(Alignment::Center).spacing(22)).padding([22, 25]).width(Fill)
-                .style(move |_| style::surface(c, Material::Hero)),
+            container(
+                row![
+                    self.brand(95),
+                    column![
+                        typeface("Miravryn", 36, c.ink).font(style::ui_font(style::BOLD)),
+                        strong("Beyond Mirroring.", 16, c.accent),
+                        typeface(
+                            trf(
+                                "ui.version.version",
+                                &[("version", env!("CARGO_PKG_VERSION"))]
+                            ),
+                            13,
+                            c.muted
+                        ),
+                        detail(
+                            tr("ui.a.native.android.mirroring.and.control.application"),
+                            c
+                        )
+                    ]
+                    .spacing(5)
+                ]
+                .align_y(Alignment::Center)
+                .spacing(22)
+            )
+            .padding([22, 25])
+            .width(Fill)
+            .style(move |_| style::surface(c, Material::Hero)),
             section(
-                "License",
-                concat!(
-                    "Licensed under GNU General Public License v3.0 (",
-                    env!("CARGO_PKG_LICENSE"),
-                    ")."
+                tr("ui.license"),
+                trf(
+                    "ui.licensed.under.gnu.general.public.license.v3.0",
+                    &[("license", env!("CARGO_PKG_LICENSE"))]
                 ),
                 c,
                 column![
-                    detail("Copyright © 2026 Miravryn Contributors. This program comes without any warranty.", c),
+                    detail(
+                        tr("ui.copyright.2026.miravryn.contributors.this.program.comes.without"),
+                        c
+                    ),
                     actions,
                 ]
                 .spacing(10)
@@ -1946,19 +2885,41 @@ impl Launcher {
         .spacing(16);
         if self.show_licenses {
             let documents = row![]
-                .extend(open("Open full notices", Icon::About, "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"))
-                .extend(open("Open licenses folder", Icon::Folder, "", "packaging/licenses"))
+                .extend(open(
+                    tr("ui.open.full.notices"),
+                    Icon::About,
+                    "THIRD_PARTY_NOTICES.md",
+                    "THIRD_PARTY_NOTICES.md",
+                ))
+                .extend(open(
+                    tr("ui.open.licenses.folder"),
+                    Icon::Folder,
+                    "",
+                    "packaging/licenses",
+                ))
                 .spacing(7);
             page = page.push(divider(c)).push(section(
-                "Third-party licenses",
-                "Miravryn includes the work of other projects. Their licenses and copyright notices apply to their parts.",
+                tr("ui.third.party.licenses"),
+                tr("ui.miravryn.includes.the.work.of.other.projects.their"),
                 c,
                 column![
-                    attribution("scrcpy", "Adapted source code, protocol reference · Genymobile and Romain Vimont · Apache-2.0", c),
-                    attribution("FFmpeg", "Media libraries · LGPL-3.0-or-later", c),
-                    attribution("ADB", "Android Debug Bridge · Apache-2.0, with libusb under LGPL-2.1", c),
-                    attribution("iced", "Desktop interface · MIT", c),
-                    attribution("Libraries", "Rust crates under their own open-source licenses", c),
+                    attribution(
+                        "scrcpy",
+                        tr("ui.adapted.source.code.protocol.reference.genymobile.and.romain"),
+                        c
+                    ),
+                    attribution("FFmpeg", tr("ui.media.libraries.lgpl.3.0.or.later"), c),
+                    attribution(
+                        "ADB",
+                        tr("ui.android.debug.bridge.apache.2.0.with.libusb"),
+                        c
+                    ),
+                    attribution("iced", tr("ui.desktop.interface.mit"), c),
+                    attribution(
+                        tr("ui.libraries"),
+                        tr("ui.rust.crates.under.their.own.open.source.licenses"),
+                        c
+                    ),
                     documents,
                 ]
                 .spacing(7)
@@ -1975,17 +2936,17 @@ impl Launcher {
         let active = live.state == LiveState::Active;
         let controls = active && live.controls;
         let label = match live.state {
-            LiveState::Starting => "Starting session…",
-            LiveState::Active => "Live session",
-            LiveState::Stopping => "Disconnecting…",
+            LiveState::Starting => tr("ui.starting.session"),
+            LiveState::Active => tr("ui.live.session"),
+            LiveState::Stopping => tr("ui.disconnecting"),
         };
         let record: View<'_> = if live.record_path.is_some() {
             let text = if live.state == LiveState::Stopping {
-                "Finalizing".into()
+                tr("ui.finalizing").into()
             } else if live.recording_since.is_some() {
                 recording_time(live.recording_since)
             } else {
-                "Preparing recording".into()
+                tr("ui.preparing.recording").into()
             };
             action(
                 row![glyph(Icon::Record, 15.0, c.danger), strong(text, 12, c.ink)]
@@ -2003,7 +2964,10 @@ impl Launcher {
         let info = row![
             status_dot(if active { c.success } else { c.muted }),
             column![
-                strong(label, 14, c.ink),
+                iced::widget::text(label)
+                    .font(style::ui_font(style::SEMIBOLD))
+                    .size(14)
+                    .shaping(iced::widget::text::Shaping::Advanced),
                 typeface(live.source.to_string(), 12, c.muted)
             ]
             .spacing(1),
@@ -2016,9 +2980,9 @@ impl Launcher {
             space::horizontal(),
             icon_button(
                 if self.companion {
-                    "Hide controls"
+                    tr("ui.hide.controls")
                 } else {
-                    "Show controls"
+                    tr("ui.show.controls")
                 },
                 Icon::Layout,
                 Some(Message::Companion),
@@ -2026,7 +2990,7 @@ impl Launcher {
                 B::Quiet
             ),
             icon_button(
-                "Disconnect",
+                tr("ui.disconnect"),
                 Icon::Stop,
                 (live.state != LiveState::Stopping).then_some(Message::Live(Action::Stop)),
                 c,
@@ -2042,22 +3006,37 @@ impl Launcher {
             for (label, icon, action, enabled) in [
                 (
                     if live.fullscreen {
-                        "Exit fullscreen"
+                        tr("ui.exit.fullscreen")
                     } else {
-                        "Fullscreen"
+                        tr("ui.fullscreen")
                     },
                     Icon::Expand,
                     Action::Fullscreen,
                     has_video,
                 ),
-                ("Rotate viewer", Icon::Refresh, Action::Rotate, has_video),
-                ("Always on top", Icon::Pin, Action::Topmost, has_video),
-                ("Back", Icon::Back, Action::Key(4), controls),
-                ("Home", Icon::Home, Action::Key(3), controls),
-                ("Recents", Icon::Layers, Action::Key(187), controls),
-                ("Wake", Icon::Power, Action::DisplayPower(true), controls),
                 (
-                    "Screen off",
+                    tr("ui.rotate.viewer"),
+                    Icon::Refresh,
+                    Action::Rotate,
+                    has_video,
+                ),
+                (
+                    tr("ui.always.on.top"),
+                    Icon::Pin,
+                    Action::Topmost,
+                    has_video,
+                ),
+                (tr("ui.back"), Icon::Back, Action::Key(4), controls),
+                (tr("ui.home"), Icon::Home, Action::Key(3), controls),
+                (tr("ui.recents"), Icon::Layers, Action::Key(187), controls),
+                (
+                    tr("ui.wake"),
+                    Icon::Power,
+                    Action::DisplayPower(true),
+                    controls,
+                ),
+                (
+                    tr("ui.screen.off"),
                     Icon::Monitor,
                     Action::DisplayPower(false),
                     controls,
@@ -2077,7 +3056,7 @@ impl Launcher {
             }
             if controls {
                 buttons = buttons.push(compact_button(
-                    "Applications",
+                    tr("ui.applications"),
                     Icon::Apps,
                     Message::Go(Page::Apps),
                     c,
@@ -2090,9 +3069,15 @@ impl Launcher {
             if controls {
                 area = area.push(
                     row![
-                        level("Volume", Icon::Audio, self.volume, Message::Volume, c),
                         level(
-                            "Brightness",
+                            tr("ui.volume"),
+                            Icon::Audio,
+                            self.volume,
+                            Message::Volume,
+                            c
+                        ),
+                        level(
+                            tr("ui.brightness"),
                             Icon::Sun,
                             self.brightness,
                             Message::Brightness,
@@ -2156,7 +3141,7 @@ impl Launcher {
         let custom =
             self.custom_fields.contains(&field) || choices.iter().all(|&(key, _)| key != current);
         let mut choices = choices.to_vec();
-        choices.push((CUSTOM, "Custom…"));
+        choices.push((CUSTOM, tr("ui.custom")));
         let selected = if custom { CUSTOM } else { current };
         let choose = move |key: String| {
             if key == CUSTOM {
@@ -2170,7 +3155,7 @@ impl Launcher {
             let caption = choices
                 .iter()
                 .find(|(key, _)| *key == selected)
-                .map_or("Choose an option", |(_, label)| *label)
+                .map_or(tr("ui.choose.an.option"), |(_, label)| *label)
                 .to_owned();
             let trigger = action(
                 row![
@@ -2267,7 +3252,10 @@ impl Launcher {
         action(
             row![
                 glyph(Icon::Settings, 16.0, c.accent),
-                strong(label, 14, c.ink),
+                iced::widget::text(label)
+                    .font(style::ui_font(style::SEMIBOLD))
+                    .size(14)
+                    .shaping(iced::widget::text::Shaping::Advanced),
                 space::horizontal(),
                 glyph(
                     if self.advanced {
@@ -2292,9 +3280,9 @@ impl Launcher {
     fn capability_button(&self, c: Colors) -> View<'static> {
         icon_button(
             if self.busy == Some(Work::Capabilities) {
-                "Reading capabilities…"
+                tr("ui.reading.capabilities")
             } else {
-                "Read device capabilities"
+                tr("ui.read.device.capabilities")
             },
             Icon::Refresh,
             (self.ready().is_some() && self.live.is_none() && self.busy.is_none())
@@ -2307,40 +3295,45 @@ impl Launcher {
     fn mouse_mappings(&self, c: Colors, modified: bool) -> View<'static> {
         let bindings = self.draft.mouse_bindings();
         let choices = [
-            ("+", "Android click"),
-            ("-", "Ignore"),
-            ("b", "Back"),
-            ("h", "Home"),
-            ("s", "Recent apps"),
-            ("n", "Notifications"),
+            ("+", tr("ui.android.click")),
+            ("-", tr("ui.ignore")),
+            ("b", tr("ui.back")),
+            ("h", tr("ui.home")),
+            ("s", tr("ui.recent.apps")),
+            ("n", tr("ui.notifications")),
         ];
         let inputs = Row::with_children(
-            ["Right", "Middle", "Side 1", "Side 2"]
-                .into_iter()
-                .enumerate()
-                .map(|(index, label)| {
-                    let index = index + if modified { 4 } else { 0 };
-                    form(
-                        label,
-                        options(
-                            &choices,
-                            &bindings[index].to_string(),
-                            move |value| {
-                                Message::MouseMapping(index, value.chars().next().unwrap_or('+'))
-                            },
-                            c,
-                        ),
+            [
+                tr("ui.right"),
+                tr("ui.middle"),
+                tr("ui.side.1"),
+                tr("ui.side.2"),
+            ]
+            .into_iter()
+            .enumerate()
+            .map(|(index, label)| {
+                let index = index + if modified { 4 } else { 0 };
+                form(
+                    label,
+                    options(
+                        &choices,
+                        &bindings[index].to_string(),
+                        move |value| {
+                            Message::MouseMapping(index, value.chars().next().unwrap_or('+'))
+                        },
                         c,
-                    )
-                }),
+                    ),
+                    c,
+                )
+            }),
         )
         .spacing(8);
         column![
             detail(
                 if modified {
-                    "With Shift held"
+                    tr("ui.with.shift.held")
                 } else {
-                    "Normal click"
+                    tr("ui.normal.click")
                 },
                 c
             ),
@@ -2353,11 +3346,8 @@ impl Launcher {
     fn shortcut_editor(&self, c: Colors) -> View<'static> {
         let groups = self.draft.shortcuts();
         let mut out = column![
-            heading("Shortcut modifiers", c),
-            detail(
-                "Keys in one row act together. Alternative rows can trigger the same shortcut.",
-                c
-            ),
+            heading(tr("ui.shortcut.modifiers"), c),
+            detail(tr("ui.keys.in.one.row.act.together.alternative.rows"), c),
         ]
         .spacing(7);
         for (index, group) in groups.iter().enumerate() {
@@ -2381,7 +3371,7 @@ impl Launcher {
             }
             if groups.len() > 1 {
                 keys = keys.push(label_button(
-                    "Remove row",
+                    tr("ui.remove.row"),
                     Some(Message::RemoveShortcut(index)),
                     c,
                     B::Quiet,
@@ -2390,7 +3380,7 @@ impl Launcher {
             out = out.push(keys.wrap().vertical_spacing(5));
         }
         out.push(label_button(
-            "Add alternative",
+            tr("ui.add.alternative"),
             Some(Message::AddShortcut),
             c,
             B::Quiet,
@@ -2416,6 +3406,8 @@ impl Launcher {
             })
             .padding([9, 11])
             .text_size(14)
+            .font(style::ui_font(style::REGULAR))
+            .text_shaping(iced::widget::text::Shaping::Advanced)
             .width(Fill)
             .style(move |_, status| style::pick_style(c, status))
             .menu_style(move |_| style::menu_style(c))
@@ -2501,10 +3493,15 @@ fn divider<'a>(c: Colors) -> rule::Rule<'a, iced::Theme> {
     })
 }
 
-fn section<'a>(name: &'a str, description: &'a str, c: Colors, content: View<'a>) -> View<'a> {
+fn section<'a>(
+    name: &'a str,
+    description: impl iced::widget::text::IntoFragment<'a>,
+    c: Colors,
+    content: View<'a>,
+) -> View<'a> {
     column![
         heading(name, c),
-        detail(description, c),
+        typeface(description, 14, c.muted),
         space::vertical().height(3),
         content
     ]
@@ -2527,7 +3524,10 @@ fn label_button<'a>(
     kind: B,
 ) -> View<'a> {
     action(
-        iced::widget::text(label).font(style::SEMIBOLD).size(14),
+        iced::widget::text(label)
+            .font(style::ui_font(style::SEMIBOLD))
+            .size(14)
+            .shaping(iced::widget::text::Shaping::Advanced),
         msg,
         c,
         kind,
@@ -2554,7 +3554,10 @@ fn icon_button<'a>(
     action(
         row![
             glyph(icon, 16.0, icon_color),
-            iced::widget::text(label).font(style::SEMIBOLD).size(14)
+            iced::widget::text(label)
+                .font(style::ui_font(style::SEMIBOLD))
+                .size(14)
+                .shaping(iced::widget::text::Shaping::Advanced)
         ]
         .spacing(7)
         .align_y(Alignment::Center),
@@ -2616,8 +3619,13 @@ fn level<'a>(
     c: Colors,
 ) -> View<'a> {
     let label = value.map_or_else(
-        || format!("Set {name}"),
-        |value| format!("{name} · {}%", value / 10),
+        || trf("ui.set.name", &[("name", name)]),
+        |value| {
+            trf(
+                "ui.level_value",
+                &[("name", name), ("value", &(value / 10).to_string())],
+            )
+        },
     );
     row![
         glyph(icon, 14.0, c.accent),

@@ -1,3 +1,5 @@
+use miravryn_i18n::{Locale, message, set_locale, tr};
+
 use std::io::{BufRead, BufReader, Cursor, Write};
 use std::process::{ChildStdin, Command, Stdio};
 use std::sync::{
@@ -11,7 +13,7 @@ use iced::{
     futures::channel::{mpsc, oneshot},
     widget::image,
 };
-use miravryn_adb::{AdbCliFallback, AdbDeviceInfo};
+use miravryn_adb::AdbDeviceInfo;
 use miravryn_core::{
     EngineHandle, SessionConfig,
     control::ControlSender,
@@ -39,16 +41,18 @@ where
         async move {
             receive
                 .await
-                .unwrap_or_else(|_| Err("The operation ended unexpectedly.".into()))
+                .unwrap_or_else(|_| Err(tr("ui.the.operation.ended.unexpectedly").into()))
         },
         message,
     )
 }
 
 pub fn devices() -> Result<Vec<AdbDeviceInfo>, String> {
-    EngineHandle::default()
-        .list_devices()
-        .map_err(|error| error.to_string())
+    EngineHandle::default().list_devices().map_err(engine_error)
+}
+
+pub fn engine_error(error: impl std::fmt::Display) -> String {
+    message("ui.engine_error", &[("error", &error.to_string())])
 }
 
 pub fn endpoint(host: &str, port: &str) -> Result<String, String> {
@@ -58,7 +62,7 @@ pub fn endpoint(host: &str, port: &str) -> Result<String, String> {
         .parse::<u16>()
         .ok()
         .filter(|port| *port > 0)
-        .ok_or("Enter a port from 1 to 65535.")?;
+        .ok_or(tr("ui.enter.a.port.from.1.to.65535"))?;
     if host.parse::<std::net::Ipv6Addr>().is_ok() {
         return Ok(format!("[{host}]:{port}"));
     }
@@ -71,7 +75,7 @@ pub fn endpoint(host: &str, port: &str) -> Result<String, String> {
     {
         Ok(format!("{host}:{port}"))
     } else {
-        Err("Enter a valid IP address or hostname.".into())
+        Err(tr("ui.invalid_host").into())
     }
 }
 
@@ -82,11 +86,9 @@ pub fn connect(request: String, serial: Option<String>) -> Result<Vec<AdbDeviceI
     };
     config.runtime.tcpip = Some(request);
     let mut engine = EngineHandle::default();
-    let cfg = config.validate().map_err(|error| error.to_string())?;
-    let selected = engine
-        .discover_target(&cfg)
-        .map_err(|error| error.to_string())?;
-    let mut devices = engine.list_devices().map_err(|error| error.to_string())?;
+    let cfg = config.validate().map_err(engine_error)?;
+    let selected = engine.discover_target(&cfg).map_err(engine_error)?;
+    let mut devices = engine.list_devices().map_err(engine_error)?;
     if let Some(index) = devices
         .iter()
         .position(|device| device.serial == selected.serial)
@@ -96,47 +98,6 @@ pub fn connect(request: String, serial: Option<String>) -> Result<Vec<AdbDeviceI
         devices.insert(0, selected);
     }
     Ok(devices)
-}
-
-pub fn pair(address: String, code: String) -> Result<String, String> {
-    if code.len() != 6 || !code.bytes().all(|byte| byte.is_ascii_digit()) {
-        return Err("Enter the six-digit code shown by Android.".into());
-    }
-    let fallback = AdbCliFallback::resolve();
-    let mut command = Command::new(fallback.executable());
-    command
-        .args(["pair", &address])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        command.creation_flags(0x0800_0000);
-    }
-    let mut child = command
-        .spawn()
-        .map_err(|error| format!("Could not start ADB pairing. {error}"))?;
-    if let Some(mut stdin) = child.stdin.take() {
-        let _ = writeln!(stdin, "{code}");
-    }
-    let output = child
-        .wait_with_output()
-        .map_err(|error| error.to_string())?;
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    if output.status.success() && stdout.contains("Successfully paired") {
-        return Ok(
-            "Paired. Use the connection port shown on the main Wireless debugging screen.".into(),
-        );
-    }
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    let detail = stdout.lines().chain(stderr.lines()).find_map(|line| {
-        line.find("error:")
-            .map(|index| line[index..].replace(&code, "••••••"))
-    });
-    Err(detail.unwrap_or_else(|| {
-        "Pairing failed. Check the address and request a fresh Android pairing code.".into()
-    }))
 }
 
 #[derive(Debug, Clone)]
@@ -158,6 +119,28 @@ pub struct CameraMode {
     pub zoom_range: Option<(f32, f32)>,
 }
 
+impl CameraMode {
+    pub fn label(&self) -> &str {
+        match self.description.split(',').next().map(str::trim) {
+            Some("front") => tr("camera.front"),
+            Some("back") => tr("camera.rear"),
+            _ => tr("ui.camera"),
+        }
+    }
+
+    pub fn display_description(&self) -> String {
+        match self.description.split_once(',') {
+            Some(("front", modes)) => {
+                message("camera.front_with_details", &[("modes", modes.trim())])
+            }
+            Some(("back", modes)) => {
+                message("camera.rear_with_details", &[("modes", modes.trim())])
+            }
+            _ => self.label().into(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Capabilities {
     pub video: Vec<(String, String)>,
@@ -171,10 +154,10 @@ pub fn capabilities(serial: String) -> Result<Capabilities, String> {
         ..SessionConfig::default()
     }
     .validate()
-    .map_err(|error| error.to_string())?;
+    .map_err(engine_error)?;
     let output = EngineHandle::default()
         .run_enumeration(&config, true, true)
-        .map_err(|error| error.to_string())?;
+        .map_err(engine_error)?;
     let token = |line: &str, flag: &str| -> Option<String> {
         line.split_whitespace()
             .find_map(|word| word.strip_prefix(flag))
@@ -195,18 +178,12 @@ pub fn capabilities(serial: String) -> Result<Capabilities, String> {
             found.audio.push((codec, name));
         }
         if let Some(id) = token(line, "--display-id=") {
-            let name = if id == "0" {
-                "Primary display".into()
-            } else {
-                format!("Display {id}")
-            };
             let detail = line
                 .split_once('(')
                 .map(|(_, detail)| detail.trim_end_matches(')'));
-            found.displays.push((
-                id,
-                detail.map_or_else(|| name.clone(), |detail| format!("{name} · {detail}")),
-            ));
+            found
+                .displays
+                .push((id, detail.unwrap_or_default().to_owned()));
         }
     }
     Ok(found)
@@ -232,10 +209,7 @@ pub fn apps(serial: String) -> Result<Vec<AndroidApp>, String> {
 
 fn parse_apps(output: &str) -> Result<Vec<AndroidApp>, String> {
     if !output.lines().any(|line| line.trim() == "MIRAVRYN_APP_END") {
-        return Err(
-            "Android did not return a complete app catalog. Check the server artifact and retry."
-                .into(),
-        );
+        return Err(tr("ui.android.did.not.return.a.complete.app.catalog").into());
     }
     let mut apps = Vec::new();
     for json in output
@@ -243,8 +217,12 @@ fn parse_apps(output: &str) -> Result<Vec<AndroidApp>, String> {
         .filter_map(|line| line.strip_prefix("MIRAVRYN_APP "))
     {
         let (name, package, icon_png): (String, String, Option<String>) =
-            serde_json::from_str(json)
-                .map_err(|error| format!("Android returned an unreadable app entry. {error}"))?;
+            serde_json::from_str(json).map_err(|error| {
+                message(
+                    "ui.android.returned.an.unreadable.app.entry.error",
+                    &[("error", &error.to_string())],
+                )
+            })?;
         let icon = icon_png.as_deref().and_then(app_icon);
         let icon_png = icon_png.filter(|_| icon.is_some());
         apps.push(AndroidApp {
@@ -364,7 +342,7 @@ fn parse_cameras(output: &str) -> Result<Vec<CameraMode>, String> {
         }
     }
     if modes.is_empty() {
-        return Err("No accessible cameras were reported. Check Android camera permissions and the privacy switch.".into());
+        return Err(tr("ui.no.accessible.cameras.were.reported.check.android.camera").into());
     }
     Ok(modes)
 }
@@ -374,10 +352,13 @@ pub struct Launch {
     pub device: String,
     pub setup: Draft,
     pub app: Option<String>,
+    #[serde(default)]
+    pub locale: Locale,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum Action {
+    Locale(Locale),
     Stop,
     Fullscreen,
     Rotate,
@@ -428,11 +409,11 @@ impl Live {
         let mut stdin = child
             .stdin
             .take()
-            .ok_or("Live Surface input is unavailable.")?;
+            .ok_or(tr("ui.live.surface.input.is.unavailable"))?;
         let stdout = child
             .stdout
             .take()
-            .ok_or("Live Surface output is unavailable.")?;
+            .ok_or(tr("ui.live.surface.output.is.unavailable"))?;
         #[cfg(windows)]
         let pid = child.id();
         let (send, receive) = mpsc::unbounded();
@@ -446,8 +427,9 @@ impl Live {
             }
             let status = child.wait();
             if !finished {
-                let _ = send.unbounded_send(Event::Failed(format!(
-                    "Live Surface stopped unexpectedly ({status:?})."
+                let _ = send.unbounded_send(Event::Failed(message(
+                    "ui.live.surface.stopped.unexpectedly.status",
+                    &[("status", &format!("{status:?}"))],
                 )));
             }
         });
@@ -494,6 +476,7 @@ fn run_worker() -> Result<(), String> {
         .read_line(&mut launch_line)
         .map_err(|error| error.to_string())?;
     let launch: Launch = serde_json::from_str(&launch_line).map_err(|error| error.to_string())?;
+    set_locale(launch.locale);
     let config = launch.setup.session(launch.device, launch.app)?;
     let controls = Arc::new(Mutex::new(None));
     let stop = Arc::new(AtomicBool::new(false));
@@ -548,6 +531,10 @@ fn run_worker() -> Result<(), String> {
 }
 
 fn apply_action(action: Action, sender: Option<ControlSender>) {
+    if let Action::Locale(locale) = action {
+        set_locale(locale);
+        return;
+    }
     let window_action = match action {
         Action::Fullscreen => Some(WindowControlAction::ToggleFullscreen),
         Action::Topmost => Some(WindowControlAction::ToggleAlwaysOnTop),
@@ -585,7 +572,7 @@ fn apply_action(action: Action, sender: Option<ControlSender>) {
     };
     if !sent {
         event(Event::Notice(
-            "That control is unavailable for the current session.".into(),
+            tr("ui.that.control.is.unavailable.for.the.current.session").into(),
         ));
     }
 }
@@ -593,6 +580,19 @@ fn apply_action(action: Action, sender: Option<ControlSender>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn locale_in_worker_protocol_keeps_existing_launch_compatible() {
+        let existing: Launch =
+            serde_json::from_str(r#"{"device":"example","setup":{},"app":null}"#).unwrap();
+        assert_eq!(existing.locale, Locale::English);
+        let mut line = Vec::new();
+        send_json(&mut line, &Action::Locale(Locale::Chinese)).unwrap();
+        assert!(matches!(
+            serde_json::from_slice::<Action>(&line).unwrap(),
+            Action::Locale(Locale::Chinese)
+        ));
+    }
 
     #[test]
     fn android_camera_capabilities_keep_regular_and_fast_modes_separate() {

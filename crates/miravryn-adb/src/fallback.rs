@@ -15,8 +15,8 @@ pub struct AdbCliFallback {
 }
 
 impl AdbCliFallback {
-    /// Resolves the `ADB` environment variable first, then an `adb` shipped next to the current
-    /// executable (packaged builds), then `adb` on `PATH`.
+    /// Resolves `ADB`, the packaged sibling, the local Windows staging runtime for Cargo
+    /// builds, then `adb` on `PATH`.
     pub fn resolve() -> Self {
         let exe = std::env::current_exe().ok();
         let executable = resolve_executable(
@@ -226,10 +226,26 @@ fn resolve_executable(env: Option<OsString>, exe_dir: Option<&Path>) -> OsString
         return path;
     }
     let name = format!("adb{}", std::env::consts::EXE_SUFFIX);
-    exe_dir
-        .map(|dir| dir.join(name))
-        .filter(|path| path.is_file())
-        .map_or_else(|| OsString::from("adb"), PathBuf::into_os_string)
+    if let Some(dir) = exe_dir {
+        let sibling = dir.join(name);
+        if sibling.is_file() {
+            return sibling.into_os_string();
+        }
+        #[cfg(windows)]
+        if let Some(workspace) = dir
+            .ancestors()
+            .skip(1)
+            .take(2)
+            .find(|parent| parent.file_name().is_some_and(|name| name == "target"))
+            .and_then(Path::parent)
+        {
+            let staged = workspace.join("dist/windows/stage/Miravryn/adb.exe");
+            if staged.is_file() {
+                return staged.into_os_string();
+            }
+        }
+    }
+    OsString::from("adb")
 }
 
 #[cfg(windows)]
@@ -314,15 +330,26 @@ mod tests {
     }
 
     #[test]
-    fn adb_resolution_prefers_env_then_bundled_then_path() {
-        let dir = std::env::temp_dir().join(format!("miravryn adb {}", std::process::id()));
+    fn adb_resolution_prefers_env_then_bundled_then_staged_then_path() {
+        let workspace = std::env::temp_dir().join(format!("miravryn adb {}", std::process::id()));
+        let dir = workspace.join("target/release");
         std::fs::create_dir_all(&dir).unwrap();
         let resolve = super::resolve_executable;
         assert_eq!(resolve(None, Some(&dir)), "adb");
+        let staged = workspace.join("dist/windows/stage/Miravryn/adb.exe");
+        std::fs::create_dir_all(staged.parent().unwrap()).unwrap();
+        std::fs::write(&staged, b"").unwrap();
+        assert_eq!(resolve(None, Some(&dir)), staged.as_os_str());
+        let triple_dir = workspace.join("target/x86_64-pc-windows-msvc/release");
+        assert_eq!(resolve(None, Some(&triple_dir)), staged.as_os_str());
+        assert_eq!(
+            resolve(None, Some(&workspace.join("unrelated/release"))),
+            "adb"
+        );
         let bundled = dir.join(format!("adb{}", std::env::consts::EXE_SUFFIX));
         std::fs::write(&bundled, b"").unwrap();
         assert_eq!(resolve(Some("".into()), Some(&dir)), bundled.as_os_str());
         assert_eq!(resolve(Some("custom-adb".into()), Some(&dir)), "custom-adb");
-        std::fs::remove_dir_all(&dir).unwrap();
+        std::fs::remove_dir_all(&workspace).unwrap();
     }
 }

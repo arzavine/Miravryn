@@ -1,0 +1,553 @@
+adb.cancelled	配对已取消。
+adb.denied	Android 配对失败。请保持配对页面打开并使用新配对码重试。
+adb.finish	无法完成 ADB 配对。
+adb.launch	无法启动 ADB 可执行文件（{error}）。
+adb.missing	未找到 ADB 可执行文件。请使用随附的运行环境，或将 ADB 变量设为可执行文件路径。
+adb.output	无法读取 ADB 配对结果。
+adb.stdin	ADB 已启动，但无法接收配对码。
+adb.timeout	配对超时。请重新生成二维码或 Android 配对码。
+adb.unconfirmed	Android 未确认配对。请使用新配对码重试。
+camera.front	前置
+camera.front_with_details	前置 · {modes}
+camera.rear	后置
+camera.rear_with_details	后置 · {modes}
+format.audio_mp4	MPEG-4 音频（.m4a）
+language.description	选择界面语言，更改立即生效。
+language.system	系统默认
+language.title	语言
+preset.balanced	均衡
+preset.custom	自定义
+preset.performance	性能
+preset.quality	画质
+session.frame	{count} 帧
+time.second	将在 {count} 秒后过期
+transfer.cancelled	已取消
+transfer.cancelled_detail	传输已取消
+transfer.error	无法完成传输。{error}
+transfer.eta_hours	剩余 {hours} 小时 {minutes} 分
+transfer.eta_minutes	剩余 {minutes} 分 {seconds} 秒
+transfer.eta_seconds	剩余 {seconds} 秒
+transfer.eta_short	剩余不到 1 秒
+transfer.failed	失败
+transfer.installed	已安装
+transfer.installed_file	已安装 {file}
+transfer.installing	正在安装
+transfer.installing_size	正在设备上安装 APK · {size}
+transfer.more	队列中还有 {count} 项
+transfer.pinned	悬停时固定
+transfer.queued	已排队
+transfer.saved	已保存到 {path}
+transfer.sent	已发送
+transfer.stopped	已停止，进度 {done} / {total}
+transfer.title	传输
+transfer.title_active	传输（{count} 项进行中）
+transfer.title_active_one	传输（{count} 项进行中）
+transfer.title_single	文件传输
+transfer.waiting	排队中 · {size}
+transfer.window_title	Miravryn 传输
+ui.1080.px.max	最高 1080 像素
+ui.1080.px.max.60.fps.8.mbps	最高 1080 像素 · 60 fps · 8 Mbps
+ui.1440.px.max	最高 1440 像素
+ui.16.9.wide	宽屏 16:9
+ui.2160.px.max	最高 2160 像素
+ui.4.3.classic	经典 4:3
+ui.720.px.max	最高 720 像素
+ui.720.px.max.30.fps.3.mbps	最高 720 像素 · 30 fps · 3 Mbps
+ui.a.native.android.mirroring.and.control.application	用于镜像和控制 Android 设备的原生应用。
+ui.aac.audio.aac	AAC 音频（.aac）
+ui.about	关于
+ui.actual.pixels	原始像素
+ui.adapted.source.code.protocol.reference.genymobile.and.romain	改编源代码和协议参考 · Genymobile 和 Romain Vimont · Apache-2.0
+ui.adb.still.reports.this.device.as.connected	ADB 仍显示此设备已连接。
+ui.add.alternative	添加备选组合
+ui.address.on.main.screen	主页面上显示的地址
+ui.address.shown.by.android	Android 显示的地址
+ui.advanced.audio.settings	高级音频设置
+ui.advanced.camera.selection	高级摄像头选项
+ui.advanced.input.and.shortcuts	高级输入与快捷键
+ui.advanced.orientation	高级方向设置
+ui.advanced.video.settings	高级视频设置
+ui.already.paired	已配对？
+ui.always.on.top	窗口置顶
+ui.android.authorization.is.required.again.pair.the.device	Android 需要重新授权。请重新配对设备。
+ui.android.click	Android 点击
+ui.android.connection.is.unavailable	Android 连接不可用。
+ui.android.connection.ready	Android 连接已就绪。
+ui.android.debug.bridge.apache.2.0.with.libusb	Android Debug Bridge · Apache-2.0，含 LGPL-2.1 许可的 libusb
+ui.android.default	Android 默认值
+ui.android.device	Android 设备
+ui.android.device.ready	Android 设备已就绪
+ui.android.dialog.example	Android 对话框示例
+ui.android.did.not.return.a.complete.app.catalog	Android 未返回完整的应用目录。请检查 Miravryn 服务端文件后重试。
+ui.android.encoder	Android 编码器
+ui.android.file.drop.folder	Android 文件接收文件夹
+ui.android.found.pairing.securely	已找到 Android 设备。正在安全配对…
+ui.android.is.awaiting.authorization.approve.debugging.on.the	Android 正在等待授权。请在手机上允许调试。
+ui.android.is.not.ready.check.the.connection.port	Android 尚未就绪。请检查连接端口及「无线调试」。
+ui.android.keeps.the.chosen.resolution.as.you.adjust	调整电脑窗口大小时，Android 会保留所选分辨率。
+ui.android.resizes.its.virtual.display.as.you.adjust	调整电脑窗口大小时，Android 会调整虚拟显示屏的大小。
+ui.android.returned.an.unreadable.app.entry.error	Android 返回了无法读取的应用记录。{error}
+ui.aoa.over.usb	通过 USB 使用 AOA
+ui.app.catalog.unavailable	应用列表不可用
+ui.app.playback	应用播放
+ui.appearance	外观
+ui.applications	应用
+ui.arm.the.next.session.to.save.its.streams	开启录制后，下次会话的音视频流会保存为文件。
+ui.aspect.ratio	宽高比
+ui.audio	音频
+ui.audio.bitrate.kbps	音频码率（kbps）
+ui.audio.buffer	音频缓冲
+ui.audio.buffer.ms	音频缓冲（毫秒）
+ui.audio.codec	音频编解码器
+ui.audio.only	仅音频
+ui.audio.received	已接收音频
+ui.audio.source	音源
+ui.authorize.on.android	请在 Android 上授权
+ui.authorized.and.ready.to.mirror	已授权，可以开始镜像
+ui.authorized.wireless.devices.you.connect.here.will.be	从此处连接的已授权无线设备会被保存。
+ui.automatic	自动
+ui.automatically.reconnect.to.the.last.wireless.device	自动重新连接上次使用的无线设备
+ui.available	可用
+ui.back	返回
+ui.back.to.pairing	返回配对
+ui.borderless	无边框
+ui.brightness	亮度
+ui.call.audio	通话音频
+ui.call.microphone	通话麦克风
+ui.call.speaker	通话扬声器
+ui.camera	摄像头
+ui.camera.default	摄像头默认值
+ui.camera.frame.rate	摄像头帧率
+ui.camera.frame.rate.must.be.positive	摄像头帧率必须大于零。
+ui.camera.id.override	手动指定摄像头 ID
+ui.camera.microphone	摄像头麦克风
+ui.camera.selection	选择摄像头
+ui.cancel	取消
+ui.cancel.pairing	取消配对
+ui.capture.device.wide.output.choose.app.playback.to	采集整个设备的音频输出。若设备支持，可选择「应用播放」以同时在 Android 上出声。
+ui.capture.display	采集显示屏
+ui.capture.format	采集格式
+ui.capture.or.release.the.mouse.in.live.surface	在镜像窗口捕获或释放鼠标
+ui.capture.orientation	采集方向
+ui.capture.supported.android.apps.turn.on.keep.playback	采集受支持的 Android 应用的音频。开启「在 Android 上继续播放」也可在手机上收听。
+ui.capture.the.phone.s.microphone.using.the.chosen	以选定的 Android 模式采集手机麦克风音频。
+ui.centered	居中
+ui.change.the.live.surface.shortcut.modifiers.in.controls	可在「控制」中更改镜像窗口快捷键的修饰键。
+ui.checking.android.authorization	正在检查 Android 授权…
+ui.choose.a.supported.recording.format	请选择受支持的录制格式。
+ui.choose.a.video.codec	请选择视频编解码器。
+ui.choose.an.application	选择应用
+ui.choose.an.audio.codec	请选择音频编解码器。
+ui.choose.an.existing.recording.folder	请选择一个已存在的录制文件夹。
+ui.choose.an.option	选择选项
+ui.choose.folder	选择文件夹
+ui.choose.the.capture.size.and.frame.rate.for	选择本次会话的采集尺寸和帧率。
+ui.choosing.folder	正在选择文件夹…
+ui.classic.wi.fi.adb	传统 Wi-Fi ADB
+ui.clear.crop.in.video.display.before.using.flex	随窗口调整显示屏大小前，请先在「视频与显示」中清除裁剪设置。
+ui.close	关闭
+ui.connect	连接
+ui.connect.a.phone.you.ve.already.paired	连接已配对的手机。
+ui.connect.an.android.device	连接 Android 设备
+ui.connect.an.authorized.device.to.browse.installed.applications	连接已授权的设备即可浏览已安装的应用。
+ui.connect.the.phone.and.computer.to.the.same	将手机和电脑连接到同一局域网，例如同一个 Wi-Fi 网络。
+ui.connect.with.a.usb.cable	通过 USB 线缆连接
+ui.connect.your.phone	连接手机
+ui.connected.devices	已连接的设备
+ui.connected.devices.will.appear.here.after.android.authorizes	Android 授权后，设备会显示在此处。
+ui.connected.via.transport	已通过 {transport} 连接
+ui.connection.cancelled	连接已取消。
+ui.connection.port	连接端口
+ui.control.android	控制 Android 设备
+ui.controls	控制
+ui.copy.both.values.from.android.s.pair.device	请从 Android 的「使用配对码配对设备」对话框复制地址和配对码，并在配对时保持对话框打开。
+ui.copyright.2026.miravryn.contributors.this.program.comes.without	版权所有 © 2026 Miravryn Contributors。本程序不提供任何担保。
+ui.could.not.encode.the.android.qr.code	无法生成 Android 配对二维码。
+ui.could.not.generate.a.secure.pairing.invitation	无法创建安全配对邀请。
+ui.could.not.load.preferences.using.defaults.error	无法加载偏好设置。已使用默认设置。{error}
+ui.could.not.open.path.error	无法打开 {path}。{error}
+ui.could.not.open.the.system.picker.enter.a	无法打开系统文件夹选择器。请手动输入文件夹路径。{error}
+ui.could.not.open.the.system.picker.enter.a.2	无法打开系统文件夹选择器。请手动输入文件夹路径。
+ui.could.not.reach.the.android.debugging.endpoint	无法访问 Android 调试地址。
+ui.could.not.reach.the.live.surface.error	无法连接镜像窗口。{error}
+ui.could.not.save.preferences.error	无法保存偏好设置。{error}
+ui.could.not.verify.the.android.device.s.identity	无法验证 Android 设备身份。请检查「无线调试」主页面上的地址和端口。
+ui.count.app	{count} 个应用
+ui.count.apps	{count} 个应用
+ui.count.frames	{count} 帧
+ui.create.a.second.android.display.for.a.separate	创建第二个 Android 显示屏，作为独立的工作区。
+ui.create.a.temporary.pairing.invitation	创建临时配对邀请。
+ui.crop.coordinates.refer.to.the.device.s.natural	裁剪坐标以设备的自然方向为准。
+ui.custom	自定义…
+ui.dark	深色
+ui.density.dpi	密度（dpi）
+ui.desktop.decoder	电脑端解码器
+ui.desktop.interface.mit	桌面界面 · MIT
+ui.desktop.shortcuts	桌面快捷键
+ui.destination.folder	目标文件夹
+ui.details	详情
+ui.device.and.power	设备与电源
+ui.device.camera	设备摄像头
+ui.device.density	设备密度
+ui.device.detected.check.the.device.connection	已检测到 {device}。请检查设备连接。
+ui.device.display	设备显示屏
+ui.device.ip.or.hostname	设备 IP 地址或主机名
+ui.device.name	设备名称
+ui.device.output	设备输出
+ui.device.resolution	设备分辨率
+ui.device.resolution.16.mbps	设备分辨率 · 16 Mbps
+ui.devices	设备
+ui.disable.mouse.hover	禁用鼠标悬停
+ui.disconnect	断开连接
+ui.disconnecting	正在断开连接…
+ui.discovered.on.this.network	本地网络上发现的设备
+ui.dismiss	关闭提示
+ui.display.density	显示密度
+ui.display.dpi	显示屏 DPI
+ui.display.dpi.must.be.positive	显示屏 DPI 必须大于零。
+ui.display.geometry	显示屏尺寸与密度
+ui.display.id	显示屏 ID
+ui.display.id.2	显示屏 {id}
+ui.enable.developer.options.if.needed.in.android.settings	如未启用「开发者选项」，请在 Android 设置中打开「关于手机」，连续点按「版本号」七次。系统可能会要求解锁手机。
+ui.enable.forwarding.to.configure.the.source.codec.and	开启音频转发后，即可设置音源、编解码器和播放方式。
+ui.enable.torch	开启补光灯
+ui.enable.wi.fi.on.usb.device	为 USB 设备启用 Wi-Fi
+ui.encoder.default	编码器默认值
+ui.encoder.name	编码器名称
+ui.engine_error	无法完成 Android 操作。{error}
+ui.enter.6.digit.code	输入 6 位配对码
+ui.enter.a.camera.frame.rate.for.high.speed	请为高速采集输入摄像头帧率。
+ui.enter.a.new.recording.filename	请输入新的录制文件名。
+ui.enter.a.pairing.port.from.1.to.65535	请输入 1 到 65535 之间的配对端口。
+ui.enter.a.port.from.1.to.65535	请输入 1 到 65535 之间的端口。
+ui.enter.a.positive.crop.width.and.height.and	裁剪的宽度和高度须大于零，偏移量不得为负。
+ui.enter.a.recording.destination	请输入录制保存位置。
+ui.enter.a.recording.filename	请输入录制文件名。
+ui.enter.a.resolution.as.widthxheight.for.example.1080x1920	请按宽x高输入分辨率，例如 1080x1920。
+ui.enter.a.valid.value.for.label	请为{label}输入有效值。
+ui.enter.address	输入地址
+ui.enter.connection.port	输入连接端口
+ui.enter.the.address.as.shown.on.android.for	请输入 Android 显示的地址，例如 192.0.2.10:12345。IPv6 地址需用方括号括起。
+ui.enter.the.connection.port.to.finish	请输入连接端口以完成设置。
+ui.enter.the.full.address.in.ip.address.pairing	将完整地址填入「IP 地址和配对端口」，将六位数字填入「配对码」，然后选择「配对设备」。
+ui.enter.the.ip.address.or.hostname.shown.on	请输入 Android 显示的 IP 地址或主机名。
+ui.enter.the.six.digit.pairing.code.shown.on	请输入 Android 显示的六位数配对码。
+ui.exit.fullscreen	退出全屏
+ui.expires.in.count.seconds	将在 {count} 秒后过期
+ui.fictional.values.for.illustration.only	仅供说明，数据均为虚构。
+ui.filename	文件名
+ui.fill.window	填满窗口
+ui.finalizing	正在完成…
+ui.finalizing.recording	正在完成录制
+ui.find.ip.address.port.in.the.android.dialog	在 Android 对话框中找到「IP 地址和端口」。地址与配对端口显示在一起，以冒号分隔。
+ui.find.the.six.digit.wi.fi.pairing.code	在同一对话框中找到六位数 WLAN 配对码。
+ui.finish.connecting	完成连接
+ui.finish.wireless.setup	完成无线设置
+ui.fit.to.window	适应窗口
+ui.flex.resize.requires.device.control	随窗口调整显示屏大小需要启用设备控制。
+ui.flip.and.rotate.180	翻转并旋转 180°
+ui.flip.and.rotate.270	翻转并旋转 270°
+ui.flip.and.rotate.90	翻转并旋转 90°
+ui.flip.horizontally	水平翻转
+ui.follow.device	跟随设备
+ui.forget	忘记
+ui.forget.removes.the.saved.device.here.to.revoke	「忘记」会移除这条本地记录。要撤销授权，请在 Android 上忘记此电脑。
+ui.forward.android.audio	转发 Android 音频
+ui.forward.audio	转发音频
+ui.frame.rate	帧率
+ui.frame.rate.2	帧率
+ui.frames.per.second	每秒帧数
+ui.front.camera	前置摄像头
+ui.fullscreen	全屏
+ui.gamepad	手柄
+ui.generate.automatically.on.start	启动时自动生成
+ui.generate.filename	生成文件名
+ui.height	高度
+ui.hide.controls	隐藏控件
+ui.hide.details	隐藏详情
+ui.hide.pairing.guide	隐藏配对指南
+ui.hide.third.party.licenses	隐藏第三方许可证
+ui.high.speed.capture	高速采集
+ui.high.speed.capture.needs.an.explicit.frame.rate	高速采集需要指定帧率。Android 会在启动时检查补光灯支持情况。
+ui.higher.density.makes.android.text.and.controls.larger	提高密度会让 Android 的文字和控件更大。
+ui.home	主屏幕
+ui.horizontal.window.position	窗口水平位置
+ui.how.to.pair	如何配对？
+ui.if.android.does.not.offer.a.qr.scanner	如果 Android 不提供二维码扫描选项，请在 Miravryn 中切换到「手动配对」，然后使用 Android 的六位数配对码。
+ui.ignore	忽略
+ui.include.the.pairing.port.after.the.colon	请在冒号后填写配对端口。
+ui.invalid_host	请输入有效的 IP 地址或主机名。
+ui.ip.address.or.hostname	IP 地址或主机名
+ui.ip.address.pairing.port	IP 地址和配对端口
+ui.ip.address.port	IP 地址和端口
+ui.keep.android.active	保持 Android 设备活动
+ui.keep.playback.on.android	在 Android 上继续播放
+ui.keep.proportions	保持宽高比
+ui.keep.the.selected.theme.and.aurora.with.still	保留所选主题和极光背景，玻璃表面改为静态，光效也更简单。
+ui.keyboard	键盘
+ui.keys.in.one.row.act.together.alternative.rows	同一行中的按键需同时按下。其他行的组合也可触发同一快捷键。
+ui.landscape.1280.720	横屏 1280 × 720
+ui.landscape.1920.1080	横屏 1920 × 1080
+ui.launch.an.app	启动应用
+ui.launch.app	启动应用
+ui.launch.target	启动目标
+ui.launching.an.app.requires.a.valid.package.and	启动应用需要有效的包名，并启用显示屏控制。
+ui.left.alt.still.captures.or.releases.the.mouse	仍可用左 Alt 捕获或释放鼠标。请选择触发镜像窗口快捷键的修饰键。
+ui.level_value	{name} · {value}%
+ui.libraries	库
+ui.license	许可证
+ui.licensed.under.gnu.general.public.license.v3.0	根据 GNU General Public License v3.0（{license}）授权。
+ui.light	浅色
+ui.liquid.glass.dark	深色 Liquid Glass
+ui.liquid.glass.light	浅色 Liquid Glass
+ui.listen.to.the.device.s.audio.on.this	在此电脑上收听设备的音频。
+ui.listen.with.the.video.window.closed	不打开视频窗口，只收听音频。
+ui.live.performance	现场演出
+ui.live.session	会话进行中
+ui.live.surface.input.is.unavailable	镜像窗口输入不可用。
+ui.live.surface.output.is.unavailable	镜像窗口输出不可用。
+ui.live.surface.stopped.unexpectedly.status	镜像窗口意外停止（{status}）。
+ui.load.setup	加载配置
+ui.local.discovery.is.unavailable.use.manual.pairing	无法在本地网络上查找设备。请使用手动配对。
+ui.local.discovery.is.unavailable.use.the.manual.address	无法在本地网络上查找设备。请手动输入 Android 显示的地址和端口。
+ui.local.wireless.discovery.is.unavailable	无法在本地网络上查找无线设备。
+ui.lock.aspect.ratio	锁定宽高比
+ui.lock.at.0	锁定为 0°
+ui.lock.at.180	锁定为 180°
+ui.lock.at.270	锁定为 270°
+ui.lock.at.90	锁定为 90°
+ui.lock.at.start	启动时锁定
+ui.lock.flipped.0	锁定为翻转后 0°
+ui.lock.flipped.180	锁定为翻转后 180°
+ui.lock.flipped.270	锁定为翻转后 270°
+ui.lock.flipped.90	锁定为翻转后 90°
+ui.looking.for.android.devices	正在查找 Android 设备…
+ui.lossless.flac.flac	无损 FLAC（.flac）
+ui.magnification	放大倍率（×）
+ui.manage.the.android.screen.and.synchronize.levels.while	会话期间可管理 Android 屏幕并同步音量和亮度。
+ui.manual.pairing	手动配对
+ui.match.sensor	匹配传感器
+ui.match.the.device	匹配设备尺寸
+ui.matroska.audio.mka	Matroska 音频（.mka）
+ui.maximize	最大化
+ui.maximum.dimension	最大尺寸
+ui.maximum.edge.px	最长边（像素）
+ui.media.libraries.lgpl.3.0.or.later	媒体库 · LGPL-3.0-or-later
+ui.microphone	麦克风
+ui.middle	中键
+ui.minimize	最小化
+ui.miravryn.includes.the.work.of.other.projects.their	Miravryn 使用了其他项目的成果。各项目的许可证和声明适用于其相应部分。
+ui.miravryn.is.retrieving.names.and.icons.from.android	Miravryn 正从 Android 获取应用名称和图标。
+ui.miravryn.live.session	Miravryn · 进行中的会话
+ui.miravryn.protects.existing.recordings.disconnect.when.you.re	Miravryn 会保护现有录制文件。准备好保存文件时，请断开连接。
+ui.miravryn.saves.appearance.changes.immediately.and.session.preferences	Miravryn 会立即保存外观更改，并在关闭时保存会话设置。
+ui.mouse	鼠标
+ui.mouse.actions	鼠标操作
+ui.mouse.keyboard.and.gamepad	鼠标、键盘和手柄
+ui.mpeg.4.mp4	MPEG-4（.mp4）
+ui.multiple.addresses.enter.the.address.shown.on.android	发现多个地址。请输入 Android 显示的地址。
+ui.nearby.android.number	附近的 Android 设备 {number}
+ui.new.qr.code	新建二维码
+ui.next	下一页
+ui.no.accessible.cameras.were.reported.check.android.camera	未报告可用的摄像头。请检查 Android 的摄像头权限和隐私开关。
+ui.no.device.connected	未连接设备
+ui.no.device.ready	没有就绪的设备
+ui.no.matching.apps	没有匹配的应用
+ui.no.wireless.devices.are.visible.use.manual.setup	未发现无线设备。如果网络阻止设备发现，请使用手动设置。
+ui.normal.click	普通点击
+ui.notifications	通知
+ui.off	关闭
+ui.offline	离线
+ui.open.an.android.app.directly.on.this.virtual	直接在此虚拟显示屏上打开 Android 应用。
+ui.open.developer.options.in.settings.and.turn.on	在设置中打开「开发者选项」，开启「无线调试」。
+ui.open.devices	打开「设备」
+ui.open.full.notices	打开完整声明
+ui.open.in.session	在当前会话中打开
+ui.open.licenses.folder	打开许可证文件夹
+ui.open.pair.device.with.pairing.code.in.wireless	在「无线调试」中打开「使用配对码配对设备」。
+ui.open.pair.device.with.qr.code.in.wireless	在「无线调试」中打开「使用二维码配对设备」。
+ui.opens.on.the.selected.android.display	在选定的 Android 显示屏上打开。
+ui.orientation.follows.the.handset.android.camera.permissions.and	方向随手机旋转。需遵守 Android 摄像头权限和隐私设置。
+ui.output.buffer	输出缓冲
+ui.overview	概览
+ui.page.page.of.pages	第 {page} 页，共 {pages} 页
+ui.pair.device	配对设备
+ui.pair.from.your.android.phone	在 Android 手机上配对
+ui.pair.using.a.six.digit.code	使用六位数配对码
+ui.pair.with.device	与设备配对
+ui.paired.finding.the.connection.port	配对成功。正在查找连接端口…
+ui.pairing.cancelled	配对已取消
+ui.pairing.cancelled.2	配对已取消。
+ui.pairing.code	配对码
+ui.pairing.guide	配对指南
+ui.picture.quality	画质
+ui.play.on.this.computer	在此电脑上播放
+ui.playback.buffer.ms	播放缓冲（毫秒）
+ui.point.the.android.scanner.at.the.qr.code	用 Android 扫描 Miravryn 中的二维码。如果二维码已过期，请选择「新建二维码」。
+ui.portrait.1080.1920	竖屏 1080 × 1920
+ui.portrait.720.1280	竖屏 720 × 1280
+ui.position.and.size.are.automatic.unless.you.set	窗口的位置和大小会自动设置，也可在高级设置中调整。
+ui.prefer.text.input	优先输入文本
+ui.preferences	偏好设置
+ui.preferences.saved	偏好设置已保存。
+ui.preparing.recording	正在准备录制
+ui.prevent.desktop.sleep	阻止电脑休眠
+ui.previous	上一页
+ui.primary_display	主显示屏
+ui.qr.code.expired.generate.a.new.invitation	二维码已过期，请创建新邀请。
+ui.raw.pcm	原始 PCM
+ui.read.camera.capabilities	读取摄像头能力
+ui.read.device.capabilities	读取设备能力
+ui.read.the.device.to.populate.available.sizes.and	读取设备能力后即可查看可用尺寸和帧率。
+ui.reading.applications	正在读取应用…
+ui.reading.cameras	正在读取摄像头…
+ui.reading.capabilities	正在读取设备能力…
+ui.ready	就绪
+ui.ready.to.mirror	可以开始镜像
+ui.ready.to.record	已准备好录制
+ui.rear.camera	后置摄像头
+ui.recent.apps	最近使用的应用
+ui.recent.configuration.loaded	已加载最近的配置。
+ui.recent.configurations	最近的配置
+ui.recents	最近任务
+ui.reconnection.restores.access.to.a.known.device.start	重新连接后即可访问已知设备。准备好后可开始镜像。
+ui.record.the.next.session	录制下次会话
+ui.recording	录制
+ui.recording.begins.when.the.next.session.s.streams	下一次会话的音视频流就绪后开始录制。
+ui.recording.destination	录制保存位置
+ui.recording.duration	正在录制 · {duration}
+ui.recording.error	录制出错
+ui.recording.format	录制格式
+ui.recording.off	录制已关闭
+ui.recording.off.for.this.session	本次会话未启用录制
+ui.recording.saved	录制已保存
+ui.recording.saved.to.path.detail	录制已保存到 {path}{detail}
+ui.recording_folder_picker	选择录制文件夹
+ui.reduce.visual.effects	减少视觉效果
+ui.refresh	刷新
+ui.refresh.apps	刷新应用
+ui.refresh.apps.to.read.the.selected.device	请刷新应用以读取所选设备。
+ui.refresh.devices	刷新设备
+ui.refresh.devices.on.launch	启动时刷新设备
+ui.remembered.devices	已保存的设备
+ui.remove.row	移除组合
+ui.require.audio.when.starting	启动时要求音频可用
+ui.reset.session.setup	重置会话设置
+ui.reset.the.current.session.setup	要重置当前会话设置吗？
+ui.resize.display.with.window	随窗口调整显示屏大小
+ui.resolution	分辨率
+ui.restore.down	还原窗口
+ui.restore.the.last.session.setup	恢复上次会话设置
+ui.right	右键
+ui.rotate.viewer	旋转镜像窗口
+ui.rust.crates.under.their.own.open.source.licenses	Rust 库，采用各自的开源许可证
+ui.save.preferences	保存偏好设置
+ui.saved.address	已保存的地址
+ui.saved.to.path	已保存到 {path}
+ui.scan.qr.code	扫描二维码
+ui.scan.with.pair.device.with.qr.code.in	在 Android 的「无线调试」设置中打开「使用二维码配对设备」，然后扫描二维码。
+ui.screen.off	关闭屏幕
+ui.screen.timeout	屏幕超时
+ui.screen.timeout.seconds	屏幕超时（秒）
+ui.sdk.sends.android.input.events.uhid.emulates.a	SDK 发送 Android 输入事件。UHID 模拟已连接的设备。AOA 需要兼容的 USB 访问方式。
+ui.search.by.app.name.or.package	按应用名称或包名搜索
+ui.search.for.a.different.name.or.package	请尝试其他名称或包名。
+ui.selected.app	已选中 · {app}
+ui.send.raw.key.events	发送原始按键事件
+ui.session.ended.before.a.recording.was.saved	会话已结束，录制未保存。
+ui.session.ended.detail	会话已结束{detail}
+ui.session.options.reset.to.balanced.defaults	会话选项已恢复为「均衡」默认设置。
+ui.session.preset	会话预设
+ui.session.setup	会话设置
+ui.session_error	无法完成会话。{error}
+ui.set.a.resolution.or.an.aspect.ratio.automatic	设置分辨率或宽高比。自动采集会使用 Android 的可用模式。
+ui.set.name	设置{name}
+ui.settings	设置
+ui.shortcut.modifiers	快捷键修饰键
+ui.show.controls	显示控件
+ui.show.or.hide.live.controls	显示或隐藏会话控件
+ui.show.touches	显示触摸位置
+ui.side.1	侧键 1
+ui.side.2	侧键 2
+ui.square.1.1	方形 1:1
+ui.start.audio.only	启动仅音频会话
+ui.start.camera	启动摄像头
+ui.start.fullscreen	启动时全屏
+ui.start.session	开始镜像
+ui.start.virtual.display	启动虚拟显示屏
+ui.starting.session	正在启动会话…
+ui.startup.and.preferences	启动和偏好设置
+ui.stay.awake	保持设备唤醒
+ui.suppress.key.repeats	禁止按键重复
+ui.switch.device	切换设备
+ui.sync.brightness	同步亮度
+ui.sync.clipboard	同步剪贴板
+ui.sync.volume	同步音量
+ui.system	系统
+ui.system.follows.the.desktop.s.light.or.dark	「系统」跟随电脑的浅色或深色设置。
+ui.that.control.is.unavailable.for.the.current.session	当前会话不支持此操作。
+ui.the.android.connection.was.not.authorized.check.wireless	Android 未授权连接。请检查「无线调试」或重新配对。
+ui.the.operation.ended.unexpectedly	操作意外终止。
+ui.third.party.licenses	第三方许可证
+ui.this.camera.reported.no.high.speed.sizes.android	此摄像头未报告高速采集尺寸。Android 会在启动时检查补光灯支持情况。
+ui.this.selection.was.not.reported.by.android.choose	Android 未报告此选项。请选择其他镜头或可用的摄像头 ID。
+ui.this.source.depends.on.android.permissions.and.device	此音源取决于 Android 权限和设备支持情况。
+ui.to.launch.here.choose.the.active.display.or	要在此处打开应用，请选择当前活动的显示屏或结束当前会话。
+ui.turn.screen.off.on.close	关闭时熄灭设备屏幕
+ui.turn.screen.off.on.start	启动时关闭屏幕
+ui.unavailable	不可用
+ui.uncapped	不限制
+ui.unlock.android.enable.usb.debugging.in.developer.options	解锁 Android 设备，在「开发者选项」中开启「USB 调试」，然后在手机上确认授权。
+ui.unprocessed.microphone	未处理的麦克风
+ui.use.a.camera.resolution.or.an.aspect.ratio	请选择一种设置：摄像头分辨率或宽高比。
+ui.use.a.usb.cable.or.connect.over.your	请使用 USB 线缆或通过本地网络连接。
+ui.use.an.android.device.already.listening.for.classic	使用已启用传统 Wi-Fi ADB 的设备，或为已授权的 USB 设备启用 Wi-Fi。
+ui.use.the.ip.address.and.connection.port.from	请使用「无线调试」主页面上的 IP 地址和连接端口。配对码对话框显示的是另一个端口。
+ui.use.the.selected.lens	使用所选镜头
+ui.uses.the.resolution.and.scaling.set.in.virtual	使用「虚拟显示屏」中设置的分辨率和缩放比例。
+ui.version.version	版本 {version}
+ui.vertical.window.position	窗口垂直位置
+ui.video.audio.input.and.recording.options.will.return	视频、音频、输入和录制选项将恢复默认值。
+ui.video.bitrate.mbps	视频码率（Mbps）
+ui.video.buffer	视频缓冲
+ui.video.buffer.ms	视频缓冲（毫秒）
+ui.video.codec	视频编解码器
+ui.video.display	视频与显示
+ui.videos.folder	视频文件夹
+ui.view.license	查看许可证
+ui.viewer.orientation	镜像窗口方向
+ui.viewer.window	镜像窗口
+ui.virtual.display	虚拟显示屏
+ui.voice.communication.microphone	语音通话麦克风
+ui.voice.recognition.microphone	语音识别麦克风
+ui.volume	音量
+ui.wait.for.miravryn.to.pair.and.connect.your	等待 Miravryn 完成配对并连接。手机显示为「就绪」后即可开始镜像。
+ui.wait.for.ready.in.miravryn.if.prompted.for	等待 Miravryn 显示「就绪」。如提示输入连接信息，请使用 Android「无线调试」主页面上的地址和端口。
+ui.waiting.for.a.pairing.code	等待配对码
+ui.waiting.for.android.to.scan	等待 Android 扫描
+ui.wake	唤醒
+ui.wake.on.connection	连接时唤醒设备
+ui.wav.audio.wav	WAV 音频（.wav）
+ui.wi.fi.adb	Wi-Fi ADB
+ui.wi.fi.pairing.code	WLAN 配对码
+ui.width	宽度
+ui.width.height.px	宽 × 高（像素）
+ui.window.height	窗口高度
+ui.window.height.px	窗口高度（像素）
+ui.window.resizing	窗口尺寸调整
+ui.window.title	窗口标题
+ui.window.width	窗口宽度
+ui.window.width.px	窗口宽度（像素）
+ui.window.x	窗口 X 坐标
+ui.window.y	窗口 Y 坐标
+ui.wireless.debugging	无线调试
+ui.wireless.device.disconnected	无线设备已断开。
+ui.wireless.pairing	无线配对
+ui.with.shift.held	按住 Shift 时
+ui.working.with.android	正在处理 Android 设备…
+ui.workspace	工作区
+ui.you.can.prepare.the.next.session.below	可在下方准备下一次会话。
+ui.your.session.configurations.will.appear.here	此处会显示会话配置。
+ui.your.system.configuration.directory.is.unavailable	系统配置目录不可用。
+ui.your.video.settings	自定义视频设置
+ui.zoom.zoom	变焦 {zoom} 倍

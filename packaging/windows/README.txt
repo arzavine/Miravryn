@@ -6,6 +6,10 @@ START
   2. Open "Miravryn Launcher.exe" (installed copies: Start menu > Miravryn).
   3. Accept the debugging prompt on the device, then start a session.
 
+  For Wi-Fi on Android 11 or later, enable Wireless debugging and open Devices >
+  Wireless pairing. Use the QR code or the six-digit code. Select the interface
+  language under Settings > Language.
+
   Command line: miravryn.exe --help
 
 GOOD TO KNOW

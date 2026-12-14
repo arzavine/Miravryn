@@ -9,7 +9,7 @@ Miravryn mirrors and controls an Android device from a desktop computer over ADB
 
 Miravryn is an independent project. It uses [scrcpy](https://github.com/Genymobile/scrcpy) 5.0.1 as its protocol and implementation reference, and its Android server contains code adapted from scrcpy. It is not affiliated with or endorsed by the scrcpy authors or Google.
 
-![Miravryn launcher overview](docs/images/overview.png)
+![Miravryn's manual wireless pairing guide with fictional example values](docs/images/overview.png)
 
 ## Features
 
@@ -20,12 +20,14 @@ Miravryn is an independent project. It uses [scrcpy](https://github.com/Genymobi
 - Virtual displays, app launching and camera mirroring on devices that support them.
 - Physical HID modes for keyboard, mouse and gamepad.
 - A desktop launcher with presets, saved setups and light, dark and glass appearances.
+- Wireless QR and six-digit pairing, local discovery, automatic connection, and optional reconnection to remembered devices.
+- An interface in English, Bahasa Indonesia, 简体中文, and Español, selectable in **Settings → Language** or matched to the Windows display language.
 
 ## Requirements
 
 - Windows 10 or 11, x64.
 - An Android device with USB debugging allowed. The device needs Android 5.0 or later; audio needs Android 11 or later and camera mirroring needs Android 12 or later.
-- A USB data cable for the first connection.
+- A USB data cable for USB connections. For wireless debugging, use Android 11 or later and a shared local network.
 
 No FFmpeg, Java, Android SDK or Visual C++ redistributable installation is needed to run the release packages.
 
@@ -34,12 +36,12 @@ No FFmpeg, Java, Android SDK or Visual C++ redistributable installation is neede
 Download from the release page of this repository and check the file against `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\Miravryn-1.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\Miravryn-1.1.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
-**Installer** (`Miravryn-1.0.0-Windows-x64-Setup.exe`): installs for the current user without administrator rights and adds a Start menu shortcut. Uninstall from Windows Settings; your preferences are kept.
+**Installer** (`Miravryn-1.1.0-Windows-x64-Setup.exe`): installs for the current user without administrator rights and adds a Start menu shortcut. Uninstall from Windows Settings; your preferences are kept.
 
-**Portable** (`Miravryn-1.0.0-Windows-x64-Portable.zip`): extract anywhere and open `Miravryn Launcher.exe`. Settings are still stored per Windows user in `%APPDATA%\Miravryn`.
+**Portable** (`Miravryn-1.1.0-Windows-x64-Portable.zip`): extract anywhere and open `Miravryn Launcher.exe`. Settings are still stored per Windows user in `%APPDATA%\Miravryn`.
 
 The binaries are not code-signed, so Windows SmartScreen may warn about an unknown publisher.
 
@@ -61,7 +63,9 @@ Menu names differ between manufacturers. Some devices also require a separate op
 .\miravryn.exe --tcpip
 ```
 
-**Wi-Fi, wireless debugging (Android 11 or later).** Turn on **Wireless debugging** on the phone, choose **Pair device with pairing code**, and enter the pairing port and code on the **Devices** page. Then connect with the port shown on the main Wireless debugging screen.
+**Wi-Fi, wireless debugging (Android 11 or later).** Put both devices on the same local network and enable **Wireless debugging** in Android's Developer options. In Miravryn, open **Devices → Wireless pairing** and use Android's **Pair device with QR code** scanner. If the scanner is unavailable, use **Pair device with pairing code** and copy the full address with its pairing port and the six-digit code into **Manual pairing**.
+
+Miravryn connects automatically when it discovers the connection port. If prompted, use the separate address and port from the main **Wireless debugging** screen. **Remembered devices** lets you reconnect, forget a device, or opt in to automatic reconnection. [Connectivity guide](docs/connectivity.md)
 
 Classic Wi-Fi ADB leaves the phone listening on your network until you restart it or run `adb usb`. Use it only on networks you trust.
 
@@ -75,12 +79,13 @@ Classic Wi-Fi ADB leaves the phone listening on your network until you restart i
 ## Known limitations
 
 - Windows is the only validated desktop platform. Linux and macOS code paths exist but have not been physically validated.
-- Physical testing used mainly one device (itel S688LN, Android 15). Other devices may behave differently.
+- Physical testing covered a limited range of Android devices. Pairing options and capabilities vary by manufacturer.
 - Wi-Fi streaming quality depends on the wireless link to the phone and can stutter. Use USB for smooth playback.
-- Virtual display, camera, HID and gamepad features depend on the device and Android version. AOA and gamepad input, and the Android wireless pairing prompt, have not been physically verified.
+- Virtual display, camera, HID and gamepad features depend on the device and Android version. AOA and gamepad input have not been physically verified.
 - End-to-end latency has not been measured with optical equipment.
 - The Windows packages have not been verified on a separate clean machine.
 - The binaries are unsigned.
+- Independent native-speaker review and physical validation of language switching during an active mirroring session are pending.
 
 ## Build from source
 
@@ -110,7 +115,7 @@ python scripts\fetch-adb.py C:\path\to\work C:\path\to\adb-runtime
 powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1 -AdbDir C:\path\to\adb-runtime
 ```
 
-The last command builds the release packages into `dist\windows`; see [packaging/README.md](packaging/README.md).
+The last command builds the release packages into `dist/releases/<version>`; see [packaging/README.md](packaging/README.md).
 
 ## Contributing
 

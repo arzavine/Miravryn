@@ -1,5 +1,7 @@
 use std::sync::Arc;
 
+use miravryn_i18n::{decimal, message, tr};
+
 /// Phase of a dropped file transfer or APK installation displayed in the overlay.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TransferPhaseView {
@@ -91,11 +93,11 @@ pub fn format_bytes(bytes: u64) -> String {
     const GB: f64 = MB * 1024.0;
     let b = bytes as f64;
     if b >= GB {
-        format!("{:.2} GB", b / GB)
+        format!("{} GB", decimal(b / GB, 2))
     } else if b >= MB {
-        format!("{:.1} MB", b / MB)
+        format!("{} MB", decimal(b / MB, 1))
     } else if b >= KB {
-        format!("{:.1} KB", b / KB)
+        format!("{} KB", decimal(b / KB, 1))
     } else {
         format!("{bytes} B")
     }
@@ -109,7 +111,7 @@ pub fn format_speed(bytes_per_sec: f64) -> String {
     const KB: f64 = 1024.0;
     const MB: f64 = KB * 1024.0;
     if bytes_per_sec >= MB {
-        format!("{:.1} MB/s", bytes_per_sec / MB)
+        format!("{} MB/s", decimal(bytes_per_sec / MB, 1))
     } else if bytes_per_sec >= KB {
         format!("{:.0} KB/s", bytes_per_sec / KB)
     } else {
@@ -123,13 +125,25 @@ pub fn format_eta(seconds: Option<u64>) -> String {
         return String::new();
     };
     if secs == 0 {
-        "<1s left".to_owned()
+        tr("transfer.eta_short").to_owned()
     } else if secs < 60 {
-        format!("{secs}s left")
+        message("transfer.eta_seconds", &[("seconds", &secs.to_string())])
     } else if secs < 3600 {
-        format!("{}m {:02}s left", secs / 60, secs % 60)
+        message(
+            "transfer.eta_minutes",
+            &[
+                ("minutes", &(secs / 60).to_string()),
+                ("seconds", &format!("{:02}", secs % 60)),
+            ],
+        )
     } else {
-        format!("{}h {}m left", secs / 3600, (secs % 3600) / 60)
+        message(
+            "transfer.eta_hours",
+            &[
+                ("hours", &(secs / 3600).to_string()),
+                ("minutes", &((secs % 3600) / 60).to_string()),
+            ],
+        )
     }
 }
 
@@ -137,8 +151,11 @@ pub fn format_eta(seconds: Option<u64>) -> String {
 pub fn format_item_status_lines(item: &TransferItemView) -> (String, String) {
     match &item.phase {
         TransferPhaseView::Queued => (
-            "Queued".to_owned(),
-            format!("Waiting in queue · {}", format_bytes(item.total_bytes)),
+            tr("transfer.queued").to_owned(),
+            message(
+                "transfer.waiting",
+                &[("size", &format_bytes(item.total_bytes))],
+            ),
         ),
         TransferPhaseView::Transferring => {
             let pct = format!("{}%", item.percentage());
@@ -160,29 +177,45 @@ pub fn format_item_status_lines(item: &TransferItemView) -> (String, String) {
             (pct, detail)
         }
         TransferPhaseView::Installing => (
-            "Installing".to_owned(),
-            format!(
-                "Installing APK on device · {}",
-                format_bytes(item.total_bytes)
+            tr("transfer.installing").to_owned(),
+            message(
+                "transfer.installing_size",
+                &[("size", &format_bytes(item.total_bytes))],
             ),
         ),
         TransferPhaseView::Completed { detail } => {
-            let badge = if item.is_apk { "Installed" } else { "Sent" };
-            (badge.to_owned(), detail.clone())
-        }
-        TransferPhaseView::Cancelled => (
-            "Cancelled".to_owned(),
-            if item.bytes_transferred > 0 && item.total_bytes > 0 {
-                format!(
-                    "Stopped at {} / {}",
-                    format_bytes(item.bytes_transferred),
-                    format_bytes(item.total_bytes)
+            let (badge, description) = if item.is_apk {
+                (
+                    "transfer.installed",
+                    message("transfer.installed_file", &[("file", &item.file_name)]),
                 )
             } else {
-                "Transfer cancelled".to_owned()
+                let description = detail.strip_prefix("Saved to ").map_or_else(
+                    || detail.clone(),
+                    |path| message("transfer.saved", &[("path", path)]),
+                );
+                ("transfer.sent", description)
+            };
+            (tr(badge).to_owned(), description)
+        }
+        TransferPhaseView::Cancelled => (
+            tr("transfer.cancelled").to_owned(),
+            if item.bytes_transferred > 0 && item.total_bytes > 0 {
+                message(
+                    "transfer.stopped",
+                    &[
+                        ("done", &format_bytes(item.bytes_transferred)),
+                        ("total", &format_bytes(item.total_bytes)),
+                    ],
+                )
+            } else {
+                tr("transfer.cancelled_detail").to_owned()
             },
         ),
-        TransferPhaseView::Failed { error } => ("Failed".to_owned(), error.clone()),
+        TransferPhaseView::Failed { error } => (
+            tr("transfer.failed").to_owned(),
+            message("transfer.error", &[("error", error)]),
+        ),
     }
 }
 
@@ -307,6 +340,7 @@ mod win32_impl {
     use std::os::windows::ffi::OsStrExt;
     use std::rc::Rc;
 
+    use miravryn_i18n::{count, message, tr};
     use tracing::warn;
     use windows::Win32::Foundation::{
         COLORREF, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM,
@@ -538,7 +572,7 @@ mod win32_impl {
                 }));
 
                 let cls_name = class_name_wide();
-                let title = to_wide("Miravryn Transfers");
+                let title = to_wide(tr("transfer.window_title"));
                 let ptr = Rc::into_raw(Rc::clone(&state));
                 let hwnd = match CreateWindowExW(
                     WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
@@ -1271,11 +1305,15 @@ mod win32_impl {
 
                 let active_count = st.items.iter().filter(|i| i.phase.is_active()).count();
                 let header_text = if active_count == 0 {
-                    "Transfers".to_owned()
+                    tr("transfer.title").to_owned()
                 } else if active_count == 1 {
-                    "File Transfer".to_owned()
+                    tr("transfer.title_single").to_owned()
                 } else {
-                    format!("Transfers ({active_count} active)")
+                    count(
+                        "transfer.title_active_one",
+                        "transfer.title_active",
+                        active_count as u64,
+                    )
                 };
                 let any_paused = st.hover_paused || st.items.iter().any(|i| i.dismiss_paused);
                 let title_left = geo.padding + s(22);
@@ -1305,7 +1343,7 @@ mod win32_impl {
                         &mut canvas,
                         hdc,
                         meta_font,
-                        "Pinned on hover",
+                        tr("transfer.pinned"),
                         RECT {
                             left: title_right,
                             top: geo.padding,
@@ -1438,7 +1476,7 @@ mod win32_impl {
                         btn_border,
                     );
                     let btn_label = if item.phase.is_active() {
-                        "Cancel"
+                        tr("ui.cancel")
                     } else {
                         "×"
                     };
@@ -1534,7 +1572,7 @@ mod win32_impl {
                         &mut canvas,
                         hdc,
                         meta_font,
-                        &format!("+{} more in queue", geo.extra_queued),
+                        &message("transfer.more", &[("count", &geo.extra_queued.to_string())]),
                         RECT {
                             left: geo.padding,
                             top: geo.height - geo.padding - geo.footer_height,
@@ -1569,7 +1607,13 @@ mod win32_impl {
 
     unsafe fn create_ui_font(dpi: i32, pt_size: i32, bold: bool) -> HFONT {
         let height = -((pt_size as f32 * dpi as f32) / 72.0).round() as i32;
-        let face = to_wide("Segoe UI");
+        let face = to_wide(
+            if miravryn_i18n::locale() == miravryn_i18n::Locale::Chinese {
+                "Microsoft YaHei UI"
+            } else {
+                "Segoe UI"
+            },
+        );
         let mut face_buf = [0u16; 32];
         let copy_len = face.len().min(32);
         face_buf[..copy_len].copy_from_slice(&face[..copy_len]);

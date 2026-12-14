@@ -1,5 +1,5 @@
 # Builds the Windows x64 release binaries and produces the portable ZIP, the installer,
-# a runtime dependency manifest and SHA-256 checksums under dist\windows\.
+# a runtime dependency manifest and SHA-256 checksums under dist\releases\<version>.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1
 #
@@ -16,13 +16,15 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Repo = Split-Path -Parent $PSScriptRoot
-$Dist = Join-Path $Repo "dist\windows"
+$Version = ([regex]'(?m)^version = "([^"]+)"').Match((Get-Content (Join-Path $Repo "Cargo.toml") -Raw)).Groups[1].Value
+if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Invalid workspace version" }
+$Dist = Join-Path $Repo "dist\releases\$Version"
 $Build = Join-Path $Repo "target\dist"
 $Triple = "x86_64-pc-windows-msvc"
 $Out = Join-Path $Build "$Triple\release"
 $Stage = Join-Path $Dist "stage\Miravryn"
 # Corresponding-source archives published next to the binaries; not cleared by this script.
-$Sources = Join-Path $Repo "dist\sources"
+$Sources = $Dist
 $Jar = Join-Path $Repo "android\server\build\outputs\miravryn-server.jar"
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 
@@ -68,10 +70,11 @@ if (-not $SkipInstaller -and -not $Iscc) { $missing += "Inno Setup 6 ISCC.exe (-
 if ($missing) { throw "Missing prerequisites:`n  - $($missing -join "`n  - ")" }
 
 # --- Version, icon and Windows resources -----------------------------------------------------
-$Version = ([regex]'(?m)^version = "([^"]+)"').Match((Get-Content (Join-Path $Repo "Cargo.toml") -Raw)).Groups[1].Value
-if (-not $Version) { throw "Workspace version not found in Cargo.toml" }
 $Numeric = ($Version -replace '-.*$', '') + ".0"
 $Name = "Miravryn-$Version-Windows-x64"
+if ((Test-Path $Stage) -or (Test-Path "$Dist\$Name-Portable.zip") -or (Test-Path "$Dist\$Name-Setup.exe")) {
+    throw "Release output already exists in $Dist. Preserve it before packaging again."
+}
 New-Item -ItemType Directory -Force (Join-Path $Build "resources") | Out-Null
 
 # Multi-size .ico (PNG entries) generated from the approved logo; the artwork is not altered.
@@ -173,7 +176,11 @@ if (-not $SkipBuild) {
 }
 
 # --- Staging ---------------------------------------------------------------------------------
-if (Test-Path $Dist) { Remove-Item -Recurse -Force $Dist }
+foreach ($binary in @("$Out\miravryn-ui.exe", "$Out\miravryn.exe")) {
+    if ((Get-Item -LiteralPath $binary).VersionInfo.ProductVersion -ne $Version) {
+        throw "Executable $binary does not match workspace version $Version"
+    }
+}
 New-Item -ItemType Directory -Force "$Stage\licenses\rust" | Out-Null
 
 $manifest = New-Object System.Collections.ArrayList
@@ -301,18 +308,21 @@ if (-not $SkipInstaller) {
 # Miravryn's own source: build and packaging inputs only, without internal research history.
 New-Item -ItemType Directory -Force $Sources | Out-Null
 if ($isGit) {
-    $public = "android", "crates", "docs/images", "packaging", "scripts", ".gitattributes", ".gitignore",
+    $public = "android", "crates", "docs/images", "docs/connectivity.md", "docs/localization.md",
+        "docs/release/RELEASE_NOTES_$Version.md", "packaging", "scripts", ".gitattributes", ".gitignore",
         "Cargo.lock", "Cargo.toml", "deny.toml", "rust-toolchain.toml", "logo.png", "LICENSE", "README.md",
         "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md", "TRADEMARK_POLICY.md",
         "PROVENANCE.md"
     git -C $Repo archive --format=zip --prefix="Miravryn-$Version/" -o "$Sources\Miravryn-$Version-source.zip" HEAD -- $public
     if ($LASTEXITCODE -ne 0) { throw "git archive failed" }
 }
-$artifacts += @(Get-ChildItem $Sources -File | ForEach-Object { $_.FullName })
+$artifacts += @(Get-ChildItem $Sources -File | Where-Object {
+    $_.Name -in @("Miravryn-$Version-source.zip", "Miravryn-$Version-adb-corresponding-source.tar", "Miravryn-$Version-ffmpeg-corresponding-source.tar")
+} | ForEach-Object { $_.FullName })
 
 $sums = foreach ($artifact in ($artifacts + "$Dist\$Name-runtime-manifest.json")) {
     "$((Get-FileHash -LiteralPath $artifact -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $artifact)"
 }
 [System.IO.File]::WriteAllLines("$Dist\SHA256SUMS.txt", [string[]]$sums, $Utf8)
 
-Get-ChildItem $Dist, $Sources -File | ForEach-Object { "{0,12:N0}  {1}" -f $_.Length, $_.FullName }
+Get-ChildItem $Dist -File | ForEach-Object { "{0,12:N0}  {1}" -f $_.Length, $_.FullName }

@@ -9,9 +9,9 @@ public class BootstrapTunnelTest {
 
     @Test
     public void testEncodeShortDeviceMeta() {
-        byte[] buf = BootstrapTunnel.encodeDeviceMeta("itel S688LN");
+        byte[] buf = BootstrapTunnel.encodeDeviceMeta("Android 123");
         Assert.assertEquals(64, buf.length);
-        Assert.assertEquals("itel S688LN", new String(buf, 0, 11, StandardCharsets.UTF_8));
+        Assert.assertEquals("Android 123", new String(buf, 0, 11, StandardCharsets.UTF_8));
         Assert.assertEquals(0, buf[11]);
         Assert.assertEquals(0, buf[63]);
     }

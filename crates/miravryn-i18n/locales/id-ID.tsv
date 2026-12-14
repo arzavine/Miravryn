@@ -1,0 +1,553 @@
+adb.cancelled	Pairing dibatalkan.
+adb.denied	Pairing Android gagal. Biarkan layar pairing terbuka dan coba kode baru.
+adb.finish	Pairing ADB tidak dapat diselesaikan.
+adb.launch	ADB gagal dijalankan ({error}).
+adb.missing	ADB tidak ditemukan. Gunakan runtime bawaan atau arahkan variabel ADB ke file yang dapat dijalankan.
+adb.output	Hasil pairing ADB tidak dapat dibaca.
+adb.stdin	ADB berjalan, tetapi tidak dapat menerima kode pairing.
+adb.timeout	Waktu pairing habis. Buat kode QR atau kode pairing Android yang baru.
+adb.unconfirmed	Android belum mengonfirmasi pairing. Coba kode baru.
+camera.front	Depan
+camera.front_with_details	Depan · {modes}
+camera.rear	Belakang
+camera.rear_with_details	Belakang · {modes}
+format.audio_mp4	Audio MPEG-4 (.m4a)
+language.description	Pilih bahasa antarmuka. Perubahan langsung berlaku.
+language.system	Bawaan sistem
+language.title	Bahasa
+preset.balanced	Seimbang
+preset.custom	Kustom
+preset.performance	Performa
+preset.quality	Kualitas
+session.frame	{count} bingkai
+time.second	Kedaluwarsa dalam {count} detik
+transfer.cancelled	Dibatalkan
+transfer.cancelled_detail	Transfer dibatalkan
+transfer.error	Transfer tidak dapat diselesaikan. {error}
+transfer.eta_hours	Tersisa {hours} jam {minutes} mnt
+transfer.eta_minutes	Tersisa {minutes} mnt {seconds} dtk
+transfer.eta_seconds	Tersisa {seconds} dtk
+transfer.eta_short	Tersisa kurang dari 1 dtk
+transfer.failed	Gagal
+transfer.installed	Terinstal
+transfer.installed_file	{file} terinstal
+transfer.installing	Menginstal
+transfer.installing_size	Menginstal APK di perangkat · {size}
+transfer.more	+{count} dalam antrean
+transfer.pinned	Ditahan saat ditunjuk
+transfer.queued	Dalam antrean
+transfer.saved	Disimpan ke {path}
+transfer.sent	Terkirim
+transfer.stopped	Berhenti pada {done} / {total}
+transfer.title	Transfer
+transfer.title_active	Transfer ({count} aktif)
+transfer.title_active_one	Transfer ({count} aktif)
+transfer.title_single	Transfer file
+transfer.waiting	Menunggu dalam antrean · {size}
+transfer.window_title	Transfer Miravryn
+ui.1080.px.max	Maks. 1080 px
+ui.1080.px.max.60.fps.8.mbps	Maks. 1080 px · 60 fps · 8 Mbps
+ui.1440.px.max	Maks. 1440 px
+ui.16.9.wide	Lebar 16:9
+ui.2160.px.max	Maks. 2160 px
+ui.4.3.classic	Klasik 4:3
+ui.720.px.max	Maks. 720 px
+ui.720.px.max.30.fps.3.mbps	Maks. 720 px · 30 fps · 3 Mbps
+ui.a.native.android.mirroring.and.control.application	Aplikasi native untuk mencerminkan dan mengontrol Android.
+ui.aac.audio.aac	Audio AAC (.aac)
+ui.about	Tentang
+ui.actual.pixels	Piksel asli
+ui.adapted.source.code.protocol.reference.genymobile.and.romain	Kode sumber yang diadaptasi dan referensi protokol · Genymobile dan Romain Vimont · Apache-2.0
+ui.adb.still.reports.this.device.as.connected	ADB masih melaporkan perangkat ini terhubung.
+ui.add.alternative	Tambahkan alternatif
+ui.address.on.main.screen	Alamat di layar utama
+ui.address.shown.by.android	Alamat yang ditampilkan Android
+ui.advanced.audio.settings	Pengaturan audio lanjutan
+ui.advanced.camera.selection	Pilihan kamera lanjutan
+ui.advanced.input.and.shortcuts	Input dan pintasan lanjutan
+ui.advanced.orientation	Pengaturan orientasi lanjutan
+ui.advanced.video.settings	Pengaturan video lanjutan
+ui.already.paired	Sudah dipasangkan?
+ui.always.on.top	Selalu di depan
+ui.android.authorization.is.required.again.pair.the.device	Android memerlukan izin ulang. Pasangkan perangkat lagi.
+ui.android.click	Klik Android
+ui.android.connection.is.unavailable	Koneksi Android tidak tersedia.
+ui.android.connection.ready	Koneksi Android siap.
+ui.android.debug.bridge.apache.2.0.with.libusb	Android Debug Bridge · Apache-2.0, dengan libusb berlisensi LGPL-2.1
+ui.android.default	Bawaan Android
+ui.android.device	Perangkat Android
+ui.android.device.ready	Perangkat Android siap
+ui.android.dialog.example	Contoh dialog Android
+ui.android.did.not.return.a.complete.app.catalog	Android tidak mengirim katalog aplikasi lengkap. Periksa server Miravryn, lalu coba lagi.
+ui.android.encoder	Enkoder Android
+ui.android.file.drop.folder	Folder tujuan transfer di Android
+ui.android.found.pairing.securely	Android ditemukan. Pairing berlangsung…
+ui.android.is.awaiting.authorization.approve.debugging.on.the	Android menunggu izin. Setujui permintaan debugging di ponsel.
+ui.android.is.not.ready.check.the.connection.port	Android belum siap. Periksa port koneksi dan Debugging nirkabel.
+ui.android.keeps.the.chosen.resolution.as.you.adjust	Android mempertahankan resolusi yang dipilih saat ukuran jendela komputer berubah.
+ui.android.resizes.its.virtual.display.as.you.adjust	Android menyesuaikan layar virtual saat ukuran jendela komputer berubah.
+ui.android.returned.an.unreadable.app.entry.error	Android mengirim entri aplikasi yang tidak dapat dibaca. {error}
+ui.aoa.over.usb	AOA via USB
+ui.app.catalog.unavailable	Katalog aplikasi tidak tersedia
+ui.app.playback	Pemutaran aplikasi
+ui.appearance	Tampilan
+ui.applications	Aplikasi
+ui.arm.the.next.session.to.save.its.streams	Aktifkan perekaman agar aliran sesi berikutnya disimpan ke file.
+ui.aspect.ratio	Rasio aspek
+ui.audio	Audio
+ui.audio.bitrate.kbps	Bitrate audio (kbps)
+ui.audio.buffer	buffer audio
+ui.audio.buffer.ms	Buffer audio (ms)
+ui.audio.codec	Kodek audio
+ui.audio.only	Hanya audio
+ui.audio.received	audio diterima
+ui.audio.source	Sumber audio
+ui.authorize.on.android	Berikan izin di Android
+ui.authorized.and.ready.to.mirror	Diotorisasi dan siap dicerminkan
+ui.authorized.wireless.devices.you.connect.here.will.be	Perangkat nirkabel yang diotorisasi dan dihubungkan dari sini akan disimpan.
+ui.automatic	Otomatis
+ui.automatically.reconnect.to.the.last.wireless.device	Sambungkan otomatis ke perangkat nirkabel terakhir
+ui.available	Tersedia
+ui.back	Kembali
+ui.back.to.pairing	Kembali ke pairing
+ui.borderless	Tanpa bingkai
+ui.brightness	Kecerahan
+ui.call.audio	Audio panggilan
+ui.call.microphone	Mikrofon panggilan
+ui.call.speaker	Speaker panggilan
+ui.camera	Kamera
+ui.camera.default	Bawaan kamera
+ui.camera.frame.rate	laju bingkai kamera
+ui.camera.frame.rate.must.be.positive	Laju bingkai kamera harus lebih dari nol.
+ui.camera.id.override	Tentukan ID kamera
+ui.camera.microphone	Mikrofon kamera
+ui.camera.selection	Pilihan kamera
+ui.cancel	Batal
+ui.cancel.pairing	Batalkan pairing
+ui.capture.device.wide.output.choose.app.playback.to	Tangkap keluaran audio seluruh perangkat. Pilih pemutaran aplikasi agar suara juga tetap terdengar di Android jika didukung.
+ui.capture.display	Layar yang ditangkap
+ui.capture.format	Format tangkapan
+ui.capture.or.release.the.mouse.in.live.surface	Tangkap atau lepaskan mouse di penampil
+ui.capture.orientation	Orientasi tangkapan
+ui.capture.supported.android.apps.turn.on.keep.playback	Tangkap audio dari aplikasi Android yang didukung. Aktifkan Tetap putar di Android untuk mendengarnya di ponsel.
+ui.capture.the.phone.s.microphone.using.the.chosen	Tangkap suara mikrofon ponsel dengan mode Android yang dipilih.
+ui.centered	Tengah
+ui.change.the.live.surface.shortcut.modifiers.in.controls	Ubah tombol pengubah pintasan penampil di Kontrol.
+ui.checking.android.authorization	Memeriksa izin Android…
+ui.choose.a.supported.recording.format	Pilih format rekaman yang didukung.
+ui.choose.a.video.codec	Pilih kodek video.
+ui.choose.an.application	Pilih aplikasi
+ui.choose.an.audio.codec	Pilih kodek audio.
+ui.choose.an.existing.recording.folder	Pilih folder perekaman yang sudah ada.
+ui.choose.an.option	Pilih opsi
+ui.choose.folder	Pilih folder
+ui.choose.the.capture.size.and.frame.rate.for	Pilih ukuran tangkapan dan laju bingkai sesi ini.
+ui.choosing.folder	Memilih folder…
+ui.classic.wi.fi.adb	ADB Wi-Fi klasik
+ui.clear.crop.in.video.display.before.using.flex	Hapus pemotongan di Video & layar sebelum menyesuaikan ukuran layar dengan jendela.
+ui.close	Tutup
+ui.connect	Hubungkan
+ui.connect.a.phone.you.ve.already.paired	Hubungkan ponsel yang sudah dipasangkan.
+ui.connect.an.android.device	Hubungkan perangkat Android
+ui.connect.an.authorized.device.to.browse.installed.applications	Hubungkan perangkat yang diotorisasi untuk melihat aplikasi terpasang.
+ui.connect.the.phone.and.computer.to.the.same	Hubungkan ponsel dan komputer ke jaringan lokal yang sama, misalnya Wi-Fi yang sama.
+ui.connect.with.a.usb.cable	Hubungkan dengan kabel USB
+ui.connect.your.phone	Hubungkan ponsel
+ui.connected.devices	Perangkat terhubung
+ui.connected.devices.will.appear.here.after.android.authorizes	Perangkat akan muncul di sini setelah Android memberi izin.
+ui.connected.via.transport	Terhubung melalui {transport}
+ui.connection.cancelled	Koneksi dibatalkan.
+ui.connection.port	Port koneksi
+ui.control.android	Kontrol Android
+ui.controls	Kontrol
+ui.copy.both.values.from.android.s.pair.device	Salin alamat dan kode dari dialog Pasangkan perangkat dengan kode pairing di Android. Biarkan dialog terbuka selama proses ini.
+ui.copyright.2026.miravryn.contributors.this.program.comes.without	Hak cipta © 2026 Miravryn Contributors. Program ini disediakan tanpa jaminan apa pun.
+ui.could.not.encode.the.android.qr.code	Gagal membuat kode QR Android.
+ui.could.not.generate.a.secure.pairing.invitation	Gagal membuat undangan pairing yang aman.
+ui.could.not.load.preferences.using.defaults.error	Preferensi gagal dimuat. Pengaturan awal digunakan. {error}
+ui.could.not.open.path.error	Gagal membuka {path}. {error}
+ui.could.not.open.the.system.picker.enter.a	Pemilih folder sistem gagal dibuka. Masukkan jalur folder secara manual. {error}
+ui.could.not.open.the.system.picker.enter.a.2	Pemilih folder sistem gagal dibuka. Masukkan jalur folder secara manual.
+ui.could.not.reach.the.android.debugging.endpoint	Alamat debugging Android tidak dapat dijangkau.
+ui.could.not.reach.the.live.surface.error	Gagal menjangkau penampil. {error}
+ui.could.not.save.preferences.error	Preferensi gagal disimpan. {error}
+ui.could.not.verify.the.android.device.s.identity	Identitas perangkat Android tidak dapat diverifikasi. Periksa alamat dan port di layar utama Debugging nirkabel.
+ui.count.app	{count} aplikasi
+ui.count.apps	{count} aplikasi
+ui.count.frames	{count} bingkai
+ui.create.a.second.android.display.for.a.separate	Buat layar Android kedua sebagai ruang kerja terpisah.
+ui.create.a.temporary.pairing.invitation	Buat undangan pairing sementara.
+ui.crop.coordinates.refer.to.the.device.s.natural	Koordinat pemotongan mengikuti orientasi alami perangkat.
+ui.custom	Kustom…
+ui.dark	Gelap
+ui.density.dpi	Kerapatan (dpi)
+ui.desktop.decoder	Dekoder desktop
+ui.desktop.interface.mit	Antarmuka desktop · MIT
+ui.desktop.shortcuts	Pintasan desktop
+ui.destination.folder	Folder tujuan
+ui.details	Detail
+ui.device.and.power	Perangkat dan daya
+ui.device.camera	Kamera perangkat
+ui.device.density	Kerapatan perangkat
+ui.device.detected.check.the.device.connection	{device} terdeteksi. Periksa koneksi perangkat.
+ui.device.display	Layar perangkat
+ui.device.ip.or.hostname	Alamat IP atau nama host perangkat
+ui.device.name	Nama perangkat
+ui.device.output	Keluaran perangkat
+ui.device.resolution	Resolusi perangkat
+ui.device.resolution.16.mbps	Resolusi perangkat · 16 Mbps
+ui.devices	Perangkat
+ui.disable.mouse.hover	Nonaktifkan hover mouse
+ui.disconnect	Putuskan koneksi
+ui.disconnecting	Memutus koneksi…
+ui.discovered.on.this.network	Perangkat yang ditemukan di jaringan
+ui.dismiss	Tutup pesan
+ui.display.density	Kerapatan layar
+ui.display.dpi	DPI layar
+ui.display.dpi.must.be.positive	DPI layar harus lebih dari nol.
+ui.display.geometry	Ukuran dan kerapatan layar
+ui.display.id	ID layar
+ui.display.id.2	Layar {id}
+ui.enable.developer.options.if.needed.in.android.settings	Jika Opsi developer belum aktif, buka Setelan Android → Tentang ponsel, lalu ketuk Nomor bentukan tujuh kali. Android mungkin meminta Anda membuka kunci ponsel.
+ui.enable.forwarding.to.configure.the.source.codec.and	Aktifkan penerusan audio untuk mengatur sumber, kodek, dan pemutaran.
+ui.enable.torch	Nyalakan senter
+ui.enable.wi.fi.on.usb.device	Aktifkan Wi-Fi di perangkat USB
+ui.encoder.default	Bawaan enkoder
+ui.encoder.name	Nama enkoder
+ui.engine_error	Operasi Android tidak dapat diselesaikan. {error}
+ui.enter.6.digit.code	Masukkan kode 6 digit
+ui.enter.a.camera.frame.rate.for.high.speed	Masukkan laju bingkai kamera untuk tangkapan berkecepatan tinggi.
+ui.enter.a.new.recording.filename	Masukkan nama file rekaman yang baru.
+ui.enter.a.pairing.port.from.1.to.65535	Masukkan port pairing antara 1 dan 65535.
+ui.enter.a.port.from.1.to.65535	Masukkan port antara 1 dan 65535.
+ui.enter.a.positive.crop.width.and.height.and	Masukkan lebar dan tinggi pemotongan yang positif, dengan offset nol atau lebih.
+ui.enter.a.recording.destination	Masukkan tujuan perekaman.
+ui.enter.a.recording.filename	Masukkan nama file rekaman.
+ui.enter.a.resolution.as.widthxheight.for.example.1080x1920	Masukkan resolusi dalam format lebarxtinggi, misalnya 1080x1920.
+ui.enter.a.valid.value.for.label	Masukkan nilai yang valid untuk {label}.
+ui.enter.address	Masukkan alamat
+ui.enter.connection.port	Masukkan port koneksi
+ui.enter.the.address.as.shown.on.android.for	Masukkan alamat seperti yang ditampilkan Android, misalnya 192.0.2.10:12345. Apit alamat IPv6 dengan kurung siku.
+ui.enter.the.connection.port.to.finish	Masukkan port koneksi untuk menyelesaikan pengaturan.
+ui.enter.the.full.address.in.ip.address.pairing	Masukkan alamat lengkap di Alamat IP & port pairing dan enam digit di Kode pairing. Pilih Pasangkan perangkat.
+ui.enter.the.ip.address.or.hostname.shown.on	Masukkan alamat IP atau nama host yang ditampilkan Android.
+ui.enter.the.six.digit.pairing.code.shown.on	Masukkan kode pairing enam digit yang ditampilkan Android.
+ui.exit.fullscreen	Keluar dari layar penuh
+ui.expires.in.count.seconds	Kedaluwarsa dalam {count} detik
+ui.fictional.values.for.illustration.only	Nilai fiktif untuk ilustrasi.
+ui.filename	Nama file
+ui.fill.window	Penuhi jendela
+ui.finalizing	Menyelesaikan…
+ui.finalizing.recording	Menyelesaikan rekaman
+ui.find.ip.address.port.in.the.android.dialog	Cari Alamat IP & port di dialog Android. Alamat dan port pairing ditampilkan bersama, dipisahkan tanda titik dua.
+ui.find.the.six.digit.wi.fi.pairing.code	Cari kode pairing Wi-Fi enam digit di dialog yang sama.
+ui.finish.connecting	Selesaikan koneksi
+ui.finish.wireless.setup	Selesaikan pengaturan nirkabel
+ui.fit.to.window	Sesuaikan dengan jendela
+ui.flex.resize.requires.device.control	Penyesuaian ukuran layar memerlukan kontrol perangkat.
+ui.flip.and.rotate.180	Balik dan putar 180°
+ui.flip.and.rotate.270	Balik dan putar 270°
+ui.flip.and.rotate.90	Balik dan putar 90°
+ui.flip.horizontally	Balik horizontal
+ui.follow.device	Ikuti perangkat
+ui.forget	Lupakan
+ui.forget.removes.the.saved.device.here.to.revoke	Lupakan menghapus perangkat dari daftar ini. Untuk mencabut izin, lupakan komputer ini di Android.
+ui.forward.android.audio	Teruskan audio Android
+ui.forward.audio	Teruskan audio
+ui.frame.rate	Laju bingkai
+ui.frame.rate.2	laju bingkai
+ui.frames.per.second	Bingkai per detik
+ui.front.camera	Kamera depan
+ui.fullscreen	Layar penuh
+ui.gamepad	Gamepad
+ui.generate.automatically.on.start	Buat otomatis saat mulai
+ui.generate.filename	Buat nama file
+ui.height	Tinggi
+ui.hide.controls	Sembunyikan kontrol
+ui.hide.details	Sembunyikan detail
+ui.hide.pairing.guide	Sembunyikan panduan
+ui.hide.third.party.licenses	Sembunyikan lisensi pihak ketiga
+ui.high.speed.capture	Tangkapan berkecepatan tinggi
+ui.high.speed.capture.needs.an.explicit.frame.rate	Tangkapan berkecepatan tinggi memerlukan laju bingkai tertentu. Dukungan senter akan diperiksa Android saat sesi dimulai.
+ui.higher.density.makes.android.text.and.controls.larger	Kerapatan lebih tinggi memperbesar teks dan kontrol Android.
+ui.home	Beranda
+ui.horizontal.window.position	posisi horizontal jendela
+ui.how.to.pair	Cara memasangkan?
+ui.if.android.does.not.offer.a.qr.scanner	Jika Android tidak menyediakan pemindai QR, pilih Penyambungan manual di Miravryn dan gunakan kode pairing enam digit dari Android.
+ui.ignore	Abaikan
+ui.include.the.pairing.port.after.the.colon	Cantumkan port pairing setelah tanda titik dua.
+ui.invalid_host	Masukkan alamat IP atau nama host yang valid.
+ui.ip.address.or.hostname	Alamat IP atau nama host
+ui.ip.address.pairing.port	Alamat IP & port pairing
+ui.ip.address.port	Alamat IP & port
+ui.keep.android.active	Jaga Android tetap aktif
+ui.keep.playback.on.android	Tetap putar di Android
+ui.keep.proportions	Pertahankan proporsi
+ui.keep.the.selected.theme.and.aurora.with.still	Pertahankan tema dan latar aurora, dengan permukaan kaca statis dan sorotan yang lebih sederhana.
+ui.keyboard	Keyboard
+ui.keys.in.one.row.act.together.alternative.rows	Tombol di satu baris ditekan bersamaan. Baris alternatif dapat memicu pintasan yang sama.
+ui.landscape.1280.720	Lanskap 1280 × 720
+ui.landscape.1920.1080	Lanskap 1920 × 1080
+ui.launch.an.app	Buka aplikasi
+ui.launch.app	Buka aplikasi
+ui.launch.target	Tujuan peluncuran
+ui.launching.an.app.requires.a.valid.package.and	Membuka aplikasi memerlukan nama paket yang valid dan kontrol layar.
+ui.left.alt.still.captures.or.releases.the.mouse	Alt kiri tetap menangkap atau melepaskan mouse. Pilih tombol pengubah untuk pintasan penampil.
+ui.level_value	{name} · {value}%
+ui.libraries	Pustaka
+ui.license	Lisensi
+ui.licensed.under.gnu.general.public.license.v3.0	Dilisensikan dengan GNU General Public License v3.0 ({license}).
+ui.light	Terang
+ui.liquid.glass.dark	Liquid Glass Gelap
+ui.liquid.glass.light	Liquid Glass Terang
+ui.listen.to.the.device.s.audio.on.this	Dengarkan audio perangkat di komputer ini.
+ui.listen.with.the.video.window.closed	Dengarkan audio tanpa jendela video.
+ui.live.performance	Pertunjukan langsung
+ui.live.session	Sesi aktif
+ui.live.surface.input.is.unavailable	Input penampil tidak tersedia.
+ui.live.surface.output.is.unavailable	Output penampil tidak tersedia.
+ui.live.surface.stopped.unexpectedly.status	Penampil berhenti tanpa diduga ({status}).
+ui.load.setup	Muat konfigurasi
+ui.local.discovery.is.unavailable.use.manual.pairing	Penemuan di jaringan lokal tidak tersedia. Gunakan Penyambungan manual.
+ui.local.discovery.is.unavailable.use.the.manual.address	Penemuan di jaringan lokal tidak tersedia. Masukkan alamat dan port yang ditampilkan Android.
+ui.local.wireless.discovery.is.unavailable	Penemuan perangkat nirkabel di jaringan lokal tidak tersedia.
+ui.lock.aspect.ratio	Kunci rasio aspek
+ui.lock.at.0	Kunci di 0°
+ui.lock.at.180	Kunci di 180°
+ui.lock.at.270	Kunci di 270°
+ui.lock.at.90	Kunci di 90°
+ui.lock.at.start	Kunci saat mulai
+ui.lock.flipped.0	Kunci terbalik di 0°
+ui.lock.flipped.180	Kunci terbalik di 180°
+ui.lock.flipped.270	Kunci terbalik di 270°
+ui.lock.flipped.90	Kunci terbalik di 90°
+ui.looking.for.android.devices	Mencari perangkat Android…
+ui.lossless.flac.flac	FLAC lossless (.flac)
+ui.magnification	Perbesaran (×)
+ui.manage.the.android.screen.and.synchronize.levels.while	Atur layar Android dan sinkronkan level selama sesi berlangsung.
+ui.manual.pairing	Penyambungan manual
+ui.match.sensor	Ikuti sensor
+ui.match.the.device	Ikuti ukuran perangkat
+ui.matroska.audio.mka	Audio Matroska (.mka)
+ui.maximize	Maksimalkan
+ui.maximum.dimension	dimensi maksimum
+ui.maximum.edge.px	Sisi terpanjang (px)
+ui.media.libraries.lgpl.3.0.or.later	Pustaka media · LGPL-3.0-or-later
+ui.microphone	Mikrofon
+ui.middle	Tengah
+ui.minimize	Minimalkan
+ui.miravryn.includes.the.work.of.other.projects.their	Miravryn menggunakan karya proyek lain. Lisensi dan pemberitahuan setiap proyek berlaku untuk bagiannya.
+ui.miravryn.is.retrieving.names.and.icons.from.android	Miravryn mengambil nama dan ikon dari Android.
+ui.miravryn.live.session	Miravryn · Sesi aktif
+ui.miravryn.protects.existing.recordings.disconnect.when.you.re	Miravryn melindungi rekaman yang sudah ada. Putuskan koneksi saat Anda siap menyelesaikan file.
+ui.miravryn.saves.appearance.changes.immediately.and.session.preferences	Miravryn langsung menyimpan perubahan tampilan dan menyimpan konfigurasi sesi saat ditutup.
+ui.mouse	Mouse
+ui.mouse.actions	Tindakan mouse
+ui.mouse.keyboard.and.gamepad	Mouse, keyboard, dan gamepad
+ui.mpeg.4.mp4	MPEG-4 (.mp4)
+ui.multiple.addresses.enter.the.address.shown.on.android	Ada beberapa alamat. Masukkan alamat yang ditampilkan Android.
+ui.nearby.android.number	Perangkat Android terdekat {number}
+ui.new.qr.code	Kode QR baru
+ui.next	Berikutnya
+ui.no.accessible.cameras.were.reported.check.android.camera	Tidak ada kamera yang bisa diakses. Periksa izin kamera dan sakelar privasi Android.
+ui.no.device.connected	Belum ada perangkat terhubung
+ui.no.device.ready	Belum ada perangkat siap
+ui.no.matching.apps	Tidak ada aplikasi yang cocok
+ui.no.wireless.devices.are.visible.use.manual.setup	Belum ada perangkat nirkabel yang terlihat. Gunakan penyambungan manual jika jaringan memblokir penemuan perangkat.
+ui.normal.click	Klik biasa
+ui.notifications	Notifikasi
+ui.off	Nonaktif
+ui.offline	Offline
+ui.open.an.android.app.directly.on.this.virtual	Buka aplikasi Android langsung di layar virtual ini.
+ui.open.developer.options.in.settings.and.turn.on	Buka Opsi developer di Setelan dan aktifkan Debugging nirkabel.
+ui.open.devices	Buka Perangkat
+ui.open.full.notices	Buka pemberitahuan lengkap
+ui.open.in.session	Buka di sesi
+ui.open.licenses.folder	Buka folder lisensi
+ui.open.pair.device.with.pairing.code.in.wireless	Di Debugging nirkabel, buka Pasangkan perangkat dengan kode pairing.
+ui.open.pair.device.with.qr.code.in.wireless	Di Debugging nirkabel, buka Pasangkan perangkat dengan kode QR.
+ui.opens.on.the.selected.android.display	Dibuka di layar Android yang dipilih.
+ui.orientation.follows.the.handset.android.camera.permissions.and	Orientasi mengikuti posisi ponsel. Izin kamera dan pengaturan privasi Android berlaku.
+ui.output.buffer	buffer keluaran
+ui.overview	Ringkasan
+ui.page.page.of.pages	Halaman {page} dari {pages}
+ui.pair.device	Pasangkan perangkat
+ui.pair.from.your.android.phone	Pasangkan dari ponsel Android
+ui.pair.using.a.six.digit.code	Pasangkan dengan kode enam digit
+ui.pair.with.device	Pasangkan dengan perangkat
+ui.paired.finding.the.connection.port	Pairing berhasil. Mencari port koneksi…
+ui.pairing.cancelled	Pairing dibatalkan
+ui.pairing.cancelled.2	Pairing dibatalkan.
+ui.pairing.code	Kode pairing
+ui.pairing.guide	Panduan pairing
+ui.picture.quality	Kualitas gambar
+ui.play.on.this.computer	Putar di komputer ini
+ui.playback.buffer.ms	Buffer pemutaran (ms)
+ui.point.the.android.scanner.at.the.qr.code	Arahkan pemindai Android ke kode QR di Miravryn. Pilih Kode QR baru jika undangan sudah kedaluwarsa.
+ui.portrait.1080.1920	Potret 1080 × 1920
+ui.portrait.720.1280	Potret 720 × 1280
+ui.position.and.size.are.automatic.unless.you.set	Posisi dan ukuran diatur otomatis kecuali Anda mengubahnya di pengaturan lanjutan.
+ui.prefer.text.input	Utamakan masukan teks
+ui.preferences	Preferensi
+ui.preferences.saved	Preferensi tersimpan.
+ui.preparing.recording	Menyiapkan rekaman
+ui.prevent.desktop.sleep	Cegah komputer tidur
+ui.previous	Sebelumnya
+ui.primary_display	Layar utama
+ui.qr.code.expired.generate.a.new.invitation	Kode QR kedaluwarsa. Buat kode baru.
+ui.raw.pcm	PCM mentah
+ui.read.camera.capabilities	Baca kemampuan kamera
+ui.read.device.capabilities	Baca kemampuan perangkat
+ui.read.the.device.to.populate.available.sizes.and	Baca kemampuan perangkat untuk melihat ukuran dan laju bingkai yang tersedia.
+ui.reading.applications	Membaca daftar aplikasi…
+ui.reading.cameras	Membaca daftar kamera…
+ui.reading.capabilities	Membaca kemampuan perangkat…
+ui.ready	Siap
+ui.ready.to.mirror	Siap dicerminkan
+ui.ready.to.record	Siap merekam
+ui.rear.camera	Kamera belakang
+ui.recent.apps	Aplikasi terbaru
+ui.recent.configuration.loaded	Konfigurasi terbaru dimuat.
+ui.recent.configurations	Konfigurasi terbaru
+ui.recents	Terbaru
+ui.reconnection.restores.access.to.a.known.device.start	Penyambungan ulang memulihkan akses ke perangkat yang dikenal. Mulai pencerminan saat siap.
+ui.record.the.next.session	Rekam sesi berikutnya
+ui.recording	Perekaman
+ui.recording.begins.when.the.next.session.s.streams	Perekaman dimulai saat aliran sesi berikutnya siap.
+ui.recording.destination	Tujuan perekaman
+ui.recording.duration	Merekam · {duration}
+ui.recording.error	Kesalahan perekaman
+ui.recording.format	Format rekaman
+ui.recording.off	Perekaman nonaktif
+ui.recording.off.for.this.session	Perekaman nonaktif untuk sesi ini
+ui.recording.saved	Rekaman tersimpan
+ui.recording.saved.to.path.detail	Rekaman disimpan ke {path}{detail}
+ui.recording_folder_picker	Pilih folder perekaman
+ui.reduce.visual.effects	Kurangi efek visual
+ui.refresh	Segarkan
+ui.refresh.apps	Segarkan aplikasi
+ui.refresh.apps.to.read.the.selected.device	Segarkan aplikasi untuk membaca perangkat yang dipilih.
+ui.refresh.devices	Segarkan perangkat
+ui.refresh.devices.on.launch	Segarkan perangkat saat membuka aplikasi
+ui.remembered.devices	Perangkat tersimpan
+ui.remove.row	Hapus baris
+ui.require.audio.when.starting	Wajibkan audio saat memulai
+ui.reset.session.setup	Atur ulang konfigurasi sesi
+ui.reset.the.current.session.setup	Atur ulang konfigurasi sesi ini?
+ui.resize.display.with.window	Sesuaikan ukuran layar dengan jendela
+ui.resolution	Resolusi
+ui.restore.down	Pulihkan ukuran
+ui.restore.the.last.session.setup	Pulihkan konfigurasi sesi terakhir
+ui.right	Kanan
+ui.rotate.viewer	Putar penampil
+ui.rust.crates.under.their.own.open.source.licenses	Pustaka Rust dengan lisensi sumber terbuka masing-masing
+ui.save.preferences	Simpan preferensi
+ui.saved.address	Alamat tersimpan
+ui.saved.to.path	Disimpan ke {path}
+ui.scan.qr.code	Pindai kode QR
+ui.scan.with.pair.device.with.qr.code.in	Buka Pasangkan perangkat dengan kode QR di setelan Debugging nirkabel Android, lalu pindai kode.
+ui.screen.off	Matikan layar
+ui.screen.timeout	batas waktu layar
+ui.screen.timeout.seconds	Batas waktu layar (detik)
+ui.sdk.sends.android.input.events.uhid.emulates.a	SDK mengirim masukan sebagai peristiwa Android. UHID menyimulasikan perangkat yang terhubung. AOA memerlukan akses USB yang kompatibel.
+ui.search.by.app.name.or.package	Cari nama atau paket aplikasi
+ui.search.for.a.different.name.or.package	Cari nama atau paket lain.
+ui.selected.app	Dipilih · {app}
+ui.send.raw.key.events	Kirim peristiwa tombol mentah
+ui.session.ended.before.a.recording.was.saved	Sesi berakhir sebelum rekaman tersimpan.
+ui.session.ended.detail	Sesi berakhir{detail}
+ui.session.options.reset.to.balanced.defaults	Opsi sesi dikembalikan ke pengaturan awal mode Seimbang.
+ui.session.preset	Prasetel sesi
+ui.session.setup	Konfigurasi sesi
+ui.session_error	Sesi tidak dapat diselesaikan. {error}
+ui.set.a.resolution.or.an.aspect.ratio.automatic	Atur resolusi atau rasio aspek. Tangkapan otomatis menggunakan mode yang tersedia di Android.
+ui.set.name	Atur {name}
+ui.settings	Pengaturan
+ui.shortcut.modifiers	Tombol pengubah pintasan
+ui.show.controls	Tampilkan kontrol
+ui.show.or.hide.live.controls	Tampilkan atau sembunyikan kontrol sesi
+ui.show.touches	Tampilkan sentuhan
+ui.side.1	Samping 1
+ui.side.2	Samping 2
+ui.square.1.1	Persegi 1:1
+ui.start.audio.only	Mulai sesi audio saja
+ui.start.camera	Mulai kamera
+ui.start.fullscreen	Mulai dalam layar penuh
+ui.start.session	Mulai pencerminan
+ui.start.virtual.display	Mulai layar virtual
+ui.starting.session	Memulai sesi…
+ui.startup.and.preferences	Saat mulai dan preferensi
+ui.stay.awake	Jaga perangkat tetap aktif
+ui.suppress.key.repeats	Abaikan pengulangan tombol
+ui.switch.device	Ganti perangkat
+ui.sync.brightness	Sinkronkan kecerahan
+ui.sync.clipboard	Sinkronkan papan klip
+ui.sync.volume	Sinkronkan volume
+ui.system	Sistem
+ui.system.follows.the.desktop.s.light.or.dark	Mode Sistem mengikuti pengaturan terang atau gelap komputer.
+ui.that.control.is.unavailable.for.the.current.session	Kontrol ini tidak tersedia untuk sesi saat ini.
+ui.the.android.connection.was.not.authorized.check.wireless	Android belum mengizinkan koneksi. Periksa Debugging nirkabel atau pasangkan ulang.
+ui.the.operation.ended.unexpectedly	Operasi berhenti tanpa diduga.
+ui.third.party.licenses	Lisensi pihak ketiga
+ui.this.camera.reported.no.high.speed.sizes.android	Kamera ini tidak melaporkan ukuran untuk tangkapan berkecepatan tinggi. Dukungan senter akan diperiksa Android saat sesi dimulai.
+ui.this.selection.was.not.reported.by.android.choose	Android tidak melaporkan pilihan ini. Pilih lensa lain atau ID kamera yang tersedia.
+ui.this.source.depends.on.android.permissions.and.device	Sumber ini bergantung pada izin Android dan dukungan perangkat.
+ui.to.launch.here.choose.the.active.display.or	Untuk membuka aplikasi di sini, pilih layar aktif atau akhiri sesi saat ini.
+ui.turn.screen.off.on.close	Matikan layar saat menutup
+ui.turn.screen.off.on.start	Matikan layar saat mulai
+ui.unavailable	Tidak tersedia
+ui.uncapped	Tanpa batas
+ui.unlock.android.enable.usb.debugging.in.developer.options	Buka kunci Android, aktifkan Debugging USB di Opsi developer, lalu setujui permintaan izin di ponsel.
+ui.unprocessed.microphone	Mikrofon tanpa pemrosesan
+ui.use.a.camera.resolution.or.an.aspect.ratio	Gunakan resolusi kamera atau rasio aspek.
+ui.use.a.usb.cable.or.connect.over.your	Gunakan kabel USB atau hubungkan melalui jaringan lokal.
+ui.use.an.android.device.already.listening.for.classic	Gunakan perangkat yang sudah menerima koneksi ADB Wi-Fi klasik atau aktifkan Wi-Fi pada perangkat USB yang telah diotorisasi.
+ui.use.the.ip.address.and.connection.port.from	Gunakan alamat IP dan port koneksi dari layar utama Debugging nirkabel. Dialog kode pairing menampilkan port yang berbeda.
+ui.use.the.selected.lens	Gunakan lensa pilihan
+ui.uses.the.resolution.and.scaling.set.in.virtual	Menggunakan resolusi dan skala dari pengaturan Layar virtual.
+ui.version.version	Versi {version}
+ui.vertical.window.position	posisi vertikal jendela
+ui.video.audio.input.and.recording.options.will.return	Opsi video, audio, input, dan perekaman akan kembali ke pengaturan awal.
+ui.video.bitrate.mbps	Bitrate video (Mbps)
+ui.video.buffer	buffer video
+ui.video.buffer.ms	Buffer video (ms)
+ui.video.codec	Kodek video
+ui.video.display	Video & layar
+ui.videos.folder	Folder Video
+ui.view.license	Lihat lisensi
+ui.viewer.orientation	Orientasi penampil
+ui.viewer.window	Jendela penampil
+ui.virtual.display	Layar virtual
+ui.voice.communication.microphone	Mikrofon komunikasi suara
+ui.voice.recognition.microphone	Mikrofon pengenalan suara
+ui.volume	Volume
+ui.wait.for.miravryn.to.pair.and.connect.your	Tunggu Miravryn memasangkan dan menghubungkan ponsel. Status Siap menandakan pencerminan dapat dimulai.
+ui.wait.for.ready.in.miravryn.if.prompted.for	Tunggu status Siap di Miravryn. Jika diminta detail koneksi, gunakan alamat dan port dari layar utama Debugging nirkabel Android.
+ui.waiting.for.a.pairing.code	Menunggu kode pairing
+ui.waiting.for.android.to.scan	Menunggu pemindaian dari Android
+ui.wake	Bangunkan
+ui.wake.on.connection	Bangunkan perangkat saat terhubung
+ui.wav.audio.wav	Audio WAV (.wav)
+ui.wi.fi.adb	ADB Wi-Fi
+ui.wi.fi.pairing.code	Kode pairing Wi-Fi
+ui.width	Lebar
+ui.width.height.px	Lebar × tinggi (px)
+ui.window.height	tinggi jendela
+ui.window.height.px	Tinggi jendela (px)
+ui.window.resizing	Perubahan ukuran jendela
+ui.window.title	Judul jendela
+ui.window.width	lebar jendela
+ui.window.width.px	Lebar jendela (px)
+ui.window.x	Posisi X jendela
+ui.window.y	Posisi Y jendela
+ui.wireless.debugging	Debugging nirkabel
+ui.wireless.device.disconnected	Koneksi perangkat nirkabel diputus.
+ui.wireless.pairing	Penyambungan nirkabel
+ui.with.shift.held	Saat Shift ditahan
+ui.working.with.android	Menyiapkan Android…
+ui.workspace	Ruang kerja
+ui.you.can.prepare.the.next.session.below	Anda dapat menyiapkan sesi berikutnya di bawah.
+ui.your.session.configurations.will.appear.here	Konfigurasi sesi akan muncul di sini.
+ui.your.system.configuration.directory.is.unavailable	Folder konfigurasi sistem tidak tersedia.
+ui.your.video.settings	Pengaturan video Anda
+ui.zoom.zoom	Zoom {zoom}×

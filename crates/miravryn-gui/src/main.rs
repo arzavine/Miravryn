@@ -4,6 +4,7 @@ mod app;
 mod artwork;
 mod backend;
 mod chrome;
+mod connectivity;
 mod folder;
 mod optics;
 mod profile;

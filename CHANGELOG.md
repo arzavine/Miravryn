@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — Intelligent Connectivity
+
+- Added Android wireless QR and six-digit pairing, local discovery, automatic connection, remembered devices, and opt-in automatic reconnection.
+- Combined the pairing address and port, clarified the connection-port fallback, and added expandable pairing guides.
+- Fixed development ADB lookup and refreshed connection discovery after pairing when needed. Added identity verification for paired devices that hide the wireless GUID from the Android shell.
+- Added English, Bahasa Indonesia, Simplified Chinese, and Spanish, with Windows language detection, immediate Launcher switching, and persistent preferences.
+- Independent native-speaker review, physical language switching during mirroring, and broad Android manufacturer coverage remain unverified.
+
 ## 1.0.0
 
 First release. Windows x64 is the validated platform.

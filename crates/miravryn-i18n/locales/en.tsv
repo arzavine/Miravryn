@@ -1,0 +1,553 @@
+adb.cancelled	Pairing cancelled.
+adb.denied	Android pairing failed. Keep the pairing screen open and try a fresh code.
+adb.finish	Could not finish ADB pairing.
+adb.launch	Could not launch the ADB executable ({error}).
+adb.missing	ADB executable not found. Use the bundled runtime or set ADB to its executable path.
+adb.output	Could not read the ADB pairing result.
+adb.stdin	ADB started but could not receive the pairing code.
+adb.timeout	Pairing timed out. Generate a fresh QR code or Android pairing code.
+adb.unconfirmed	Android did not confirm pairing. Try a fresh code.
+camera.front	Front
+camera.front_with_details	Front · {modes}
+camera.rear	Rear
+camera.rear_with_details	Rear · {modes}
+format.audio_mp4	MPEG-4 audio (.m4a)
+language.description	Choose the interface language. Changes apply immediately.
+language.system	System default
+language.title	Language
+preset.balanced	Balanced
+preset.custom	Custom
+preset.performance	Performance
+preset.quality	Quality
+session.frame	{count} frame
+time.second	Expires in {count} second
+transfer.cancelled	Cancelled
+transfer.cancelled_detail	Transfer cancelled
+transfer.error	Transfer could not be completed. {error}
+transfer.eta_hours	{hours}h {minutes}m left
+transfer.eta_minutes	{minutes}m {seconds}s left
+transfer.eta_seconds	{seconds}s left
+transfer.eta_short	<1s left
+transfer.failed	Failed
+transfer.installed	Installed
+transfer.installed_file	Installed {file}
+transfer.installing	Installing
+transfer.installing_size	Installing APK on device · {size}
+transfer.more	+{count} more in queue
+transfer.pinned	Pinned on hover
+transfer.queued	Queued
+transfer.saved	Saved to {path}
+transfer.sent	Sent
+transfer.stopped	Stopped at {done} / {total}
+transfer.title	Transfers
+transfer.title_active	Transfers ({count} active)
+transfer.title_active_one	Transfers ({count} active)
+transfer.title_single	File Transfer
+transfer.waiting	Waiting in queue · {size}
+transfer.window_title	Miravryn Transfers
+ui.1080.px.max	1080 px max
+ui.1080.px.max.60.fps.8.mbps	1080 px max · 60 fps · 8 Mbps
+ui.1440.px.max	1440 px max
+ui.16.9.wide	16:9 wide
+ui.2160.px.max	2160 px max
+ui.4.3.classic	4:3 classic
+ui.720.px.max	720 px max
+ui.720.px.max.30.fps.3.mbps	720 px max · 30 fps · 3 Mbps
+ui.a.native.android.mirroring.and.control.application	A native Android mirroring and control application.
+ui.aac.audio.aac	AAC audio (.aac)
+ui.about	About
+ui.actual.pixels	Actual pixels
+ui.adapted.source.code.protocol.reference.genymobile.and.romain	Adapted source code, protocol reference · Genymobile and Romain Vimont · Apache-2.0
+ui.adb.still.reports.this.device.as.connected	ADB still reports this device as connected.
+ui.add.alternative	Add alternative
+ui.address.on.main.screen	Address on main screen
+ui.address.shown.by.android	Address shown by Android
+ui.advanced.audio.settings	Advanced audio settings
+ui.advanced.camera.selection	Advanced camera selection
+ui.advanced.input.and.shortcuts	Advanced input and shortcuts
+ui.advanced.orientation	Advanced orientation
+ui.advanced.video.settings	Advanced video settings
+ui.already.paired	Already paired?
+ui.always.on.top	Always on top
+ui.android.authorization.is.required.again.pair.the.device	Android authorization is required again. Pair the device again.
+ui.android.click	Android click
+ui.android.connection.is.unavailable	Android connection is unavailable.
+ui.android.connection.ready	Android connection ready.
+ui.android.debug.bridge.apache.2.0.with.libusb	Android Debug Bridge · Apache-2.0, with libusb under LGPL-2.1
+ui.android.default	Android default
+ui.android.device	Android device
+ui.android.device.ready	Android device ready
+ui.android.dialog.example	Android dialog example
+ui.android.did.not.return.a.complete.app.catalog	Android did not return a complete app catalog. Check the server artifact and retry.
+ui.android.encoder	Android encoder
+ui.android.file.drop.folder	Android file-drop folder
+ui.android.found.pairing.securely	Android found. Pairing securely…
+ui.android.is.awaiting.authorization.approve.debugging.on.the	Android is awaiting authorization. Approve debugging on the phone.
+ui.android.is.not.ready.check.the.connection.port	Android is not ready. Check the connection port and Wireless debugging.
+ui.android.keeps.the.chosen.resolution.as.you.adjust	Android keeps the chosen resolution as you adjust the desktop window.
+ui.android.resizes.its.virtual.display.as.you.adjust	Android resizes its virtual display as you adjust the desktop window.
+ui.android.returned.an.unreadable.app.entry.error	Android returned an unreadable app entry. {error}
+ui.aoa.over.usb	AOA over USB
+ui.app.catalog.unavailable	App catalog unavailable
+ui.app.playback	App playback
+ui.appearance	Appearance
+ui.applications	Applications
+ui.arm.the.next.session.to.save.its.streams	Arm the next session to save its streams to a file.
+ui.aspect.ratio	Aspect ratio
+ui.audio	Audio
+ui.audio.bitrate.kbps	Audio bitrate (kbps)
+ui.audio.buffer	audio buffer
+ui.audio.buffer.ms	Audio buffer (ms)
+ui.audio.codec	Audio codec
+ui.audio.only	Audio only
+ui.audio.received	audio received
+ui.audio.source	Audio source
+ui.authorize.on.android	Authorize on Android
+ui.authorized.and.ready.to.mirror	Authorized and ready to mirror
+ui.authorized.wireless.devices.you.connect.here.will.be	Authorized wireless devices you connect here will be remembered.
+ui.automatic	Automatic
+ui.automatically.reconnect.to.the.last.wireless.device	Automatically reconnect to the last wireless device
+ui.available	Available
+ui.back	Back
+ui.back.to.pairing	Back to pairing
+ui.borderless	Borderless
+ui.brightness	Brightness
+ui.call.audio	Call audio
+ui.call.microphone	Call microphone
+ui.call.speaker	Call speaker
+ui.camera	Camera
+ui.camera.default	Camera default
+ui.camera.frame.rate	camera frame rate
+ui.camera.frame.rate.must.be.positive	Camera frame rate must be positive.
+ui.camera.id.override	Camera ID override
+ui.camera.microphone	Camera microphone
+ui.camera.selection	Camera selection
+ui.cancel	Cancel
+ui.cancel.pairing	Cancel pairing
+ui.capture.device.wide.output.choose.app.playback.to	Capture device-wide output. Choose app playback to also keep sound on Android where supported.
+ui.capture.display	Capture display
+ui.capture.format	Capture format
+ui.capture.or.release.the.mouse.in.live.surface	Capture or release the mouse in Live Surface
+ui.capture.orientation	Capture orientation
+ui.capture.supported.android.apps.turn.on.keep.playback	Capture supported Android apps. Turn on Keep playback on Android to hear them on the phone.
+ui.capture.the.phone.s.microphone.using.the.chosen	Capture the phone’s microphone using the chosen Android mode.
+ui.centered	Centered
+ui.change.the.live.surface.shortcut.modifiers.in.controls	Change the Live Surface shortcut modifiers in Controls.
+ui.checking.android.authorization	Checking Android authorization…
+ui.choose.a.supported.recording.format	Choose a supported recording format.
+ui.choose.a.video.codec	Choose a video codec.
+ui.choose.an.application	Choose an application
+ui.choose.an.audio.codec	Choose an audio codec.
+ui.choose.an.existing.recording.folder	Choose an existing recording folder.
+ui.choose.an.option	Choose an option
+ui.choose.folder	Choose folder
+ui.choose.the.capture.size.and.frame.rate.for	Choose the capture size and frame rate for this session.
+ui.choosing.folder	Choosing folder…
+ui.classic.wi.fi.adb	Classic Wi-Fi ADB
+ui.clear.crop.in.video.display.before.using.flex	Clear crop in Video & display before using flex resize.
+ui.close	Close
+ui.connect	Connect
+ui.connect.a.phone.you.ve.already.paired	Connect a phone you’ve already paired.
+ui.connect.an.android.device	Connect an Android device
+ui.connect.an.authorized.device.to.browse.installed.applications	Connect an authorized device to browse installed applications.
+ui.connect.the.phone.and.computer.to.the.same	Connect the phone and computer to the same local network, for example the same Wi-Fi.
+ui.connect.with.a.usb.cable	Connect with a USB cable
+ui.connect.your.phone	Connect your phone
+ui.connected.devices	Connected devices
+ui.connected.devices.will.appear.here.after.android.authorizes	Connected devices will appear here after Android authorizes them.
+ui.connected.via.transport	Connected via {transport}
+ui.connection.cancelled	Connection cancelled.
+ui.connection.port	Connection port
+ui.control.android	Control Android
+ui.controls	Controls
+ui.copy.both.values.from.android.s.pair.device	Copy both values from Android’s Pair device with pairing code dialog. Keep it open while pairing.
+ui.copyright.2026.miravryn.contributors.this.program.comes.without	Copyright © 2026 Miravryn Contributors. This program comes without any warranty.
+ui.could.not.encode.the.android.qr.code	Could not encode the Android QR code.
+ui.could.not.generate.a.secure.pairing.invitation	Could not generate a secure pairing invitation.
+ui.could.not.load.preferences.using.defaults.error	Could not load preferences. Using defaults. {error}
+ui.could.not.open.path.error	Could not open {path}. {error}
+ui.could.not.open.the.system.picker.enter.a	Could not open the system picker. Enter a folder path instead. {error}
+ui.could.not.open.the.system.picker.enter.a.2	Could not open the system picker. Enter a folder path instead.
+ui.could.not.reach.the.android.debugging.endpoint	Could not reach the Android debugging endpoint.
+ui.could.not.reach.the.live.surface.error	Could not reach the Live Surface. {error}
+ui.could.not.save.preferences.error	Could not save preferences. {error}
+ui.could.not.verify.the.android.device.s.identity	Could not verify the Android device's identity. Check the address and port on the main Wireless debugging screen.
+ui.count.app	{count} app
+ui.count.apps	{count} apps
+ui.count.frames	{count} frames
+ui.create.a.second.android.display.for.a.separate	Create a second Android display for a separate workspace.
+ui.create.a.temporary.pairing.invitation	Create a temporary pairing invitation.
+ui.crop.coordinates.refer.to.the.device.s.natural	Crop coordinates refer to the device's natural orientation.
+ui.custom	Custom…
+ui.dark	Dark
+ui.density.dpi	Density (dpi)
+ui.desktop.decoder	Desktop decoder
+ui.desktop.interface.mit	Desktop interface · MIT
+ui.desktop.shortcuts	Desktop shortcuts
+ui.destination.folder	Destination folder
+ui.details	Details
+ui.device.and.power	Device and power
+ui.device.camera	Device camera
+ui.device.density	Device density
+ui.device.detected.check.the.device.connection	{device} detected. Check the device connection.
+ui.device.display	Device display
+ui.device.ip.or.hostname	Device IP or hostname
+ui.device.name	Device name
+ui.device.output	Device output
+ui.device.resolution	Device resolution
+ui.device.resolution.16.mbps	Device resolution · 16 Mbps
+ui.devices	Devices
+ui.disable.mouse.hover	Disable mouse hover
+ui.disconnect	Disconnect
+ui.disconnecting	Disconnecting…
+ui.discovered.on.this.network	Discovered on this network
+ui.dismiss	Dismiss
+ui.display.density	Display density
+ui.display.dpi	display DPI
+ui.display.dpi.must.be.positive	Display DPI must be positive.
+ui.display.geometry	Display geometry
+ui.display.id	Display ID
+ui.display.id.2	Display {id}
+ui.enable.developer.options.if.needed.in.android.settings	Enable Developer options if needed. In Android Settings, open About phone and tap Build number seven times. Android may ask you to unlock your phone.
+ui.enable.forwarding.to.configure.the.source.codec.and	Enable forwarding to configure the source, codec, and playback.
+ui.enable.torch	Enable torch
+ui.enable.wi.fi.on.usb.device	Enable Wi-Fi on USB device
+ui.encoder.default	Encoder default
+ui.encoder.name	Encoder name
+ui.engine_error	The Android operation could not be completed. {error}
+ui.enter.6.digit.code	Enter 6-digit code
+ui.enter.a.camera.frame.rate.for.high.speed	Enter a camera frame rate for high-speed capture.
+ui.enter.a.new.recording.filename	Enter a new recording filename.
+ui.enter.a.pairing.port.from.1.to.65535	Enter a pairing port from 1 to 65535.
+ui.enter.a.port.from.1.to.65535	Enter a port from 1 to 65535.
+ui.enter.a.positive.crop.width.and.height.and	Enter a positive crop width and height and non-negative offsets.
+ui.enter.a.recording.destination	Enter a recording destination.
+ui.enter.a.recording.filename	Enter a recording filename.
+ui.enter.a.resolution.as.widthxheight.for.example.1080x1920	Enter a resolution as widthxheight, for example 1080x1920.
+ui.enter.a.valid.value.for.label	Enter a valid value for {label}.
+ui.enter.address	Enter address
+ui.enter.connection.port	Enter connection port
+ui.enter.the.address.as.shown.on.android.for	Enter the address as shown on Android, for example 192.0.2.10:12345. Put IPv6 addresses in brackets.
+ui.enter.the.connection.port.to.finish	Enter the connection port to finish.
+ui.enter.the.full.address.in.ip.address.pairing	Enter the full address in IP address & pairing port and the six digits in Pairing code. Select Pair device.
+ui.enter.the.ip.address.or.hostname.shown.on	Enter the IP address or hostname shown on Android.
+ui.enter.the.six.digit.pairing.code.shown.on	Enter the six-digit pairing code shown on Android.
+ui.exit.fullscreen	Exit fullscreen
+ui.expires.in.count.seconds	Expires in {count} seconds
+ui.fictional.values.for.illustration.only	Fictional values for illustration only.
+ui.filename	Filename
+ui.fill.window	Fill window
+ui.finalizing	Finalizing
+ui.finalizing.recording	Finalizing recording
+ui.find.ip.address.port.in.the.android.dialog	Find IP address & port in the Android dialog. The address and pairing port are shown together, separated by a colon.
+ui.find.the.six.digit.wi.fi.pairing.code	Find the six-digit Wi-Fi pairing code in the same dialog.
+ui.finish.connecting	Finish connecting
+ui.finish.wireless.setup	Finish wireless setup
+ui.fit.to.window	Fit to window
+ui.flex.resize.requires.device.control	Flex resize requires device control.
+ui.flip.and.rotate.180	Flip and rotate 180°
+ui.flip.and.rotate.270	Flip and rotate 270°
+ui.flip.and.rotate.90	Flip and rotate 90°
+ui.flip.horizontally	Flip horizontally
+ui.follow.device	Follow device
+ui.forget	Forget
+ui.forget.removes.the.saved.device.here.to.revoke	Forget removes the saved device here. To revoke access, forget this computer on Android.
+ui.forward.android.audio	Forward Android audio
+ui.forward.audio	Forward audio
+ui.frame.rate	Frame rate
+ui.frame.rate.2	frame rate
+ui.frames.per.second	Frames per second
+ui.front.camera	Front camera
+ui.fullscreen	Fullscreen
+ui.gamepad	Gamepad
+ui.generate.automatically.on.start	Generate automatically on start
+ui.generate.filename	Generate filename
+ui.height	Height
+ui.hide.controls	Hide controls
+ui.hide.details	Hide details
+ui.hide.pairing.guide	Hide pairing guide
+ui.hide.third.party.licenses	Hide third-party licenses
+ui.high.speed.capture	High-speed capture
+ui.high.speed.capture.needs.an.explicit.frame.rate	High-speed capture needs an explicit frame rate. Android checks torch support at launch.
+ui.higher.density.makes.android.text.and.controls.larger	Higher density makes Android text and controls larger.
+ui.home	Home
+ui.horizontal.window.position	horizontal window position
+ui.how.to.pair	How to pair?
+ui.if.android.does.not.offer.a.qr.scanner	If Android does not offer a QR scanner, switch to Manual pairing in Miravryn and use Android’s six-digit pairing code.
+ui.ignore	Ignore
+ui.include.the.pairing.port.after.the.colon	Include the pairing port after the colon.
+ui.invalid_host	Enter a valid IP address or hostname.
+ui.ip.address.or.hostname	IP address or hostname
+ui.ip.address.pairing.port	IP address & pairing port
+ui.ip.address.port	IP address & port
+ui.keep.android.active	Keep Android active
+ui.keep.playback.on.android	Keep playback on Android
+ui.keep.proportions	Keep proportions
+ui.keep.the.selected.theme.and.aurora.with.still	Keep the selected theme and aurora with still glass surfaces and simpler highlights.
+ui.keyboard	Keyboard
+ui.keys.in.one.row.act.together.alternative.rows	Keys in one row act together. Alternative rows can trigger the same shortcut.
+ui.landscape.1280.720	Landscape 1280 × 720
+ui.landscape.1920.1080	Landscape 1920 × 1080
+ui.launch.an.app	Launch an app
+ui.launch.app	Launch app
+ui.launch.target	Launch target
+ui.launching.an.app.requires.a.valid.package.and	Launching an app requires a valid package and display control.
+ui.left.alt.still.captures.or.releases.the.mouse	Left Alt still captures or releases the mouse. Choose which modifier activates viewer shortcuts.
+ui.level_value	{name} · {value}%
+ui.libraries	Libraries
+ui.license	License
+ui.licensed.under.gnu.general.public.license.v3.0	Licensed under GNU General Public License v3.0 ({license}).
+ui.light	Light
+ui.liquid.glass.dark	Liquid Glass Dark
+ui.liquid.glass.light	Liquid Glass Light
+ui.listen.to.the.device.s.audio.on.this	Listen to the device's audio on this computer.
+ui.listen.with.the.video.window.closed	Listen with the video window closed.
+ui.live.performance	Live performance
+ui.live.session	Live session
+ui.live.surface.input.is.unavailable	Live Surface input is unavailable.
+ui.live.surface.output.is.unavailable	Live Surface output is unavailable.
+ui.live.surface.stopped.unexpectedly.status	Live Surface stopped unexpectedly ({status}).
+ui.load.setup	Load setup
+ui.local.discovery.is.unavailable.use.manual.pairing	Local discovery is unavailable. Use Manual pairing.
+ui.local.discovery.is.unavailable.use.the.manual.address	Local discovery is unavailable. Use the manual address and port shown on Android.
+ui.local.wireless.discovery.is.unavailable	Local wireless discovery is unavailable.
+ui.lock.aspect.ratio	Lock aspect ratio
+ui.lock.at.0	Lock at 0°
+ui.lock.at.180	Lock at 180°
+ui.lock.at.270	Lock at 270°
+ui.lock.at.90	Lock at 90°
+ui.lock.at.start	Lock at start
+ui.lock.flipped.0	Lock flipped 0°
+ui.lock.flipped.180	Lock flipped 180°
+ui.lock.flipped.270	Lock flipped 270°
+ui.lock.flipped.90	Lock flipped 90°
+ui.looking.for.android.devices	Looking for Android devices…
+ui.lossless.flac.flac	Lossless FLAC (.flac)
+ui.magnification	Magnification (×)
+ui.manage.the.android.screen.and.synchronize.levels.while	Manage the Android screen and synchronize levels while a session is active.
+ui.manual.pairing	Manual pairing
+ui.match.sensor	Match sensor
+ui.match.the.device	Match the device
+ui.matroska.audio.mka	Matroska audio (.mka)
+ui.maximize	Maximize
+ui.maximum.dimension	maximum dimension
+ui.maximum.edge.px	Maximum edge (px)
+ui.media.libraries.lgpl.3.0.or.later	Media libraries · LGPL-3.0-or-later
+ui.microphone	Microphone
+ui.middle	Middle
+ui.minimize	Minimize
+ui.miravryn.includes.the.work.of.other.projects.their	Miravryn includes the work of other projects. Their licenses and copyright notices apply to their parts.
+ui.miravryn.is.retrieving.names.and.icons.from.android	Miravryn is retrieving names and icons from Android.
+ui.miravryn.live.session	Miravryn  ·  Live session
+ui.miravryn.protects.existing.recordings.disconnect.when.you.re	Miravryn protects existing recordings. Disconnect when you’re ready to finalize the file.
+ui.miravryn.saves.appearance.changes.immediately.and.session.preferences	Miravryn saves appearance changes immediately and session preferences on close.
+ui.mouse	Mouse
+ui.mouse.actions	Mouse actions
+ui.mouse.keyboard.and.gamepad	Mouse, keyboard and gamepad
+ui.mpeg.4.mp4	MPEG-4 (.mp4)
+ui.multiple.addresses.enter.the.address.shown.on.android	Multiple addresses. Enter the address shown on Android.
+ui.nearby.android.number	Nearby Android {number}
+ui.new.qr.code	New QR code
+ui.next	Next
+ui.no.accessible.cameras.were.reported.check.android.camera	No accessible cameras were reported. Check Android camera permissions and the privacy switch.
+ui.no.device.connected	No device connected
+ui.no.device.ready	No device ready
+ui.no.matching.apps	No matching apps
+ui.no.wireless.devices.are.visible.use.manual.setup	No wireless devices are visible. Use manual setup if this network blocks local discovery.
+ui.normal.click	Normal click
+ui.notifications	Notifications
+ui.off	Off
+ui.offline	Offline
+ui.open.an.android.app.directly.on.this.virtual	Open an Android app directly on this virtual display.
+ui.open.developer.options.in.settings.and.turn.on	Open Developer options in Settings and turn on Wireless debugging.
+ui.open.devices	Open Devices
+ui.open.full.notices	Open full notices
+ui.open.in.session	Open in session
+ui.open.licenses.folder	Open licenses folder
+ui.open.pair.device.with.pairing.code.in.wireless	Open Pair device with pairing code in Wireless debugging.
+ui.open.pair.device.with.qr.code.in.wireless	Open Pair device with QR code in Wireless debugging.
+ui.opens.on.the.selected.android.display	Opens on the selected Android display.
+ui.orientation.follows.the.handset.android.camera.permissions.and	Orientation follows the handset. Android camera permissions and privacy settings apply.
+ui.output.buffer	output buffer
+ui.overview	Overview
+ui.page.page.of.pages	Page {page} of {pages}
+ui.pair.device	Pair device
+ui.pair.from.your.android.phone	Pair from your Android phone
+ui.pair.using.a.six.digit.code	Pair using a six-digit code
+ui.pair.with.device	Pair with device
+ui.paired.finding.the.connection.port	Paired. Finding the connection port…
+ui.pairing.cancelled	Pairing cancelled
+ui.pairing.cancelled.2	Pairing cancelled.
+ui.pairing.code	Pairing code
+ui.pairing.guide	Pairing guide
+ui.picture.quality	Picture quality
+ui.play.on.this.computer	Play on this computer
+ui.playback.buffer.ms	Playback buffer (ms)
+ui.point.the.android.scanner.at.the.qr.code	Point the Android scanner at the QR code in Miravryn. Select New QR code if the invitation has expired.
+ui.portrait.1080.1920	Portrait 1080 × 1920
+ui.portrait.720.1280	Portrait 720 × 1280
+ui.position.and.size.are.automatic.unless.you.set	Position and size are automatic unless you set them under Advanced.
+ui.prefer.text.input	Prefer text input
+ui.preferences	Preferences
+ui.preferences.saved	Preferences saved.
+ui.preparing.recording	Preparing recording
+ui.prevent.desktop.sleep	Prevent desktop sleep
+ui.previous	Previous
+ui.primary_display	Primary display
+ui.qr.code.expired.generate.a.new.invitation	QR code expired. Generate a new invitation.
+ui.raw.pcm	Raw PCM
+ui.read.camera.capabilities	Read camera capabilities
+ui.read.device.capabilities	Read device capabilities
+ui.read.the.device.to.populate.available.sizes.and	Read the device to populate available sizes and frame rates.
+ui.reading.applications	Reading applications…
+ui.reading.cameras	Reading cameras…
+ui.reading.capabilities	Reading capabilities…
+ui.ready	Ready
+ui.ready.to.mirror	Ready to mirror
+ui.ready.to.record	Ready to record
+ui.rear.camera	Rear camera
+ui.recent.apps	Recent apps
+ui.recent.configuration.loaded	Recent configuration loaded.
+ui.recent.configurations	Recent configurations
+ui.recents	Recents
+ui.reconnection.restores.access.to.a.known.device.start	Reconnection restores access to a known device. Start a mirroring session when you’re ready.
+ui.record.the.next.session	Record the next session
+ui.recording	Recording
+ui.recording.begins.when.the.next.session.s.streams	Recording begins when the next session’s streams are ready.
+ui.recording.destination	Recording destination
+ui.recording.duration	Recording · {duration}
+ui.recording.error	Recording error
+ui.recording.format	Recording format
+ui.recording.off	Recording off
+ui.recording.off.for.this.session	Recording off for this session
+ui.recording.saved	Recording saved
+ui.recording.saved.to.path.detail	Recording saved to {path}{detail}
+ui.recording_folder_picker	Choose a recording folder
+ui.reduce.visual.effects	Reduce visual effects
+ui.refresh	Refresh
+ui.refresh.apps	Refresh apps
+ui.refresh.apps.to.read.the.selected.device	Refresh apps to read the selected device.
+ui.refresh.devices	Refresh devices
+ui.refresh.devices.on.launch	Refresh devices on launch
+ui.remembered.devices	Remembered devices
+ui.remove.row	Remove row
+ui.require.audio.when.starting	Require audio when starting
+ui.reset.session.setup	Reset session setup
+ui.reset.the.current.session.setup	Reset the current session setup?
+ui.resize.display.with.window	Resize display with window
+ui.resolution	Resolution
+ui.restore.down	Restore down
+ui.restore.the.last.session.setup	Restore the last session setup
+ui.right	Right
+ui.rotate.viewer	Rotate viewer
+ui.rust.crates.under.their.own.open.source.licenses	Rust crates under their own open-source licenses
+ui.save.preferences	Save preferences
+ui.saved.address	Saved address
+ui.saved.to.path	Saved to {path}
+ui.scan.qr.code	Scan QR code
+ui.scan.with.pair.device.with.qr.code.in	Scan with Pair device with QR code in Android’s Wireless debugging settings.
+ui.screen.off	Screen off
+ui.screen.timeout	screen timeout
+ui.screen.timeout.seconds	Screen timeout (seconds)
+ui.sdk.sends.android.input.events.uhid.emulates.a	SDK sends Android input events. UHID emulates a connected device. AOA uses compatible USB access.
+ui.search.by.app.name.or.package	Search by app name or package
+ui.search.for.a.different.name.or.package	Search for a different name or package.
+ui.selected.app	Selected · {app}
+ui.send.raw.key.events	Send raw key events
+ui.session.ended.before.a.recording.was.saved	Session ended before a recording was saved.
+ui.session.ended.detail	Session ended{detail}
+ui.session.options.reset.to.balanced.defaults	Session options reset to Balanced defaults.
+ui.session.preset	Session preset
+ui.session.setup	Session setup
+ui.session_error	The session could not be completed. {error}
+ui.set.a.resolution.or.an.aspect.ratio.automatic	Set a resolution or an aspect ratio. Automatic capture uses Android’s available modes.
+ui.set.name	Set {name}
+ui.settings	Settings
+ui.shortcut.modifiers	Shortcut modifiers
+ui.show.controls	Show controls
+ui.show.or.hide.live.controls	Show or hide live controls
+ui.show.touches	Show touches
+ui.side.1	Side 1
+ui.side.2	Side 2
+ui.square.1.1	Square 1:1
+ui.start.audio.only	Start audio only
+ui.start.camera	Start camera
+ui.start.fullscreen	Start fullscreen
+ui.start.session	Start mirroring
+ui.start.virtual.display	Start virtual display
+ui.starting.session	Starting session…
+ui.startup.and.preferences	Startup and preferences
+ui.stay.awake	Stay awake
+ui.suppress.key.repeats	Suppress key repeats
+ui.switch.device	Switch device
+ui.sync.brightness	Sync brightness
+ui.sync.clipboard	Sync clipboard
+ui.sync.volume	Sync volume
+ui.system	System
+ui.system.follows.the.desktop.s.light.or.dark	System follows the desktop’s light or dark setting.
+ui.that.control.is.unavailable.for.the.current.session	That control is unavailable for the current session.
+ui.the.android.connection.was.not.authorized.check.wireless	The Android connection was not authorized. Check Wireless debugging or pair again.
+ui.the.operation.ended.unexpectedly	The operation ended unexpectedly.
+ui.third.party.licenses	Third-party licenses
+ui.this.camera.reported.no.high.speed.sizes.android	This camera reported no high-speed sizes. Android checks torch support at launch.
+ui.this.selection.was.not.reported.by.android.choose	This selection was not reported by Android. Choose another lens or an available camera ID.
+ui.this.source.depends.on.android.permissions.and.device	This source depends on Android permissions and device support.
+ui.to.launch.here.choose.the.active.display.or	To launch here, choose the active display or end the current session.
+ui.turn.screen.off.on.close	Turn screen off on close
+ui.turn.screen.off.on.start	Turn screen off on start
+ui.unavailable	Unavailable
+ui.uncapped	Uncapped
+ui.unlock.android.enable.usb.debugging.in.developer.options	Unlock Android, enable USB debugging in Developer options, and approve the authorization prompt on your phone.
+ui.unprocessed.microphone	Unprocessed microphone
+ui.use.a.camera.resolution.or.an.aspect.ratio	Use a camera resolution or an aspect ratio.
+ui.use.a.usb.cable.or.connect.over.your	Use a USB cable or connect over your local network.
+ui.use.an.android.device.already.listening.for.classic	Use an Android device already listening for classic ADB, or enable Wi-Fi on your authorized USB device.
+ui.use.the.ip.address.and.connection.port.from	Use the IP address and connection port from the main Wireless debugging screen. The pairing-code dialog shows a different port.
+ui.use.the.selected.lens	Use the selected lens
+ui.uses.the.resolution.and.scaling.set.in.virtual	Uses the resolution and scaling set in Virtual display.
+ui.version.version	Version {version}
+ui.vertical.window.position	vertical window position
+ui.video.audio.input.and.recording.options.will.return	Video, audio, input and recording options will return to their defaults.
+ui.video.bitrate.mbps	Video bitrate (Mbps)
+ui.video.buffer	video buffer
+ui.video.buffer.ms	Video buffer (ms)
+ui.video.codec	Video codec
+ui.video.display	Video & display
+ui.videos.folder	Videos folder
+ui.view.license	View license
+ui.viewer.orientation	Viewer orientation
+ui.viewer.window	Viewer window
+ui.virtual.display	Virtual display
+ui.voice.communication.microphone	Voice communication microphone
+ui.voice.recognition.microphone	Voice recognition microphone
+ui.volume	Volume
+ui.wait.for.miravryn.to.pair.and.connect.your	Wait for Miravryn to pair and connect. Your phone will appear as Ready when it can start mirroring.
+ui.wait.for.ready.in.miravryn.if.prompted.for	Wait for Ready in Miravryn. If prompted for connection details, open Android’s main Wireless debugging screen and use the address and port shown there.
+ui.waiting.for.a.pairing.code	Waiting for a pairing code
+ui.waiting.for.android.to.scan	Waiting for Android to scan
+ui.wake	Wake
+ui.wake.on.connection	Wake on connection
+ui.wav.audio.wav	WAV audio (.wav)
+ui.wi.fi.adb	Wi-Fi ADB
+ui.wi.fi.pairing.code	Wi-Fi pairing code
+ui.width	Width
+ui.width.height.px	Width × height (px)
+ui.window.height	window height
+ui.window.height.px	Window height (px)
+ui.window.resizing	Window resizing
+ui.window.title	Window title
+ui.window.width	window width
+ui.window.width.px	Window width (px)
+ui.window.x	Window X
+ui.window.y	Window Y
+ui.wireless.debugging	Wireless debugging
+ui.wireless.device.disconnected	Wireless device disconnected.
+ui.wireless.pairing	Wireless pairing
+ui.with.shift.held	With Shift held
+ui.working.with.android	Working with Android…
+ui.workspace	Workspace
+ui.you.can.prepare.the.next.session.below	You can prepare the next session below.
+ui.your.session.configurations.will.appear.here	Your session configurations will appear here.
+ui.your.system.configuration.directory.is.unavailable	Your system configuration directory is unavailable.
+ui.your.video.settings	Your video settings
+ui.zoom.zoom	Zoom {zoom}×

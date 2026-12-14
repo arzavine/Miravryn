@@ -7,6 +7,8 @@ pub mod fallback;
 pub mod parser;
 pub mod sync;
 pub mod tunnel;
+#[cfg(feature = "wireless-discovery")]
+pub mod wireless;
 
 pub use client::{AdbClient, AdbClientConfig};
 pub use error::AdbError;

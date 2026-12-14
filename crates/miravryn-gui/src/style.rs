@@ -26,6 +26,17 @@ pub const BOLD: Font = Font {
     ..REGULAR
 };
 
+pub fn ui_font(font: Font) -> Font {
+    if cfg!(windows) && miravryn_i18n::locale() == miravryn_i18n::Locale::Chinese {
+        Font {
+            family: Family::Name("Microsoft YaHei UI"),
+            ..font
+        }
+    } else {
+        font
+    }
+}
+
 #[derive(Debug, Clone, Copy)]
 pub struct Colors {
     pub glass: bool,
@@ -250,11 +261,15 @@ pub fn scroll_style(c: Colors, theme: &Theme, status: scrollable::Status) -> scr
 }
 
 pub fn typeface<'a>(value: impl text::IntoFragment<'a>, size: u32, color: Color) -> text::Text<'a> {
-    text(value).size(size).color(color)
+    text(value)
+        .size(size)
+        .color(color)
+        .shaping(text::Shaping::Advanced)
+        .font(ui_font(REGULAR))
 }
 
 pub fn strong<'a>(value: impl text::IntoFragment<'a>, size: u32, color: Color) -> text::Text<'a> {
-    typeface(value, size, color).font(SEMIBOLD)
+    typeface(value, size, color).font(ui_font(SEMIBOLD))
 }
 
 pub fn panel(background: Color, line: Color, radius: f32) -> container::Style {
@@ -412,6 +427,7 @@ pub fn input<'a>(
     colors: Colors,
 ) -> text_input::TextInput<'a, Message> {
     text_input(placeholder, value)
+        .font(ui_font(REGULAR))
         .padding([9, 12])
         .size(14)
         .style(move |_, state| {
@@ -475,6 +491,8 @@ pub fn switch<'a>(
 ) -> toggler::Toggler<'a, Message> {
     toggler(checked)
         .label(label)
+        .font(ui_font(REGULAR))
+        .text_shaping(text::Shaping::Advanced)
         .on_toggle_maybe(enabled.then_some(callback))
         .size(17)
         .text_size(14)

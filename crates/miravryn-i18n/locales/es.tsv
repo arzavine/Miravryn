@@ -1,0 +1,553 @@
+adb.cancelled	Emparejamiento cancelado.
+adb.denied	Falló el emparejamiento de Android. Deja abierta la pantalla de emparejamiento y prueba con otro código.
+adb.finish	No se pudo completar el emparejamiento ADB.
+adb.launch	No se pudo iniciar ADB ({error}).
+adb.missing	No se encontró ADB. Usa el entorno incluido o indica la ruta del ejecutable en la variable ADB.
+adb.output	No se pudo leer el resultado del emparejamiento ADB.
+adb.stdin	ADB se inició, pero no pudo recibir el código de emparejamiento.
+adb.timeout	Se agotó el tiempo de emparejamiento. Genera otro código QR o código de emparejamiento en Android.
+adb.unconfirmed	Android no confirmó el emparejamiento. Prueba con otro código.
+camera.front	Frontal
+camera.front_with_details	Frontal · {modes}
+camera.rear	Trasera
+camera.rear_with_details	Trasera · {modes}
+format.audio_mp4	Audio MPEG-4 (.m4a)
+language.description	Elige el idioma de la interfaz. Los cambios se aplican de inmediato.
+language.system	Predeterminado del sistema
+language.title	Idioma
+preset.balanced	Equilibrado
+preset.custom	Personalizado
+preset.performance	Rendimiento
+preset.quality	Calidad
+session.frame	{count} fotograma
+time.second	Caduca en {count} segundo
+transfer.cancelled	Cancelado
+transfer.cancelled_detail	Transferencia cancelada
+transfer.error	No se pudo completar la transferencia. {error}
+transfer.eta_hours	Quedan {hours} h {minutes} min
+transfer.eta_minutes	Quedan {minutes} min {seconds} s
+transfer.eta_seconds	Quedan {seconds} s
+transfer.eta_short	Queda menos de 1 s
+transfer.failed	Error
+transfer.installed	Instalado
+transfer.installed_file	Se instaló {file}
+transfer.installing	Instalando
+transfer.installing_size	Instalando APK en el dispositivo · {size}
+transfer.more	+{count} en cola
+transfer.pinned	Fijado al pasar el puntero
+transfer.queued	En cola
+transfer.saved	Guardado en {path}
+transfer.sent	Enviado
+transfer.stopped	Se detuvo en {done} / {total}
+transfer.title	Transferencias
+transfer.title_active	Transferencias ({count} activas)
+transfer.title_active_one	Transferencias ({count} activa)
+transfer.title_single	Transferencia de archivos
+transfer.waiting	En espera · {size}
+transfer.window_title	Transferencias de Miravryn
+ui.1080.px.max	Máximo 1080 px
+ui.1080.px.max.60.fps.8.mbps	Máx. 1080 px · 60 fps · 8 Mbps
+ui.1440.px.max	Máximo 1440 px
+ui.16.9.wide	Panorámica 16:9
+ui.2160.px.max	Máximo 2160 px
+ui.4.3.classic	Clásica 4:3
+ui.720.px.max	Máximo 720 px
+ui.720.px.max.30.fps.3.mbps	Máx. 720 px · 30 fps · 3 Mbps
+ui.a.native.android.mirroring.and.control.application	Aplicación nativa para duplicar y controlar dispositivos Android.
+ui.aac.audio.aac	Audio AAC (.aac)
+ui.about	Acerca de
+ui.actual.pixels	Píxeles reales
+ui.adapted.source.code.protocol.reference.genymobile.and.romain	Código adaptado y referencia de protocolo · Genymobile y Romain Vimont · Apache-2.0
+ui.adb.still.reports.this.device.as.connected	ADB sigue indicando que el dispositivo está conectado.
+ui.add.alternative	Añadir alternativa
+ui.address.on.main.screen	Dirección de la pantalla principal
+ui.address.shown.by.android	Dirección que muestra Android
+ui.advanced.audio.settings	Ajustes avanzados de audio
+ui.advanced.camera.selection	Selección avanzada de cámara
+ui.advanced.input.and.shortcuts	Entrada y atajos avanzados
+ui.advanced.orientation	Orientación avanzada
+ui.advanced.video.settings	Ajustes avanzados de video
+ui.already.paired	¿Ya está emparejado?
+ui.always.on.top	Siempre visible
+ui.android.authorization.is.required.again.pair.the.device	Android necesita autorización de nuevo. Vuelve a emparejar el dispositivo.
+ui.android.click	Clic de Android
+ui.android.connection.is.unavailable	La conexión de Android no está disponible.
+ui.android.connection.ready	Conexión de Android lista.
+ui.android.debug.bridge.apache.2.0.with.libusb	Android Debug Bridge · Apache-2.0, con libusb bajo LGPL-2.1
+ui.android.default	Valor predeterminado de Android
+ui.android.device	Dispositivo Android
+ui.android.device.ready	Dispositivo Android listo
+ui.android.dialog.example	Ejemplo del cuadro de Android
+ui.android.did.not.return.a.complete.app.catalog	Android no devolvió el catálogo completo de aplicaciones. Comprueba el archivo del servidor de Miravryn y vuelve a intentarlo.
+ui.android.encoder	Codificador de Android
+ui.android.file.drop.folder	Carpeta de destino en Android
+ui.android.found.pairing.securely	Dispositivo Android detectado. Emparejando de forma segura…
+ui.android.is.awaiting.authorization.approve.debugging.on.the	Android está esperando autorización. Aprueba la depuración en el teléfono.
+ui.android.is.not.ready.check.the.connection.port	Android no está listo. Revisa el puerto de conexión y Depuración inalámbrica.
+ui.android.keeps.the.chosen.resolution.as.you.adjust	Android conserva la resolución elegida cuando cambias el tamaño de la ventana.
+ui.android.resizes.its.virtual.display.as.you.adjust	Android ajusta el tamaño de la pantalla virtual cuando cambias el tamaño de la ventana.
+ui.android.returned.an.unreadable.app.entry.error	Android devolvió un registro de aplicación ilegible. {error}
+ui.aoa.over.usb	AOA por USB
+ui.app.catalog.unavailable	Catálogo de aplicaciones no disponible
+ui.app.playback	Reproducción de aplicaciones
+ui.appearance	Apariencia
+ui.applications	Aplicaciones
+ui.arm.the.next.session.to.save.its.streams	Activa la grabación para guardar las transmisiones de la próxima sesión en un archivo.
+ui.aspect.ratio	Relación de aspecto
+ui.audio	Audio
+ui.audio.bitrate.kbps	Tasa de bits de audio (kbps)
+ui.audio.buffer	búfer de audio
+ui.audio.buffer.ms	Búfer de audio (ms)
+ui.audio.codec	Códec de audio
+ui.audio.only	Solo audio
+ui.audio.received	audio recibido
+ui.audio.source	Fuente de audio
+ui.authorize.on.android	Autorizar en Android
+ui.authorized.and.ready.to.mirror	Autorizado y listo para duplicar
+ui.authorized.wireless.devices.you.connect.here.will.be	Se guardarán los dispositivos inalámbricos autorizados que conectes desde aquí.
+ui.automatic	Automático
+ui.automatically.reconnect.to.the.last.wireless.device	Reconectar automáticamente al último dispositivo inalámbrico
+ui.available	Disponible
+ui.back	Atrás
+ui.back.to.pairing	Volver al emparejamiento
+ui.borderless	Sin bordes
+ui.brightness	Brillo
+ui.call.audio	Audio de llamada
+ui.call.microphone	Micrófono de llamada
+ui.call.speaker	Altavoz de llamada
+ui.camera	Cámara
+ui.camera.default	Valor predeterminado de la cámara
+ui.camera.frame.rate	velocidad de fotogramas de la cámara
+ui.camera.frame.rate.must.be.positive	La velocidad de fotogramas de la cámara debe ser mayor que cero.
+ui.camera.id.override	Especificar ID de cámara
+ui.camera.microphone	Micrófono de la cámara
+ui.camera.selection	Selección de cámara
+ui.cancel	Cancelar
+ui.cancel.pairing	Cancelar emparejamiento
+ui.capture.device.wide.output.choose.app.playback.to	Captura el audio de todo el dispositivo. Si es compatible, elige Reproducción de aplicaciones para seguir oyéndolo también en Android.
+ui.capture.display	Pantalla de captura
+ui.capture.format	Formato de captura
+ui.capture.or.release.the.mouse.in.live.surface	Capturar o liberar el ratón en el visor
+ui.capture.orientation	Orientación de captura
+ui.capture.supported.android.apps.turn.on.keep.playback	Captura el audio de las aplicaciones Android compatibles. Activa Mantener la reproducción en Android para escucharlo también en el teléfono.
+ui.capture.the.phone.s.microphone.using.the.chosen	Captura el micrófono del teléfono con el modo de Android elegido.
+ui.centered	Centrada
+ui.change.the.live.surface.shortcut.modifiers.in.controls	Cambia en Controles los modificadores de los atajos del visor.
+ui.checking.android.authorization	Comprobando la autorización de Android…
+ui.choose.a.supported.recording.format	Elige un formato de grabación compatible.
+ui.choose.a.video.codec	Elige un códec de video.
+ui.choose.an.application	Elegir una aplicación
+ui.choose.an.audio.codec	Elige un códec de audio.
+ui.choose.an.existing.recording.folder	Elige una carpeta de grabación que ya exista.
+ui.choose.an.option	Elige una opción
+ui.choose.folder	Elegir carpeta
+ui.choose.the.capture.size.and.frame.rate.for	Elige el tamaño de captura y la velocidad de fotogramas de esta sesión.
+ui.choosing.folder	Seleccionando carpeta…
+ui.classic.wi.fi.adb	ADB por Wi-Fi clásico
+ui.clear.crop.in.video.display.before.using.flex	Quita el recorte en Video y pantalla antes de ajustar la pantalla al tamaño de la ventana.
+ui.close	Cerrar
+ui.connect	Conectar
+ui.connect.a.phone.you.ve.already.paired	Conecta un teléfono que ya hayas emparejado.
+ui.connect.an.android.device	Conecta un dispositivo Android
+ui.connect.an.authorized.device.to.browse.installed.applications	Conecta un dispositivo autorizado para ver las aplicaciones instaladas.
+ui.connect.the.phone.and.computer.to.the.same	Conecta el teléfono y el equipo a la misma red local, por ejemplo, a la misma red Wi-Fi.
+ui.connect.with.a.usb.cable	Conecta con un cable USB
+ui.connect.your.phone	Conecta el teléfono
+ui.connected.devices	Dispositivos conectados
+ui.connected.devices.will.appear.here.after.android.authorizes	Los dispositivos aparecerán aquí cuando Android autorice la conexión.
+ui.connected.via.transport	Conexión por {transport}
+ui.connection.cancelled	Conexión cancelada.
+ui.connection.port	Puerto de conexión
+ui.control.android	Controlar Android
+ui.controls	Controles
+ui.copy.both.values.from.android.s.pair.device	Abre en Android «Emparejar dispositivo con código». Copia la dirección y el código, y deja el cuadro abierto.
+ui.copyright.2026.miravryn.contributors.this.program.comes.without	Copyright © 2026 Miravryn Contributors. Este programa se proporciona sin garantía alguna.
+ui.could.not.encode.the.android.qr.code	No se pudo generar el código QR de Android.
+ui.could.not.generate.a.secure.pairing.invitation	No se pudo crear una invitación de emparejamiento segura.
+ui.could.not.load.preferences.using.defaults.error	No se pudieron cargar las preferencias. Se usan los valores predeterminados. {error}
+ui.could.not.open.path.error	No se pudo abrir {path}. {error}
+ui.could.not.open.the.system.picker.enter.a	No se pudo abrir el selector del sistema. Introduce la ruta de la carpeta. {error}
+ui.could.not.open.the.system.picker.enter.a.2	No se pudo abrir el selector del sistema. Introduce la ruta de la carpeta.
+ui.could.not.reach.the.android.debugging.endpoint	No se pudo acceder a la dirección de depuración de Android.
+ui.could.not.reach.the.live.surface.error	No se pudo comunicar con el visor. {error}
+ui.could.not.save.preferences.error	No se pudieron guardar las preferencias. {error}
+ui.could.not.verify.the.android.device.s.identity	No se pudo verificar la identidad del dispositivo Android. Comprueba la dirección y el puerto en la pantalla principal de Depuración inalámbrica.
+ui.count.app	{count} aplicación
+ui.count.apps	{count} aplicaciones
+ui.count.frames	{count} fotogramas
+ui.create.a.second.android.display.for.a.separate	Crea una segunda pantalla de Android como espacio de trabajo independiente.
+ui.create.a.temporary.pairing.invitation	Crea una invitación temporal de emparejamiento.
+ui.crop.coordinates.refer.to.the.device.s.natural	Las coordenadas de recorte se refieren a la orientación natural del dispositivo.
+ui.custom	Personalizar…
+ui.dark	Oscuro
+ui.density.dpi	Densidad (dpi)
+ui.desktop.decoder	Decodificador del equipo
+ui.desktop.interface.mit	Interfaz de escritorio · MIT
+ui.desktop.shortcuts	Atajos de escritorio
+ui.destination.folder	Carpeta de destino
+ui.details	Detalles
+ui.device.and.power	Dispositivo y energía
+ui.device.camera	Cámara del dispositivo
+ui.device.density	Densidad del dispositivo
+ui.device.detected.check.the.device.connection	Se detectó {device}. Comprueba la conexión.
+ui.device.display	Pantalla del dispositivo
+ui.device.ip.or.hostname	Dirección IP o nombre de host del dispositivo
+ui.device.name	Nombre del dispositivo
+ui.device.output	Salida del dispositivo
+ui.device.resolution	Resolución del dispositivo
+ui.device.resolution.16.mbps	Resolución del dispositivo · 16 Mbps
+ui.devices	Dispositivos
+ui.disable.mouse.hover	Desactivar el puntero al pasar
+ui.disconnect	Desconectar
+ui.disconnecting	Desconectando…
+ui.discovered.on.this.network	Dispositivos detectados en esta red
+ui.dismiss	Cerrar aviso
+ui.display.density	Densidad de pantalla
+ui.display.dpi	DPI de pantalla
+ui.display.dpi.must.be.positive	Los DPI de pantalla deben ser mayores que cero.
+ui.display.geometry	Tamaño y densidad de pantalla
+ui.display.id	ID de pantalla
+ui.display.id.2	Pantalla {id}
+ui.enable.developer.options.if.needed.in.android.settings	Si aún no activaste las opciones para desarrolladores, abre Acerca del teléfono en los ajustes de Android y toca Número de compilación siete veces. Es posible que Android te pida desbloquear el teléfono.
+ui.enable.forwarding.to.configure.the.source.codec.and	Activa la transmisión para configurar la fuente, el códec y la reproducción.
+ui.enable.torch	Activar linterna
+ui.enable.wi.fi.on.usb.device	Activar Wi-Fi en el dispositivo USB
+ui.encoder.default	Valor predeterminado del codificador
+ui.encoder.name	Nombre del codificador
+ui.engine_error	No se pudo completar la operación en Android. {error}
+ui.enter.6.digit.code	Código de 6 dígitos
+ui.enter.a.camera.frame.rate.for.high.speed	Introduce una velocidad de fotogramas para la captura de alta velocidad.
+ui.enter.a.new.recording.filename	Introduce un nombre de archivo nuevo para la grabación.
+ui.enter.a.pairing.port.from.1.to.65535	Introduce un puerto de emparejamiento del 1 al 65535.
+ui.enter.a.port.from.1.to.65535	Introduce un puerto del 1 al 65535.
+ui.enter.a.positive.crop.width.and.height.and	Introduce un ancho y un alto positivos, y desplazamientos iguales o mayores que cero.
+ui.enter.a.recording.destination	Introduce un destino para la grabación.
+ui.enter.a.recording.filename	Introduce un nombre de archivo para la grabación.
+ui.enter.a.resolution.as.widthxheight.for.example.1080x1920	Introduce la resolución como anchoxalto, por ejemplo 1080x1920.
+ui.enter.a.valid.value.for.label	Introduce un valor válido para {label}.
+ui.enter.address	Introducir dirección
+ui.enter.connection.port	Introduce el puerto
+ui.enter.the.address.as.shown.on.android.for	Introduce la dirección tal como la muestra Android, por ejemplo 192.0.2.10:12345. Escribe las direcciones IPv6 entre corchetes.
+ui.enter.the.connection.port.to.finish	Introduce el puerto de conexión para continuar.
+ui.enter.the.full.address.in.ip.address.pairing	Escribe la dirección completa en Dirección IP y puerto de emparejamiento y los seis dígitos en Código de emparejamiento. Elige Emparejar dispositivo.
+ui.enter.the.ip.address.or.hostname.shown.on	Introduce la dirección IP o el nombre de host que muestra Android.
+ui.enter.the.six.digit.pairing.code.shown.on	Introduce el código de emparejamiento de seis dígitos que muestra Android.
+ui.exit.fullscreen	Salir de pantalla completa
+ui.expires.in.count.seconds	Caduca en {count} segundos
+ui.fictional.values.for.illustration.only	Datos ficticios de ejemplo.
+ui.filename	Nombre de archivo
+ui.fill.window	Rellenar ventana
+ui.finalizing	Finalizando…
+ui.finalizing.recording	Finalizando grabación
+ui.find.ip.address.port.in.the.android.dialog	Busca Dirección IP y puerto en el cuadro de Android. La dirección y el puerto de emparejamiento aparecen juntos, separados por dos puntos.
+ui.find.the.six.digit.wi.fi.pairing.code	Busca en el mismo cuadro el código de emparejamiento Wi-Fi de seis dígitos.
+ui.finish.connecting	Completar la conexión
+ui.finish.wireless.setup	Completar la configuración inalámbrica
+ui.fit.to.window	Ajustar a la ventana
+ui.flex.resize.requires.device.control	Ajustar el tamaño de la pantalla requiere control del dispositivo.
+ui.flip.and.rotate.180	Voltear y girar 180°
+ui.flip.and.rotate.270	Voltear y girar 270°
+ui.flip.and.rotate.90	Voltear y girar 90°
+ui.flip.horizontally	Voltear horizontalmente
+ui.follow.device	Seguir el dispositivo
+ui.forget	Olvidar
+ui.forget.removes.the.saved.device.here.to.revoke	Olvidar quita el dispositivo de esta lista. Para revocar la autorización, olvida este equipo en Android.
+ui.forward.android.audio	Transmitir audio de Android
+ui.forward.audio	Transmitir audio
+ui.frame.rate	Velocidad de fotogramas
+ui.frame.rate.2	velocidad de fotogramas
+ui.frames.per.second	Fotogramas por segundo
+ui.front.camera	Cámara frontal
+ui.fullscreen	Pantalla completa
+ui.gamepad	Mando
+ui.generate.automatically.on.start	Generar automáticamente al iniciar
+ui.generate.filename	Generar nombre de archivo
+ui.height	Alto
+ui.hide.controls	Ocultar controles
+ui.hide.details	Ocultar detalles
+ui.hide.pairing.guide	Ocultar guía
+ui.hide.third.party.licenses	Ocultar licencias de terceros
+ui.high.speed.capture	Captura de alta velocidad
+ui.high.speed.capture.needs.an.explicit.frame.rate	La captura de alta velocidad necesita una velocidad de fotogramas explícita. Android comprueba la compatibilidad de la linterna al iniciar.
+ui.higher.density.makes.android.text.and.controls.larger	Una densidad más alta amplía el texto y los controles de Android.
+ui.home	Inicio
+ui.horizontal.window.position	posición horizontal de la ventana
+ui.how.to.pair	¿Cómo emparejar?
+ui.if.android.does.not.offer.a.qr.scanner	Si Android no ofrece la opción de escanear un código QR, cambia a Emparejamiento manual en Miravryn y usa el código de seis dígitos de Android.
+ui.ignore	Ignorar
+ui.include.the.pairing.port.after.the.colon	Incluye el puerto de emparejamiento después de los dos puntos.
+ui.invalid_host	Introduce una dirección IP o un nombre de host válido.
+ui.ip.address.or.hostname	Dirección IP o nombre de host
+ui.ip.address.pairing.port	Dirección IP y puerto de emparejamiento
+ui.ip.address.port	Dirección IP y puerto
+ui.keep.android.active	Mantener Android activo
+ui.keep.playback.on.android	Mantener la reproducción en Android
+ui.keep.proportions	Mantener las proporciones
+ui.keep.the.selected.theme.and.aurora.with.still	Conserva el tema y la aurora, con superficies de vidrio estáticas y reflejos más sencillos.
+ui.keyboard	Teclado
+ui.keys.in.one.row.act.together.alternative.rows	Las teclas de una fila se pulsan juntas. Las filas alternativas pueden activar el mismo atajo.
+ui.landscape.1280.720	Horizontal 1280 × 720
+ui.landscape.1920.1080	Horizontal 1920 × 1080
+ui.launch.an.app	Abrir aplicación
+ui.launch.app	Abrir aplicación
+ui.launch.target	Destino de inicio
+ui.launching.an.app.requires.a.valid.package.and	Para abrir una aplicación se necesita un paquete válido y control de pantalla.
+ui.left.alt.still.captures.or.releases.the.mouse	Alt izquierdo sigue capturando o liberando el ratón. Elige el modificador que activa los atajos del visor.
+ui.level_value	{name} · {value} %
+ui.libraries	Bibliotecas
+ui.license	Licencia
+ui.licensed.under.gnu.general.public.license.v3.0	Con licencia GNU General Public License v3.0 ({license}).
+ui.light	Claro
+ui.liquid.glass.dark	Liquid Glass oscuro
+ui.liquid.glass.light	Liquid Glass claro
+ui.listen.to.the.device.s.audio.on.this	Escucha el audio del dispositivo en este equipo.
+ui.listen.with.the.video.window.closed	Escucha el audio sin abrir la ventana de video.
+ui.live.performance	Actuación en directo
+ui.live.session	Sesión activa
+ui.live.surface.input.is.unavailable	La entrada del visor no está disponible.
+ui.live.surface.output.is.unavailable	La salida del visor no está disponible.
+ui.live.surface.stopped.unexpectedly.status	El visor se detuvo de forma inesperada ({status}).
+ui.load.setup	Cargar configuración
+ui.local.discovery.is.unavailable.use.manual.pairing	La detección local no está disponible. Usa el emparejamiento manual.
+ui.local.discovery.is.unavailable.use.the.manual.address	La detección local no está disponible. Introduce la dirección y el puerto que muestra Android.
+ui.local.wireless.discovery.is.unavailable	La detección de dispositivos inalámbricos en la red local no está disponible.
+ui.lock.aspect.ratio	Bloquear relación de aspecto
+ui.lock.at.0	Bloquear a 0°
+ui.lock.at.180	Bloquear a 180°
+ui.lock.at.270	Bloquear a 270°
+ui.lock.at.90	Bloquear a 90°
+ui.lock.at.start	Bloquear al inicio
+ui.lock.flipped.0	Bloquear volteado a 0°
+ui.lock.flipped.180	Bloquear volteado a 180°
+ui.lock.flipped.270	Bloquear volteado a 270°
+ui.lock.flipped.90	Bloquear volteado a 90°
+ui.looking.for.android.devices	Buscando dispositivos Android…
+ui.lossless.flac.flac	FLAC sin pérdida (.flac)
+ui.magnification	Aumento (×)
+ui.manage.the.android.screen.and.synchronize.levels.while	Gestiona la pantalla de Android y sincroniza los niveles durante la sesión.
+ui.manual.pairing	Emparejamiento manual
+ui.match.sensor	Igualar al sensor
+ui.match.the.device	Igualar al dispositivo
+ui.matroska.audio.mka	Audio Matroska (.mka)
+ui.maximize	Maximizar
+ui.maximum.dimension	dimensión máxima
+ui.maximum.edge.px	Lado mayor (px)
+ui.media.libraries.lgpl.3.0.or.later	Bibliotecas multimedia · LGPL-3.0-or-later
+ui.microphone	Micrófono
+ui.middle	Central
+ui.minimize	Minimizar
+ui.miravryn.includes.the.work.of.other.projects.their	Miravryn incorpora trabajo de otros proyectos. Sus licencias y avisos se aplican a los componentes correspondientes.
+ui.miravryn.is.retrieving.names.and.icons.from.android	Miravryn está obteniendo los nombres e iconos de Android.
+ui.miravryn.live.session	Miravryn · Sesión activa
+ui.miravryn.protects.existing.recordings.disconnect.when.you.re	Miravryn protege las grabaciones existentes. Desconecta cuando quieras finalizar el archivo.
+ui.miravryn.saves.appearance.changes.immediately.and.session.preferences	Miravryn guarda los cambios de apariencia de inmediato y la configuración de sesión al cerrar.
+ui.mouse	Ratón
+ui.mouse.actions	Acciones del ratón
+ui.mouse.keyboard.and.gamepad	Ratón, teclado y mando
+ui.mpeg.4.mp4	MPEG-4 (.mp4)
+ui.multiple.addresses.enter.the.address.shown.on.android	Hay varias direcciones. Introduce la que muestra Android.
+ui.nearby.android.number	Dispositivo Android cercano {number}
+ui.new.qr.code	Nuevo código QR
+ui.next	Siguiente
+ui.no.accessible.cameras.were.reported.check.android.camera	No se detectaron cámaras accesibles. Revisa los permisos de cámara y el interruptor de privacidad de Android.
+ui.no.device.connected	Ningún dispositivo conectado
+ui.no.device.ready	Ningún dispositivo listo
+ui.no.matching.apps	No hay aplicaciones que coincidan
+ui.no.wireless.devices.are.visible.use.manual.setup	No se detectan dispositivos inalámbricos. Usa la configuración manual si la red bloquea la detección local.
+ui.normal.click	Clic normal
+ui.notifications	Notificaciones
+ui.off	Desactivado
+ui.offline	Sin conexión
+ui.open.an.android.app.directly.on.this.virtual	Abre una aplicación de Android directamente en esta pantalla virtual.
+ui.open.developer.options.in.settings.and.turn.on	Abre Opciones para desarrolladores en los ajustes y activa Depuración inalámbrica.
+ui.open.devices	Ir a Dispositivos
+ui.open.full.notices	Abrir avisos completos
+ui.open.in.session	Abrir en la sesión
+ui.open.licenses.folder	Abrir carpeta de licencias
+ui.open.pair.device.with.pairing.code.in.wireless	Abre Emparejar dispositivo con código en Depuración inalámbrica.
+ui.open.pair.device.with.qr.code.in.wireless	Abre Emparejar dispositivo con código QR en Depuración inalámbrica.
+ui.opens.on.the.selected.android.display	Se abre en la pantalla de Android elegida.
+ui.orientation.follows.the.handset.android.camera.permissions.and	La orientación sigue la del teléfono. Se aplican los permisos de cámara y los ajustes de privacidad de Android.
+ui.output.buffer	búfer de salida
+ui.overview	Vista general
+ui.page.page.of.pages	Página {page} de {pages}
+ui.pair.device	Emparejar dispositivo
+ui.pair.from.your.android.phone	Empareja desde tu teléfono Android
+ui.pair.using.a.six.digit.code	Empareja con un código de seis dígitos
+ui.pair.with.device	Emparejar con un dispositivo
+ui.paired.finding.the.connection.port	Emparejado. Buscando el puerto de conexión…
+ui.pairing.cancelled	Emparejamiento cancelado
+ui.pairing.cancelled.2	Emparejamiento cancelado.
+ui.pairing.code	Código de emparejamiento
+ui.pairing.guide	Guía de emparejamiento
+ui.picture.quality	Calidad de imagen
+ui.play.on.this.computer	Reproducir en este equipo
+ui.playback.buffer.ms	Búfer de reproducción (ms)
+ui.point.the.android.scanner.at.the.qr.code	Apunta el escáner de Android al código QR de Miravryn. Si ha caducado, elige Nuevo código QR.
+ui.portrait.1080.1920	Vertical 1080 × 1920
+ui.portrait.720.1280	Vertical 720 × 1280
+ui.position.and.size.are.automatic.unless.you.set	La posición y el tamaño son automáticos, salvo que los cambies en los ajustes avanzados.
+ui.prefer.text.input	Priorizar entrada de texto
+ui.preferences	Preferencias
+ui.preferences.saved	Preferencias guardadas.
+ui.preparing.recording	Preparando grabación
+ui.prevent.desktop.sleep	Impedir la suspensión del equipo
+ui.previous	Anterior
+ui.primary_display	Pantalla principal
+ui.qr.code.expired.generate.a.new.invitation	El código QR caducó. Genera otra invitación.
+ui.raw.pcm	PCM sin procesar
+ui.read.camera.capabilities	Leer capacidades de la cámara
+ui.read.device.capabilities	Leer capacidades del dispositivo
+ui.read.the.device.to.populate.available.sizes.and	Consulta el dispositivo para ver los tamaños y las velocidades de fotogramas disponibles.
+ui.reading.applications	Leyendo aplicaciones…
+ui.reading.cameras	Leyendo cámaras…
+ui.reading.capabilities	Leyendo capacidades del dispositivo…
+ui.ready	Listo
+ui.ready.to.mirror	Todo listo para duplicar
+ui.ready.to.record	Listo para grabar
+ui.rear.camera	Cámara trasera
+ui.recent.apps	Aplicaciones recientes
+ui.recent.configuration.loaded	Se cargó la configuración reciente.
+ui.recent.configurations	Configuraciones recientes
+ui.recents	Recientes
+ui.reconnection.restores.access.to.a.known.device.start	La reconexión restablece el acceso a un dispositivo conocido. Inicia la duplicación cuando quieras.
+ui.record.the.next.session	Grabar la próxima sesión
+ui.recording	Grabación
+ui.recording.begins.when.the.next.session.s.streams	La grabación empieza cuando estén listas las transmisiones de la próxima sesión.
+ui.recording.destination	Destino de grabación
+ui.recording.duration	Grabando · {duration}
+ui.recording.error	Error de grabación
+ui.recording.format	Formato de grabación
+ui.recording.off	Grabación desactivada
+ui.recording.off.for.this.session	Grabación desactivada para esta sesión
+ui.recording.saved	Grabación guardada
+ui.recording.saved.to.path.detail	Grabación guardada en {path}{detail}
+ui.recording_folder_picker	Elegir carpeta de grabación
+ui.reduce.visual.effects	Reducir efectos visuales
+ui.refresh	Actualizar
+ui.refresh.apps	Actualizar aplicaciones
+ui.refresh.apps.to.read.the.selected.device	Actualiza las aplicaciones para consultar el dispositivo elegido.
+ui.refresh.devices	Actualizar dispositivos
+ui.refresh.devices.on.launch	Actualizar dispositivos al abrir
+ui.remembered.devices	Dispositivos guardados
+ui.remove.row	Eliminar fila
+ui.require.audio.when.starting	Requerir audio al iniciar
+ui.reset.session.setup	Restablecer configuración de sesión
+ui.reset.the.current.session.setup	¿Restablecer la configuración de esta sesión?
+ui.resize.display.with.window	Ajustar la pantalla al tamaño de la ventana
+ui.resolution	Resolución
+ui.restore.down	Restaurar tamaño
+ui.restore.the.last.session.setup	Restaurar la última configuración de sesión
+ui.right	Derecho
+ui.rotate.viewer	Girar visor
+ui.rust.crates.under.their.own.open.source.licenses	Bibliotecas de Rust con sus propias licencias de código abierto
+ui.save.preferences	Guardar preferencias
+ui.saved.address	Dirección guardada
+ui.saved.to.path	Guardado en {path}
+ui.scan.qr.code	Escanear código QR
+ui.scan.with.pair.device.with.qr.code.in	Abre Emparejar dispositivo con código QR en Depuración inalámbrica de Android y escanea el código.
+ui.screen.off	Apagar pantalla
+ui.screen.timeout	tiempo de espera de pantalla
+ui.screen.timeout.seconds	Tiempo de espera de pantalla (s)
+ui.sdk.sends.android.input.events.uhid.emulates.a	SDK envía eventos de entrada de Android. UHID emula un dispositivo conectado. AOA requiere acceso USB compatible.
+ui.search.by.app.name.or.package	Buscar por nombre de aplicación o paquete
+ui.search.for.a.different.name.or.package	Busca otro nombre o paquete.
+ui.selected.app	Aplicación elegida · {app}
+ui.send.raw.key.events	Enviar eventos de tecla sin procesar
+ui.session.ended.before.a.recording.was.saved	La sesión terminó antes de que se guardara la grabación.
+ui.session.ended.detail	Sesión terminada{detail}
+ui.session.options.reset.to.balanced.defaults	La configuración de sesión volvió a los valores del modo Equilibrado.
+ui.session.preset	Preajuste de sesión
+ui.session.setup	Ajustes de la sesión
+ui.session_error	No se pudo completar la sesión. {error}
+ui.set.a.resolution.or.an.aspect.ratio.automatic	Configura la resolución o la relación de aspecto. La captura automática usa los modos disponibles en Android.
+ui.set.name	Ajustar {name}
+ui.settings	Configuración
+ui.shortcut.modifiers	Modificadores de atajos
+ui.show.controls	Mostrar controles
+ui.show.or.hide.live.controls	Mostrar u ocultar controles de la sesión
+ui.show.touches	Mostrar toques
+ui.side.1	Lateral 1
+ui.side.2	Lateral 2
+ui.square.1.1	Cuadrada 1:1
+ui.start.audio.only	Iniciar solo audio
+ui.start.camera	Iniciar cámara
+ui.start.fullscreen	Iniciar en pantalla completa
+ui.start.session	Iniciar duplicación
+ui.start.virtual.display	Iniciar pantalla virtual
+ui.starting.session	Iniciando sesión de duplicación…
+ui.startup.and.preferences	Inicio y preferencias
+ui.stay.awake	Mantener el dispositivo activo
+ui.suppress.key.repeats	Ignorar la repetición de teclas
+ui.switch.device	Cambiar dispositivo
+ui.sync.brightness	Sincronizar brillo
+ui.sync.clipboard	Sincronizar portapapeles
+ui.sync.volume	Sincronizar volumen
+ui.system	Sistema
+ui.system.follows.the.desktop.s.light.or.dark	La opción Sistema sigue el modo claro u oscuro del equipo.
+ui.that.control.is.unavailable.for.the.current.session	Este control no está disponible en la sesión actual.
+ui.the.android.connection.was.not.authorized.check.wireless	No se autorizó la conexión de Android. Revisa Depuración inalámbrica o vuelve a emparejar.
+ui.the.operation.ended.unexpectedly	La operación terminó de forma inesperada.
+ui.third.party.licenses	Licencias de terceros
+ui.this.camera.reported.no.high.speed.sizes.android	Esta cámara no informó de tamaños de alta velocidad. Android comprueba la compatibilidad de la linterna al iniciar.
+ui.this.selection.was.not.reported.by.android.choose	Android no informó de esta opción. Elige otra lente o un ID de cámara disponible.
+ui.this.source.depends.on.android.permissions.and.device	Esta fuente depende de los permisos de Android y de la compatibilidad del dispositivo.
+ui.to.launch.here.choose.the.active.display.or	Para abrir una aplicación aquí, elige la pantalla activa o termina la sesión actual.
+ui.turn.screen.off.on.close	Apagar la pantalla al cerrar
+ui.turn.screen.off.on.start	Apagar la pantalla al iniciar
+ui.unavailable	No disponible
+ui.uncapped	Sin límite
+ui.unlock.android.enable.usb.debugging.in.developer.options	Desbloquea Android, activa Depuración USB en Opciones para desarrolladores y acepta la solicitud de autorización en el teléfono.
+ui.unprocessed.microphone	Micrófono sin procesar
+ui.use.a.camera.resolution.or.an.aspect.ratio	Usa una resolución de cámara o una relación de aspecto.
+ui.use.a.usb.cable.or.connect.over.your	Usa un cable USB o conéctate mediante la red local.
+ui.use.an.android.device.already.listening.for.classic	Usa un dispositivo que ya admita ADB por Wi-Fi clásico o activa Wi-Fi en un dispositivo USB autorizado.
+ui.use.the.ip.address.and.connection.port.from	Usa la dirección IP y el puerto de conexión de la pantalla principal de Depuración inalámbrica. El cuadro del código de emparejamiento muestra otro puerto.
+ui.use.the.selected.lens	Usar la lente seleccionada
+ui.uses.the.resolution.and.scaling.set.in.virtual	Usa la resolución y el escalado de Pantalla virtual.
+ui.version.version	Versión {version}
+ui.vertical.window.position	posición vertical de la ventana
+ui.video.audio.input.and.recording.options.will.return	Los ajustes de video, audio, entrada y grabación volverán a sus valores predeterminados.
+ui.video.bitrate.mbps	Tasa de bits de video (Mbps)
+ui.video.buffer	búfer de video
+ui.video.buffer.ms	Búfer de video (ms)
+ui.video.codec	Códec de video
+ui.video.display	Video y pantalla
+ui.videos.folder	Carpeta Videos
+ui.view.license	Ver licencia
+ui.viewer.orientation	Orientación de visualización
+ui.viewer.window	Ventana de visualización
+ui.virtual.display	Pantalla virtual
+ui.voice.communication.microphone	Micrófono para comunicación de voz
+ui.voice.recognition.microphone	Micrófono para reconocimiento de voz
+ui.volume	Volumen
+ui.wait.for.miravryn.to.pair.and.connect.your	Espera a que Miravryn empareje y conecte el teléfono. Aparecerá como Listo cuando puedas iniciar la duplicación.
+ui.wait.for.ready.in.miravryn.if.prompted.for	Espera a que Miravryn muestre Listo. Si te pide datos de conexión, usa la dirección y el puerto de la pantalla principal de Depuración inalámbrica de Android.
+ui.waiting.for.a.pairing.code	Esperando el código de emparejamiento
+ui.waiting.for.android.to.scan	Esperando el escaneo de Android
+ui.wake	Activar pantalla
+ui.wake.on.connection	Activar el dispositivo al conectar
+ui.wav.audio.wav	Audio WAV (.wav)
+ui.wi.fi.adb	ADB por Wi-Fi
+ui.wi.fi.pairing.code	Código de emparejamiento Wi-Fi
+ui.width	Ancho
+ui.width.height.px	Ancho × alto (px)
+ui.window.height	alto de ventana
+ui.window.height.px	Alto de ventana (px)
+ui.window.resizing	Cambio de tamaño de ventana
+ui.window.title	Título de la ventana
+ui.window.width	ancho de ventana
+ui.window.width.px	Ancho de ventana (px)
+ui.window.x	Posición X de la ventana
+ui.window.y	Posición Y de la ventana
+ui.wireless.debugging	Depuración inalámbrica
+ui.wireless.device.disconnected	Dispositivo inalámbrico desconectado.
+ui.wireless.pairing	Emparejamiento inalámbrico
+ui.with.shift.held	Con Shift pulsada
+ui.working.with.android	Preparando el dispositivo Android…
+ui.workspace	Espacio de trabajo
+ui.you.can.prepare.the.next.session.below	Puedes preparar la próxima sesión más abajo.
+ui.your.session.configurations.will.appear.here	Las configuraciones de tus sesiones aparecerán aquí.
+ui.your.system.configuration.directory.is.unavailable	La carpeta de configuración del sistema no está disponible.
+ui.your.video.settings	Tus ajustes de video
+ui.zoom.zoom	Zoom {zoom}×

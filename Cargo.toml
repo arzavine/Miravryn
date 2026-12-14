@@ -8,10 +8,11 @@ members = [
     "crates/miravryn-core",
     "crates/miravryn-cli",
     "crates/miravryn-gui",
+    "crates/miravryn-i18n",
 ]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.88"
 authors = ["Miravryn Contributors"]

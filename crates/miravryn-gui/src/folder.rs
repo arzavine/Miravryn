@@ -1,3 +1,7 @@
+#[cfg(all(not(windows), not(target_os = "macos")))]
+use miravryn_i18n::message;
+use miravryn_i18n::tr;
+
 #[cfg(windows)]
 pub fn choose_folder() -> Result<Option<String>, String> {
     use windows::Win32::{
@@ -33,6 +37,13 @@ pub fn choose_folder() -> Result<Option<String>, String> {
         dialog
             .SetOptions(FOS_FORCEFILESYSTEM | FOS_PICKFOLDERS | FOS_PATHMUSTEXIST)
             .map_err(|err| err.to_string())?;
+        let title: Vec<u16> = tr("ui.recording_folder_picker")
+            .encode_utf16()
+            .chain([0])
+            .collect();
+        dialog
+            .SetTitle(windows::core::PCWSTR(title.as_ptr()))
+            .map_err(|err| err.to_string())?;
         let mut pid = 0;
         let foreground = GetForegroundWindow();
         GetWindowThreadProcessId(foreground, Some(&mut pid));
@@ -60,10 +71,13 @@ pub fn choose_folder() -> Result<Option<String>, String> {
 
 #[cfg(target_os = "macos")]
 pub fn choose_folder() -> Result<Option<String>, String> {
+    let title = tr("ui.recording_folder_picker")
+        .replace('\\', "\\\\")
+        .replace('"', "\\\"");
     let result = std::process::Command::new("osascript")
         .args([
             "-e",
-            "POSIX path of (choose folder with prompt \"Choose a recording folder\")",
+            &format!("POSIX path of (choose folder with prompt \"{title}\")"),
         ])
         .output()
         .map_err(|error| error.to_string())?;
@@ -86,11 +100,14 @@ pub fn choose_folder() -> Result<Option<String>, String> {
         .args([
             "--file-selection",
             "--directory",
-            "--title=Choose a recording folder",
+            &format!("--title={}", tr("ui.recording_folder_picker")),
         ])
         .output()
         .map_err(|error| {
-            format!("Could not open the system picker. Enter a folder path instead. {error}")
+            message(
+                "ui.could.not.open.the.system.picker.enter.a",
+                &[("error", &error.to_string())],
+            )
         })?;
     match result.status.code() {
         Some(0) => Ok(Some(
@@ -99,7 +116,7 @@ pub fn choose_folder() -> Result<Option<String>, String> {
                 .to_owned(),
         )),
         Some(1) => Ok(None),
-        _ => Err("Could not open the system picker. Enter a folder path instead.".into()),
+        _ => Err(tr("ui.could.not.open.the.system.picker.enter.a.2").into()),
     }
 }
 
@@ -130,7 +147,11 @@ fn find_document(
 pub fn open_document(path: &std::path::Path) -> Result<(), String> {
     let program = if cfg!(windows) {
         // Markdown often has no file association on Windows, so name the viewer.
-        if path.is_dir() { "explorer.exe" } else { "notepad.exe" }
+        if path.is_dir() {
+            "explorer.exe"
+        } else {
+            "notepad.exe"
+        }
     } else if cfg!(target_os = "macos") {
         "open"
     } else {

@@ -11,6 +11,18 @@ description = "Native Rust ADB TCP 127.0.0.1:5037 smart-socket client and CLI fa
 miravryn-protocol = { path = "../miravryn-protocol" }
 thiserror.workspace = true
 
+[features]
+wireless-discovery = ["dep:mdns-sd", "dep:miravryn-i18n"]
+
+[dependencies.miravryn-i18n]
+path = "../miravryn-i18n"
+optional = true
+
+[dependencies.mdns-sd]
+version = "0.22.1"
+default-features = false
+optional = true
+
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.58", features = [
     "Win32_Foundation",
